@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mögglingen">
 <meta name="theme-color" id="theme-meta" content="#F6F4EE">
-<title>Mögglingen App</title>
+<title>Ostalb App</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
@@ -727,8 +727,15 @@ const TYPES = {
   gartentonne:     {label:'Gartentonne',        kuerzel:'GT',  icon:'ti-seeding',        color:'#5C7349'},
   gruenabfuhr:     {label:'Grünabfuhr',         kuerzel:'GA',  icon:'ti-tree',           color:'#3E5A40'},
   altpapier_verein:{label:'AV Holsammlung',     kuerzel:'AVH', icon:'ti-packages',       color:'#7A6A55'},
-  christbaum:      {label:'Christbaumsammlung', kuerzel:'CS',  icon:'ti-trees',          color:'#7A4038'}
+  christbaum:      {label:'Christbaumsammlung', kuerzel:'CS',  icon:'ti-trees',          color:'#7A4038'},
+  // Keine Tonnen-Abholung, sondern Bring-Termin -> keine "Tonne rausstellen"-Erinnerung
+  schadstoff:      {label:'Schadstoffmobil',    kuerzel:'SM',  icon:'ti-flask',          color:'#8A4B2F', noReminder:true},
+  // Unbekannte Fraktion: wird mit Originalnamen angezeigt, NIE als Hausmüll
+  sonstiges:       {label:'Sonstiger Termin',   kuerzel:'ST',  icon:'ti-calendar',       color:'#8B867A', noReminder:true}
 };
+// Anzeigename eines Termins (unbekannte Fraktionen behalten ihren GOA-Namen)
+function pickupLabel(p){const t=TYPES[p.type]||TYPES.sonstiges;return (p.type==='sonstiges'&&p.title)?p.title:t.label;}
+function escHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 const GOA_TERMINE = [{"type":"bio","date":"2026-03-07"},{"type":"bio","date":"2026-03-20"},{"type":"papier","date":"2026-03-20"},{"type":"gelb","date":"2026-03-20"},{"type":"gartentonne","date":"2026-03-20"},{"type":"gartentonne","date":"2026-04-04"},{"type":"bio","date":"2026-04-07"},{"type":"restmuell","date":"2026-04-14"},{"type":"gartentonne","date":"2026-04-17"},{"type":"bio","date":"2026-04-20"},{"type":"papier","date":"2026-04-23"},{"type":"gelb","date":"2026-04-23"},{"type":"restmuell","date":"2026-04-28"},{"type":"gartentonne","date":"2026-05-02"},{"type":"bio","date":"2026-05-04"},{"type":"gruenabfuhr","date":"2026-05-04"},{"type":"bio","date":"2026-05-11"},{"type":"restmuell","date":"2026-05-12"},{"type":"gartentonne","date":"2026-05-16"},{"type":"bio","date":"2026-05-18"},{"type":"papier","date":"2026-05-21"},{"type":"gelb","date":"2026-05-21"},{"type":"bio","date":"2026-05-26"},{"type":"restmuell","date":"2026-05-27"},{"type":"gartentonne","date":"2026-05-30"},{"type":"bio","date":"2026-06-01"},{"type":"bio","date":"2026-06-08"},{"type":"restmuell","date":"2026-06-09"},{"type":"gartentonne","date":"2026-06-12"},{"type":"altpapier_verein","date":"2026-06-13"},{"type":"bio","date":"2026-06-15"},{"type":"papier","date":"2026-06-16"},{"type":"papier","date":"2026-06-18"},{"type":"gelb","date":"2026-06-18"},{"type":"bio","date":"2026-06-22"},{"type":"restmuell","date":"2026-06-23"},{"type":"gartentonne","date":"2026-06-26"},{"type":"bio","date":"2026-06-29"},{"type":"bio","date":"2026-07-06"},{"type":"restmuell","date":"2026-07-07"},{"type":"gartentonne","date":"2026-07-10"},{"type":"bio","date":"2026-07-13"},{"type":"papier","date":"2026-07-16"},{"type":"gelb","date":"2026-07-16"},{"type":"bio","date":"2026-07-20"},{"type":"restmuell","date":"2026-07-21"},{"type":"gartentonne","date":"2026-07-24"},{"type":"bio","date":"2026-07-27"},{"type":"bio","date":"2026-08-03"},{"type":"restmuell","date":"2026-08-04"},{"type":"gartentonne","date":"2026-08-07"},{"type":"bio","date":"2026-08-10"},{"type":"papier","date":"2026-08-13"},{"type":"gelb","date":"2026-08-13"},{"type":"bio","date":"2026-08-17"},{"type":"restmuell","date":"2026-08-18"},{"type":"gartentonne","date":"2026-08-21"},{"type":"bio","date":"2026-08-24"},{"type":"bio","date":"2026-08-31"},{"type":"restmuell","date":"2026-09-01"},{"type":"gartentonne","date":"2026-09-04"},{"type":"altpapier_verein","date":"2026-09-05"},{"type":"bio","date":"2026-09-07"},{"type":"papier","date":"2026-09-10"},{"type":"gelb","date":"2026-09-10"},{"type":"bio","date":"2026-09-14"},{"type":"restmuell","date":"2026-09-15"},{"type":"gartentonne","date":"2026-09-18"},{"type":"bio","date":"2026-09-21"},{"type":"bio","date":"2026-09-28"},{"type":"restmuell","date":"2026-09-29"},{"type":"gartentonne","date":"2026-10-02"},{"type":"bio","date":"2026-10-05"},{"type":"papier","date":"2026-10-08"},{"type":"gelb","date":"2026-10-08"},{"type":"bio","date":"2026-10-12"},{"type":"restmuell","date":"2026-10-13"},{"type":"gartentonne","date":"2026-10-16"},{"type":"bio","date":"2026-10-19"},{"type":"bio","date":"2026-10-26"},{"type":"restmuell","date":"2026-10-27"},{"type":"gartentonne","date":"2026-10-30"},{"type":"bio","date":"2026-11-02"},{"type":"papier","date":"2026-11-05"},{"type":"gelb","date":"2026-11-05"},{"type":"bio","date":"2026-11-09"},{"type":"restmuell","date":"2026-11-10"},{"type":"gartentonne","date":"2026-11-13"},{"type":"bio","date":"2026-11-16"},{"type":"gruenabfuhr","date":"2026-11-20"},{"type":"bio","date":"2026-11-23"},{"type":"restmuell","date":"2026-11-24"},{"type":"gartentonne","date":"2026-11-27"},{"type":"bio","date":"2026-11-30"},{"type":"bio","date":"2026-12-02"},{"type":"papier","date":"2026-12-03"},{"type":"gelb","date":"2026-12-03"},{"type":"restmuell","date":"2026-12-08"},{"type":"gartentonne","date":"2026-12-11"},{"type":"bio","date":"2026-12-14"},{"type":"bio","date":"2026-12-21"},{"type":"restmuell","date":"2026-12-22"},{"type":"bio","date":"2026-12-29"},{"type":"papier","date":"2027-01-02"},{"type":"gelb","date":"2027-01-02"},{"type":"bio","date":"2027-01-05"},{"type":"restmuell","date":"2027-01-07"},{"type":"christbaum","date":"2027-01-11"},{"type":"bio","date":"2027-01-12"},{"type":"bio","date":"2027-01-18"},{"type":"restmuell","date":"2027-01-19"},{"type":"bio","date":"2027-01-25"},{"type":"papier","date":"2027-01-28"},{"type":"gelb","date":"2027-01-28"},{"type":"bio","date":"2027-02-01"},{"type":"restmuell","date":"2027-02-02"},{"type":"bio","date":"2027-02-08"},{"type":"bio","date":"2027-02-15"},{"type":"restmuell","date":"2027-02-16"},{"type":"bio","date":"2027-02-22"},{"type":"papier","date":"2027-02-25"},{"type":"gelb","date":"2027-02-25"},{"type":"bio","date":"2027-03-01"},{"type":"restmuell","date":"2027-03-02"},{"type":"altpapier_verein","date":"2027-03-06"},{"type":"bio","date":"2027-03-08"},{"type":"bio","date":"2027-03-15"},{"type":"restmuell","date":"2027-03-16"},{"type":"bio","date":"2027-03-22"},{"type":"papier","date":"2027-03-25"},{"type":"gelb","date":"2027-03-25"},{"type":"bio","date":"2027-03-30"},{"type":"restmuell","date":"2027-03-31"}];
 
@@ -1002,15 +1009,15 @@ function renderHomePickups(){
   const nextDates=Object.keys(byDate).sort().slice(0,2);
   bodyEl.innerHTML=nextDates.map(date=>{
     return byDate[date].map(p=>{
-      const t=TYPES[p.type]||TYPES.restmuell;
+      const t=TYPES[p.type]||TYPES.sonstiges;
       const days=daysUntil(date);
       const {text,urgent}=countdownText(days);
       const isChecked=checkedIds.includes(p.id);
       return `<div class="muell-row ${isChecked?'done':''}">
         <div class="muell-stripe" style="background:${t.color}"></div>
         <div class="muell-info">
-          <div class="muell-name">${t.label}</div>
-          <div class="muell-sub">${fmtDateShort(date)} · ${t.kuerzel}</div>
+          <div class="muell-name">${escHtml(pickupLabel(p))}</div>
+          <div class="muell-sub">${fmtDateShort(date)} · ${p.note?escHtml(p.note):t.kuerzel}</div>
         </div>
         <div class="muell-countdown ${urgent?'urgent':''}">${text}</div>
         <button class="check-btn ${isChecked?'checked':''}" onclick="toggleCheckHome(${p.id},event)" aria-label="Abhaken">
@@ -1033,7 +1040,7 @@ function toggleCheckHome(id,event){
 function addPickup(){
   const type=document.getElementById('add-type').value,date=document.getElementById('add-date').value;
   if(!date){showToast('Bitte ein Datum wählen');return;}
-  pickups.push({id:Date.now(),type,date});
+  pickups.push({id:Date.now(),type,date,source:'manual'});
   pickups.sort((a,b)=>a.date.localeCompare(b.date));
   save();renderMuell();renderHomePickups();checkOnboarding();showToast('Termin hinzugefügt');
 }
@@ -1060,12 +1067,12 @@ function renderMuell(){
   const types=[...new Set(pickups.map(p=>p.type))];
   document.getElementById('filter-bar').innerHTML=
     `<button class="chip ${activeFilter==='alle'?'active':''}" onclick="setFilter('alle')">Alle</button>`+
-    types.map(t=>{const d=TYPES[t]||TYPES.restmuell;return`<button class="chip ${activeFilter===t?'active':''}" onclick="setFilter('${t}')">${d.kuerzel}</button>`;}).join('');
-  const soon=pickups.filter(p=>daysUntil(p.date)>=0&&daysUntil(p.date)<=7).length;
-  const total=pickups.filter(p=>daysUntil(p.date)>=0).length;
-  const done=pickups.filter(p=>daysUntil(p.date)<0).length;
+    types.map(t=>{const d=TYPES[t]||TYPES.sonstiges;return`<button class="chip ${activeFilter===t?'active':''}" onclick="setFilter('${t}')">${d.kuerzel}</button>`;}).join('');
+  const soon=visible.filter(p=>daysUntil(p.date)>=0&&daysUntil(p.date)<=7).length;
+  const total=visible.filter(p=>daysUntil(p.date)>=0).length;
+  const done=visible.filter(p=>daysUntil(p.date)<0).length;
   document.getElementById('muell-stats').innerHTML=pickups.length?
-    `<div class="card" style="margin:0 16px 4px"><div class="stats-row"><div class="stat-box"><div class="stat-num">${soon}</div><div class="stat-lbl">Diese Woche</div></div><div class="stat-box"><div class="stat-num">${total}</div><div class="stat-lbl">Ausstehend</div></div><div class="stat-box"><div class="stat-num">${done}</div><div class="stat-lbl">Erledigt</div></div></div></div>`:'';
+    `<div class="card" style="margin:0 16px 4px"><div class="stats-row"><div class="stat-box"><div class="stat-num">${soon}</div><div class="stat-lbl">Nächste 7 Tage</div></div><div class="stat-box"><div class="stat-num">${total}</div><div class="stat-lbl">Ausstehend</div></div><div class="stat-box"><div class="stat-num">${done}</div><div class="stat-lbl">Erledigt</div></div></div></div>`:'';
   const upEl=document.getElementById('muell-upcoming');
   if(!upcoming.length){
     upEl.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i><p>Keine Termine.<br>Unter „Mehr" hinzufügen.</p></div>';
@@ -1086,7 +1093,7 @@ function renderMuell(){
 }
 
 function renderPickupRow(p,isPast,idx){
-  const t=TYPES[p.type]||TYPES.restmuell;
+  const t=TYPES[p.type]||TYPES.sonstiges;
   const days=daysUntil(p.date);
   const isChecked=checkedIds.includes(p.id);
   let badge='';
@@ -1099,8 +1106,8 @@ function renderPickupRow(p,isPast,idx){
   return `<div class="pickup-row ${isPast?'past':''} ${isChecked&&!isPast?'done-row':''}" style="animation:cardIn 0.35s ease ${delay}ms both">
     <div class="pickup-accent" style="background:${t.color}"></div>
     <div class="pickup-info">
-      <div class="pickup-type">${t.label} <span style="font-size:11px;color:var(--text3);font-weight:400">${t.kuerzel}</span></div>
-      <div class="pickup-date">${fmtDate(p.date)}</div>
+      <div class="pickup-type">${escHtml(pickupLabel(p))} <span style="font-size:11px;color:var(--text3);font-weight:400">${t.kuerzel}</span></div>
+      <div class="pickup-date">${fmtDate(p.date)}${p.note?' · '+escHtml(p.note):''}</div>
     </div>
     ${badge}
     ${!isPast?`<button class="check-btn ${isChecked?'checked':''}" onclick="toggleCheck(${p.id})" aria-label="Abhaken"><i class="ti ti-check"></i></button>`:''}
@@ -1217,6 +1224,7 @@ async function loadTermineFromAPI(){
     const added=ingestTermine(raw);
     if(added<0)throw new Error('Antwort nicht lesbar');
     goaAddress={kommune,strasse,hnr,kommuneLabel,strasseLabel,hnrLabel};
+    storageSet('goaSync',{ts:Date.now(),v:GOA_DATA_VERSION});
     const coords=await geocodeKommune(kommuneLabel);
     if(coords){goaAddress.lat=coords.lat;goaAddress.lng=coords.lng;}
     storageSet('goaAddress',goaAddress);
@@ -1224,7 +1232,7 @@ async function loadTermineFromAPI(){
     updateLocationUI();
     loadWeather();
     spritCache=null;loadSpritPreview();
-    showToast(added===0?'Termine sind bereits aktuell':`${added} Termine geladen`);
+    showToast(added===0?'Termine sind aktuell':`Termine aktualisiert (${added} neu)`);
     switchTab('muell');
   }catch(e){
     showToast('Fehler: '+(e.message||'Laden fehlgeschlagen'));
@@ -1235,54 +1243,141 @@ async function loadTermineFromAPI(){
 }
 function ingestTermine(raw){
   const txt=(raw||'').trim();
-  if(txt.includes('BEGIN:VEVENT'))return mergeICS(txt);
+  if(txt.includes('BEGIN:VEVENT'))return mergeTermineArray(icsToEvents(txt),{replace:true});
   try{
     const data=JSON.parse(txt);
-    if(typeof data.ics==='string'&&data.ics.includes('BEGIN:VEVENT'))return mergeICS(data.ics);
-    if(Array.isArray(data.termine))return mergeTermineArray(data.termine);
+    if(typeof data.ics==='string'&&data.ics.includes('BEGIN:VEVENT'))return mergeTermineArray(icsToEvents(data.ics),{replace:true});
+    if(Array.isArray(data.termine))return mergeTermineArray(data.termine,{replace:true});
     return -1;
   }catch(e){return -1;}
 }
-function mergeICS(text){
+// ICS -> Terminliste. Entfaltet umgebrochene Zeilen (RFC 5545) und übernimmt bei
+// Bring-Terminen (Schadstoffmobil) Ort + Uhrzeit als Hinweis.
+function icsToEvents(text){
+  const unfolded=String(text||'').replace(/\r\n/g,'\n').replace(/\n[ \t]/g,'');
+  const unesc=v=>v.replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1').trim();
   const events=[];
-  text.split('BEGIN:VEVENT').slice(1).forEach(block=>{
-    const sm=block.match(/SUMMARY[^:]*:(.+)/),dm=block.match(/DTSTART[^:]*:(\d{8})/);
+  unfolded.split('BEGIN:VEVENT').slice(1).forEach(block=>{
+    const sm=block.match(/^SUMMARY[^:\n]*:(.+)$/m),dm=block.match(/^DTSTART[^:\n]*:(\d{8})/m);
     if(!sm||!dm)return;
-    const s=sm[1].trim().toLowerCase(),rawd=dm[1];
-    const date=`${rawd.slice(0,4)}-${rawd.slice(4,6)}-${rawd.slice(6,8)}`;
-    events.push({id:Date.now()+Math.floor(Math.random()*100000),type:mapAbfallType(s),date});
+    const title=unesc(sm[1]),rawd=dm[1];
+    const type=mapAbfallType(title.toLowerCase());
+    if(!type)return; // Öffnungstage Wertstoffhof/Deponie sind keine Abfuhrtermine
+    const ev={type,date:`${rawd.slice(0,4)}-${rawd.slice(4,6)}-${rawd.slice(6,8)}`};
+    if(type==='sonstiges')ev.title=title;
+    if(type==='schadstoff'){
+      const lm=block.match(/^LOCATION[^:\n]*:(.+)$/m),de=block.match(/^DESCRIPTION[^:\n]*:(.+)$/m);
+      const zeit=de?(unesc(de[1]).match(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/)||null):null;
+      const parts=[];
+      if(lm)parts.push(unesc(lm[1]));
+      if(zeit)parts.push(`${zeit[1]}–${zeit[2]} Uhr`);
+      if(parts.length)ev.note=parts.join(' · ');
+    }
+    events.push(ev);
   });
-  return mergeTermineArray(events);
+  return events;
 }
-function mergeTermineArray(arr){
-  const normalized=arr.map(e=>({
-    id:e.id||Date.now()+Math.floor(Math.random()*100000),
-    type:e.type||mapAbfallType((e.fraktion||e.summary||e.title||'').toLowerCase()),
-    date:e.date
-  })).filter(e=>e.date);
-  const existing=new Set(pickups.map(p=>`${p.type}-${p.date}`));
-  const newOnes=normalized.filter(e=>!existing.has(`${e.type}-${e.date}`));
-  pickups=[...pickups,...newOnes].sort((a,b)=>a.date.localeCompare(b.date));
+// replace:true  -> Abgleich mit der GOA: ALLE bisherigen GOA-Termine werden durch den
+//                  frischen Stand ersetzt (keine Altlasten, keine Doppelten, Adresswechsel sauber).
+//                  Nur manuell angelegte Termine (source:'manual') bleiben erhalten.
+// replace:false -> additiver Import (ICS-Datei), Duplikate werden übersprungen.
+function mergeTermineArray(arr,opts){
+  const replace=!!(opts&&opts.replace);
+  // Schadstoffmobil: gleicher Tag an zwei Standorten = zwei Termine; identische Dubletten fallen weg
+  const keyOf=e=>`${e.type}|${e.date}|${e.type==='schadstoff'?(e.note||''):''}`;
+  const seen=new Set();
+  const incoming=[];
+  (arr||[]).forEach(e=>{
+    if(!e||!e.date)return;
+    const type=e.type||mapAbfallType(String(e.fraktion||e.summary||e.title||'').toLowerCase());
+    if(!type)return;
+    const n={type,date:e.date};
+    if(e.note)n.note=e.note;
+    if(e.title&&type==='sonstiges')n.title=e.title;
+    const k=keyOf(n);
+    if(seen.has(k))return;   // GOA liefert z.B. das Schadstoffmobil doppelt
+    seen.add(k);incoming.push(n);
+  });
+  if(replace&&!incoming.length)return -1; // leere Antwort darf den Bestand nie löschen
+  const oldByKey=new Map(pickups.map(p=>[keyOf(p),p]));
+  let seq=0;
+  const newId=()=>Date.now()*1000+(seq++);
+  let added=0;
+  if(replace){
+    const manual=pickups.filter(p=>p.source==='manual'&&!seen.has(keyOf(p)));
+    const fresh=incoming.map(n=>{
+      const old=oldByKey.get(keyOf(n));
+      if(!old)added++;
+      return {...n,id:old?old.id:newId(),source:'goa'}; // ID behalten -> Häkchen bleiben
+    });
+    pickups=[...fresh,...manual];
+    const ids=new Set(pickups.map(p=>p.id));
+    checkedIds=checkedIds.filter(id=>ids.has(id));
+  } else {
+    const newOnes=incoming.filter(n=>!oldByKey.has(keyOf(n))).map(n=>({...n,id:newId(),source:'manual'}));
+    added=newOnes.length;
+    pickups=[...pickups,...newOnes];
+  }
+  pickups.sort((a,b)=>a.date.localeCompare(b.date)||a.type.localeCompare(b.type));
   save();renderMuell();renderHomePickups();checkOnboarding();
-  return newOnes.length;
+  return added;
 }
+// Fraktionsname (kleingeschrieben) -> interner Typ.
+// null  = kein Abfuhrtermin (Öffnungstage) -> wird nicht angezeigt
+// WICHTIG: Unbekanntes wird NIE mehr still zu "Hausmüll".
 function mapAbfallType(s){
+  s=String(s||'');
+  if(s.includes('schadstoff')||s.includes('problemstoff')||s.includes('problemmüll'))return'schadstoff';
+  if(s.includes('wertstoffhof')||s.includes('deponie')||s.includes('container'))return null;
   if(s.includes('bio'))return'bio';
   if(s.includes('verein')||s.includes('avh')||s.includes('holsammlung'))return'altpapier_verein';
   if(s.includes('blaue')||s.includes('papier'))return'papier';
-  if(s.includes('gelb')||s.includes('wertstoff')||s.includes('lvp')||s.includes('verpack'))return'gelb';
+  if(s.includes('gelb')||s.includes('lvp')||s.includes('verpack')||s.includes('wertstofftonne'))return'gelb';
   if(s.includes('gartentonne'))return'gartentonne';
   if(s.includes('grün')||s.includes('gruen'))return'gruenabfuhr';
   if(s.includes('christbaum')||s.includes('weihnacht')||s.includes('tannenbaum'))return'christbaum';
-  if(s.includes('rest')||s.includes('haus')||s.includes('schwarz'))return'restmuell';
-  return'restmuell';
+  if(s.includes('restmüll')||s.includes('restmuell')||s.includes('restabfall')||s.includes('hausmüll')||s.includes('hausmuell')||s.includes('premiumtonne'))return'restmuell';
+  return'sonstiges';
+}
+// ── Automatischer Abgleich mit der GOA ──
+// Läuft still beim App-Start und wenn die App wieder in den Vordergrund kommt:
+// höchstens alle 12 h, sofort nach einem Daten-Update (GOA_DATA_VERSION).
+// Schlägt der Abruf fehl, bleibt der bisherige Stand unverändert.
+const GOA_DATA_VERSION=2;
+const GOA_SYNC_INTERVAL=12*60*60*1000;
+let goaSyncRunning=false;
+async function autoSyncTermine(force){
+  if(goaSyncRunning)return false;
+  if(!goaAddress||!goaAddress.kommune||!goaAddress.strasse)return false;
+  const meta=lsGet('goaSync',null);
+  const fresh=meta&&meta.v===GOA_DATA_VERSION&&(Date.now()-meta.ts)<GOA_SYNC_INTERVAL;
+  if(fresh&&!force)return false;
+  goaSyncRunning=true;
+  try{
+    let url=`${GOA_WORKER}/termine?kommune=${encodeURIComponent(goaAddress.kommune)}&strasse=${encodeURIComponent(goaAddress.strasse)}`;
+    if(goaAddress.hnr)url+=`&hnr=${encodeURIComponent(goaAddress.hnr)}`;
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),15000);
+    let res;
+    try{ res=await fetch(url,{signal:ctrl.signal,cache:'no-store'}); }
+    finally{ clearTimeout(tid); }
+    if(!res.ok)return false;
+    const added=ingestTermine(await res.text());
+    if(added<0)return false;
+    storageSet('goaSync',{ts:Date.now(),v:GOA_DATA_VERSION});
+    renderGoaSavedHint();
+    return true;
+  }catch(e){return false;}
+  finally{goaSyncRunning=false;}
 }
 function renderGoaSavedHint(){
   const el=document.getElementById('goa-saved-hint');
   if(!el)return;
   if(goaAddress&&goaAddress.strasseLabel){
     const adr=`${goaAddress.strasseLabel}${goaAddress.hnrLabel?' '+goaAddress.hnrLabel:''}, ${goaAddress.kommuneLabel}`;
-    el.innerHTML=`<i class="ti ti-map-pin" style="font-size:12px;margin-right:4px;vertical-align:-1px"></i>Gespeichert: ${adr}`;
+    const sync=lsGet('goaSync',null);
+    const stand=(sync&&sync.ts)?` · Stand ${new Date(sync.ts).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}, Quelle: GOA`:'';
+    el.innerHTML=`<i class="ti ti-map-pin" style="font-size:12px;margin-right:4px;vertical-align:-1px"></i>Gespeichert: ${escHtml(adr)}${stand}`;
     el.style.display='block';
   } else { el.style.display='none'; }
 }
@@ -1580,22 +1675,11 @@ function renderSpritList(stations){
 }
 
 function parseICS(text){
-  const events=[];
-  text.split('BEGIN:VEVENT').slice(1).forEach(block=>{
-    const sm=block.match(/SUMMARY[^:]*:(.+)/),dm=block.match(/DTSTART[^:]*:(\d{8})/);
-    if(!sm||!dm)return;
-    const s=sm[1].trim().toLowerCase(),raw=dm[1];
-    const date=`${raw.slice(0,4)}-${raw.slice(4,6)}-${raw.slice(6,8)}`;
-    events.push({id:Date.now()+Math.floor(Math.random()*100000),type:mapAbfallType(s),date});
-  });
+  const events=icsToEvents(text);
   if(!events.length){showToast('Keine Termine gefunden');return;}
-  const existing=new Set(pickups.map(p=>`${p.type}-${p.date}`));
-  const newOnes=events.filter(e=>!existing.has(`${e.type}-${e.date}`));
-  pickups=[...pickups,...newOnes].sort((a,b)=>a.date.localeCompare(b.date));
-  save();renderMuell();renderHomePickups();checkOnboarding();
-  showToast(`${newOnes.length} Termine importiert`);switchTab('muell');
+  const added=mergeTermineArray(events,{replace:false});
+  showToast(`${added} Termine importiert`);switchTab('muell');
 }
-
 function saveSettings(){settings.reminderDays=parseInt(document.getElementById('reminder-days').value);settings.reminderTime=document.getElementById('reminder-time').value;storageSet('settings',settings);scheduleAllReminders();syncPushData();}
 function renderVisibilitySettings(){
   document.getElementById('visibility-settings').innerHTML=Object.entries(TYPES).map(([key,t])=>`
@@ -2254,8 +2338,8 @@ async function syncPushData(){
     const sub=await reg.pushManager.getSubscription();
     if(!sub)return;
     const upcoming=pickups
-      .filter(p=>daysUntil(p.date)>=0&&!hiddenTypes.includes(p.type))
-      .map(p=>({type:p.type,label:(TYPES[p.type]||TYPES.restmuell).label,date:p.date}));
+      .filter(p=>daysUntil(p.date)>=0&&!hiddenTypes.includes(p.type)&&!(TYPES[p.type]||TYPES.sonstiges).noReminder)
+      .map(p=>({type:p.type,label:pickupLabel(p),date:p.date}));
     await fetch(GOA_WORKER+'/push/subscribe',{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
@@ -2407,11 +2491,12 @@ function scheduleAllReminders(){
   clearScheduled();if(!settings.notificationsEnabled||Notification.permission!=='granted')return;
   const[h,m]=settings.reminderTime.split(':').map(Number),now=new Date();
   pickups.forEach(p=>{
+    if(hiddenTypes.includes(p.type)||(TYPES[p.type]||TYPES.sonstiges).noReminder)return;
     const pd=new Date(p.date+'T12:00:00'),rd=new Date(pd);
     rd.setDate(rd.getDate()-settings.reminderDays);rd.setHours(h,m,0,0);
     const ms=rd-now;
     if(ms>0&&ms<7*24*60*60*1000){
-      const t=TYPES[p.type]||TYPES.restmuell,days=settings.reminderDays;
+      const t=TYPES[p.type]||TYPES.sonstiges,days=settings.reminderDays;
       scheduledTimers.push(setTimeout(()=>{
         if(Notification.permission==='granted'&&settings.notificationsEnabled)
           new Notification(`${t.label} – Tonne rausstellen`,{body:`Abholung am ${fmtDate(p.date)}${days>0?' (in '+days+' Tag'+(days>1?'en':'')+')':' (heute)'}`,icon:'icon-192.png',tag:`pickup-${p.id}`,requireInteraction:true});
@@ -2420,7 +2505,7 @@ function scheduleAllReminders(){
   });
 }
 function refreshReminders(){scheduleAllReminders();showToast('Erinnerungen aktualisiert');}
-function testNotification(){if(Notification.permission!=='granted'){showToast('Erst Benachrichtigungen aktivieren');return;}new Notification('Hausmüll – Tonne rausstellen',{body:'Test-Erinnerung der Mögglingen App.',icon:'icon-192.png'});showToast('Test gesendet');}
+function testNotification(){if(Notification.permission!=='granted'){showToast('Erst Benachrichtigungen aktivieren');return;}new Notification('Hausmüll – Tonne rausstellen',{body:'Test-Erinnerung der Ostalb App.',icon:'icon-192.png'});showToast('Test gesendet');}
 
 function startGreeting(){
   setInterval(()=>{
@@ -2457,8 +2542,14 @@ function init(){
   renderWSH();
   startGreeting();
   checkOnboarding();
-  loadFromDB();
+  loadFromDB().catch(()=>{}).then(()=>autoSyncTermine(false));
   initGoaAddress();
+  // App war im Hintergrund (z.B. über Nacht): "Heute/Morgen" neu berechnen + ggf. abgleichen
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)return;
+    renderHomePickups();renderMuell();checkOnboarding();
+    autoSyncTermine(false);
+  });
 
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
