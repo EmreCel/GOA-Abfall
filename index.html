@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mögglingen">
+<meta name="apple-mobile-web-app-title" content="Ostalb">
 <meta name="theme-color" id="theme-meta" content="#F6F4EE">
 <title>Ostalb App</title>
 <link rel="manifest" href="manifest.json">
@@ -735,7 +735,7 @@ const TYPES = {
 };
 // Anzeigename eines Termins (unbekannte Fraktionen behalten ihren GOA-Namen)
 function pickupLabel(p){const t=TYPES[p.type]||TYPES.sonstiges;return (p.type==='sonstiges'&&p.title)?p.title:t.label;}
-function escHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
 
 const GOA_TERMINE = [{"type":"bio","date":"2026-03-07"},{"type":"bio","date":"2026-03-20"},{"type":"papier","date":"2026-03-20"},{"type":"gelb","date":"2026-03-20"},{"type":"gartentonne","date":"2026-03-20"},{"type":"gartentonne","date":"2026-04-04"},{"type":"bio","date":"2026-04-07"},{"type":"restmuell","date":"2026-04-14"},{"type":"gartentonne","date":"2026-04-17"},{"type":"bio","date":"2026-04-20"},{"type":"papier","date":"2026-04-23"},{"type":"gelb","date":"2026-04-23"},{"type":"restmuell","date":"2026-04-28"},{"type":"gartentonne","date":"2026-05-02"},{"type":"bio","date":"2026-05-04"},{"type":"gruenabfuhr","date":"2026-05-04"},{"type":"bio","date":"2026-05-11"},{"type":"restmuell","date":"2026-05-12"},{"type":"gartentonne","date":"2026-05-16"},{"type":"bio","date":"2026-05-18"},{"type":"papier","date":"2026-05-21"},{"type":"gelb","date":"2026-05-21"},{"type":"bio","date":"2026-05-26"},{"type":"restmuell","date":"2026-05-27"},{"type":"gartentonne","date":"2026-05-30"},{"type":"bio","date":"2026-06-01"},{"type":"bio","date":"2026-06-08"},{"type":"restmuell","date":"2026-06-09"},{"type":"gartentonne","date":"2026-06-12"},{"type":"altpapier_verein","date":"2026-06-13"},{"type":"bio","date":"2026-06-15"},{"type":"papier","date":"2026-06-16"},{"type":"papier","date":"2026-06-18"},{"type":"gelb","date":"2026-06-18"},{"type":"bio","date":"2026-06-22"},{"type":"restmuell","date":"2026-06-23"},{"type":"gartentonne","date":"2026-06-26"},{"type":"bio","date":"2026-06-29"},{"type":"bio","date":"2026-07-06"},{"type":"restmuell","date":"2026-07-07"},{"type":"gartentonne","date":"2026-07-10"},{"type":"bio","date":"2026-07-13"},{"type":"papier","date":"2026-07-16"},{"type":"gelb","date":"2026-07-16"},{"type":"bio","date":"2026-07-20"},{"type":"restmuell","date":"2026-07-21"},{"type":"gartentonne","date":"2026-07-24"},{"type":"bio","date":"2026-07-27"},{"type":"bio","date":"2026-08-03"},{"type":"restmuell","date":"2026-08-04"},{"type":"gartentonne","date":"2026-08-07"},{"type":"bio","date":"2026-08-10"},{"type":"papier","date":"2026-08-13"},{"type":"gelb","date":"2026-08-13"},{"type":"bio","date":"2026-08-17"},{"type":"restmuell","date":"2026-08-18"},{"type":"gartentonne","date":"2026-08-21"},{"type":"bio","date":"2026-08-24"},{"type":"bio","date":"2026-08-31"},{"type":"restmuell","date":"2026-09-01"},{"type":"gartentonne","date":"2026-09-04"},{"type":"altpapier_verein","date":"2026-09-05"},{"type":"bio","date":"2026-09-07"},{"type":"papier","date":"2026-09-10"},{"type":"gelb","date":"2026-09-10"},{"type":"bio","date":"2026-09-14"},{"type":"restmuell","date":"2026-09-15"},{"type":"gartentonne","date":"2026-09-18"},{"type":"bio","date":"2026-09-21"},{"type":"bio","date":"2026-09-28"},{"type":"restmuell","date":"2026-09-29"},{"type":"gartentonne","date":"2026-10-02"},{"type":"bio","date":"2026-10-05"},{"type":"papier","date":"2026-10-08"},{"type":"gelb","date":"2026-10-08"},{"type":"bio","date":"2026-10-12"},{"type":"restmuell","date":"2026-10-13"},{"type":"gartentonne","date":"2026-10-16"},{"type":"bio","date":"2026-10-19"},{"type":"bio","date":"2026-10-26"},{"type":"restmuell","date":"2026-10-27"},{"type":"gartentonne","date":"2026-10-30"},{"type":"bio","date":"2026-11-02"},{"type":"papier","date":"2026-11-05"},{"type":"gelb","date":"2026-11-05"},{"type":"bio","date":"2026-11-09"},{"type":"restmuell","date":"2026-11-10"},{"type":"gartentonne","date":"2026-11-13"},{"type":"bio","date":"2026-11-16"},{"type":"gruenabfuhr","date":"2026-11-20"},{"type":"bio","date":"2026-11-23"},{"type":"restmuell","date":"2026-11-24"},{"type":"gartentonne","date":"2026-11-27"},{"type":"bio","date":"2026-11-30"},{"type":"bio","date":"2026-12-02"},{"type":"papier","date":"2026-12-03"},{"type":"gelb","date":"2026-12-03"},{"type":"restmuell","date":"2026-12-08"},{"type":"gartentonne","date":"2026-12-11"},{"type":"bio","date":"2026-12-14"},{"type":"bio","date":"2026-12-21"},{"type":"restmuell","date":"2026-12-22"},{"type":"bio","date":"2026-12-29"},{"type":"papier","date":"2027-01-02"},{"type":"gelb","date":"2027-01-02"},{"type":"bio","date":"2027-01-05"},{"type":"restmuell","date":"2027-01-07"},{"type":"christbaum","date":"2027-01-11"},{"type":"bio","date":"2027-01-12"},{"type":"bio","date":"2027-01-18"},{"type":"restmuell","date":"2027-01-19"},{"type":"bio","date":"2027-01-25"},{"type":"papier","date":"2027-01-28"},{"type":"gelb","date":"2027-01-28"},{"type":"bio","date":"2027-02-01"},{"type":"restmuell","date":"2027-02-02"},{"type":"bio","date":"2027-02-08"},{"type":"bio","date":"2027-02-15"},{"type":"restmuell","date":"2027-02-16"},{"type":"bio","date":"2027-02-22"},{"type":"papier","date":"2027-02-25"},{"type":"gelb","date":"2027-02-25"},{"type":"bio","date":"2027-03-01"},{"type":"restmuell","date":"2027-03-02"},{"type":"altpapier_verein","date":"2027-03-06"},{"type":"bio","date":"2027-03-08"},{"type":"bio","date":"2027-03-15"},{"type":"restmuell","date":"2027-03-16"},{"type":"bio","date":"2027-03-22"},{"type":"papier","date":"2027-03-25"},{"type":"gelb","date":"2027-03-25"},{"type":"bio","date":"2027-03-30"},{"type":"restmuell","date":"2027-03-31"}];
 
@@ -967,12 +967,14 @@ function wCode(code){
   if(code<=67)return{desc:'Regen',icon:'ti-cloud-rain',animClass:'weather-icon-rain'};
   if(code<=77)return{desc:'Schnee',icon:'ti-snowflake',animClass:''};
   if(code<=82)return{desc:'Regenschauer',icon:'ti-cloud-rain',animClass:'weather-icon-rain'};
+  if(code<=86)return{desc:'Schneeschauer',icon:'ti-snowflake',animClass:''};
   return{desc:'Gewitter',icon:'ti-bolt',animClass:''};
 }
 
 function renderWSH(){
   const now=new Date(),dow=now.getDay(),h=now.getHours()+now.getMinutes()/60;
-  const isSummer=(now.getMonth()+1)>=3&&(now.getMonth()+1)<=10;
+  const md=(now.getMonth()+1)*100+now.getDate();
+  const isSummer=md>=315&&md<=1031;
   const sched=isSummer?WSH_SOMMER:WSH_WINTER;
   const statusEl=document.getElementById('wsh-status'),hoursEl=document.getElementById('wsh-hours');
   if(!statusEl)return;
@@ -982,7 +984,7 @@ function renderWSH(){
   const[open,close]=parts.map(t=>{const[hh,mm]=t.split(':');return parseInt(hh)+parseInt(mm)/60;});
   const isOpen=h>=open&&h<close;
   statusEl.className=isOpen?'wsh-status-open':'wsh-status-closed';
-  statusEl.innerHTML=isOpen?`<span class="status-dot" style="background:var(--ok)"></span>Geöffnet · bis ${parts[1]} Uhr`:'<span class="status-dot" style="background:var(--bad)"></span>Heute geschlossen';
+  statusEl.innerHTML=isOpen?`<span class="status-dot" style="background:var(--ok)"></span>Geöffnet · bis ${parts[1]} Uhr`:(h<open?`<span class="status-dot" style="background:var(--bad)"></span>Geschlossen · öffnet ${parts[0]} Uhr`:'<span class="status-dot" style="background:var(--bad)"></span>Jetzt geschlossen');
   hoursEl.textContent=dow===6?`Sa ${timeStr} Uhr`:`Mo–Fr ${sched.weekday} Uhr`;
 }
 function openWSHModal(){document.getElementById('wsh-modal').classList.add('open');}
@@ -1044,7 +1046,14 @@ function addPickup(){
   pickups.sort((a,b)=>a.date.localeCompare(b.date));
   save();renderMuell();renderHomePickups();checkOnboarding();showToast('Termin hinzugefügt');
 }
-function deletePickup(id){pickups=pickups.filter(p=>p.id!==id);checkedIds=checkedIds.filter(c=>c!==id);save();renderMuell();renderHomePickups();checkOnboarding();}
+function deletePickup(id){
+  const gone=pickups.find(p=>p.id===id);
+  if(gone&&gone.source==='goa'){
+    const del=lsGet('goaDeleted',[]);
+    del.push(`${gone.type}|${gone.date}`);
+    storageSet('goaDeleted',del.slice(-300));
+  }
+  pickups=pickups.filter(p=>p.id!==id);checkedIds=checkedIds.filter(c=>c!==id);save();renderMuell();renderHomePickups();checkOnboarding();}
 function toggleCheck(id){
   if(checkedIds.includes(id))checkedIds=checkedIds.filter(c=>c!==id);
   else checkedIds.push(id);
@@ -1221,10 +1230,13 @@ async function loadTermineFromAPI(){
     finally{ clearTimeout(tid); }
     if(!res.ok)throw new Error('HTTP '+res.status);
     const raw=await res.text();
+    const prevDeleted=lsGet('goaDeleted',[]);
+    try{localStorage.setItem('goaDeleted','[]');}catch(e){} // bewusstes Neuladen holt alles zurück
     const added=ingestTermine(raw);
-    if(added<0)throw new Error('Antwort nicht lesbar');
+    if(added<0){storageSet('goaDeleted',prevDeleted);throw new Error('Antwort nicht lesbar');}
     goaAddress={kommune,strasse,hnr,kommuneLabel,strasseLabel,hnrLabel};
     storageSet('goaSync',{ts:Date.now(),v:GOA_DATA_VERSION});
+    storageSet('goaDeleted',[]);
     const coords=await geocodeKommune(kommuneLabel);
     if(coords){goaAddress.lat=coords.lat;goaAddress.lng=coords.lng;}
     storageSet('goaAddress',goaAddress);
@@ -1305,7 +1317,8 @@ function mergeTermineArray(arr,opts){
   let added=0;
   if(replace){
     const manual=pickups.filter(p=>p.source==='manual'&&!seen.has(keyOf(p)));
-    const fresh=incoming.map(n=>{
+    const deleted=new Set(lsGet('goaDeleted',[]));
+    const fresh=incoming.filter(n=>!deleted.has(`${n.type}|${n.date}`)).map(n=>{
       const old=oldByKey.get(keyOf(n));
       if(!old)added++;
       return {...n,id:old?old.id:newId(),source:'goa'}; // ID behalten -> Häkchen bleiben
@@ -1350,6 +1363,7 @@ async function autoSyncTermine(force){
   if(goaSyncRunning)return false;
   if(!goaAddress||!goaAddress.kommune||!goaAddress.strasse)return false;
   const meta=lsGet('goaSync',null);
+  if(meta&&meta.paused&&!force)return false; // Nutzer hat bewusst alles gelöscht
   const fresh=meta&&meta.v===GOA_DATA_VERSION&&(Date.now()-meta.ts)<GOA_SYNC_INTERVAL;
   if(fresh&&!force)return false;
   goaSyncRunning=true;
@@ -1614,8 +1628,8 @@ function renderSpritPreviewHome(stations){
     return `<div class="pickup-row ${!s.isOpen?'past':''}" style="padding-left:16px;cursor:pointer" onclick="openStationMaps(spritHomeStations[${i}])">
       <div class="rank-dot" style="background:${rankBg};color:${rankC}">${i+1}</div>
       <div class="pickup-info">
-        <div class="pickup-type">${s.brand||s.name}</div>
-        <div class="pickup-date">${ort?ort+' · ':''}${dist}${!s.isOpen?' · geschlossen':''}</div>
+        <div class="pickup-type">${escHtml(s.brand||s.name)}</div>
+        <div class="pickup-date">${ort?escHtml(ort)+' · ':''}${dist}${!s.isOpen?' · geschlossen':''}</div>
       </div>
       <div style="text-align:right;flex-shrink:0;display:flex;align-items:center;gap:6px">
         <div class="sprit-price-big" style="color:${i===0?'var(--accent)':'var(--text)'}">${priceStr.slice(0,-1)}<sup style="font-size:11px">${priceStr.slice(-1)}</sup></div>
@@ -1652,7 +1666,7 @@ function renderSpritList(stations){
     return;
   }
   const src=spritGpsCoords?'Dein Standort':((goaAddress&&goaAddress.kommuneLabel)?goaAddress.kommuneLabel:'Mögglingen');
-  document.getElementById('sprit-updated').textContent=`${src} · Aktualisiert ${new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr · Tankerkönig`;
+  document.getElementById('sprit-updated').textContent=`${src} · Aktualisiert ${new Date((!spritGpsCoords&&spritCache&&spritCache.ts)||Date.now()).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr · Tankerkönig`;
   wrap.innerHTML=`<div class="card" style="margin:0 16px;overflow:hidden">
     ${valid.slice(0,8).map((s,i)=>{
       const price=s[activeFuel],priceStr=price.toFixed(3);
@@ -1662,8 +1676,8 @@ function renderSpritList(stations){
       return `<div class="pickup-row ${!s.isOpen?'past':''}" style="animation:cardIn 0.35s ease ${i*40}ms both;padding-left:16px;cursor:pointer" onclick="openStationMaps(spritTabStations[${i}])">
         <div class="rank-dot" style="background:${rankBg};color:${rankC}">${i+1}</div>
         <div class="pickup-info">
-          <div class="pickup-type">${s.brand||s.name}</div>
-          <div class="pickup-date">${ort?ort+' · ':''}${dist}${!s.isOpen?' · geschlossen':''}</div>
+          <div class="pickup-type">${escHtml(s.brand||s.name)}</div>
+          <div class="pickup-date">${ort?escHtml(ort)+' · ':''}${dist}${!s.isOpen?' · geschlossen':''}</div>
         </div>
         <div style="text-align:right;flex-shrink:0;display:flex;align-items:center;gap:6px">
           <div class="sprit-price-big" style="color:${i===0?'var(--accent)':'var(--text)'}">${priceStr.slice(0,-1)}<sup style="font-size:11px">${priceStr.slice(-1)}</sup></div>
@@ -1690,7 +1704,7 @@ function renderVisibilitySettings(){
     </div>`).join('');
 }
 function toggleType(key,visible){if(visible)hiddenTypes=hiddenTypes.filter(t=>t!==key);else if(!hiddenTypes.includes(key))hiddenTypes.push(key);storageSet('hiddenTypes',hiddenTypes);renderMuell();renderHomePickups();}
-function clearAll(){if(!confirm('Wirklich alle Termine löschen?'))return;pickups=[];checkedIds=[];save();renderMuell();renderHomePickups();checkOnboarding();showToast('Alle Termine gelöscht');}
+function clearAll(){if(!confirm('Wirklich alle Termine löschen?'))return;pickups=[];checkedIds=[];storageSet('goaSync',{ts:Date.now(),v:GOA_DATA_VERSION,paused:true});storageSet('goaDeleted',[]);save();renderMuell();renderHomePickups();checkOnboarding();showToast('Alle Termine gelöscht');}
 function showInstallHint(){const el=document.getElementById('install-hint');el.style.display=el.style.display==='block'?'none':'block';}
 
 // ── PWA: läuft die App installiert (Homescreen) oder im Browser-Tab? ──
@@ -1788,8 +1802,16 @@ function renderStationTabs(){
   if(timeEl&&!timeEl.value)timeEl.value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
 }
 function selectStation(i){activeBusStation=parseInt(i);renderStationTabs();loadDepartures(true);}
-function updateBusTime(){stopAutoRefresh();loadDepartures(true);}
+// true = Nutzer hat Datum/Uhrzeit selbst gewählt. false = "ab jetzt" (Felder laufen mit der Uhr mit).
+let busTimeManual=false;
+function busNowParts(){
+  const n=new Date();
+  return {date:n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),
+          time:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
+}
+function updateBusTime(){busTimeManual=true;stopAutoRefresh();loadDepartures(true);}
 function resetToNow(){
+  busTimeManual=false;
   const n=new Date();
   document.getElementById('bus-date').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
   document.getElementById('bus-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
@@ -1818,7 +1840,11 @@ function setDirection(dir){
   applyDirectionFilter();
 }
 function applyDirectionFilter(){
-  if(!allDepartures.length)return;
+  if(!allDepartures.length){
+    // vorher blieb hier "Lade Abfahrten…" für immer stehen
+    document.getElementById('bus-container').innerHTML='<div class="empty-state"><i class="ti ti-bus-off"></i><p>Keine Abfahrten gefunden</p></div>';
+    return;
+  }
   let filtered=allDepartures;
   if(activeDirection!=='all'){
     const kw=DIRECTIONS[activeDirection]||[];
@@ -1858,13 +1884,17 @@ async function loadDepartures(showLoader=true){
   const stop=BUS_STATIONS[activeBusStation];
   try{
     const dateEl=document.getElementById('bus-date'),timeEl=document.getElementById('bus-time');
-    const dateVal=dateEl?.value||'',timeVal=timeEl?.value||'';
-    const today=new Date(),todayStr=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
-    const nowTime=String(today.getHours()).padStart(2,'0')+':'+String(today.getMinutes()).padStart(2,'0');
-    const isNow=(!dateVal||dateVal===todayStr)&&(!timeVal||timeVal===nowTime);
-    let fetchUrl=`${WORKER_URL}/departures?stop=${stop.key}&limit=25`;
-    if(dateVal&&dateVal!==todayStr)fetchUrl+=`&date=${dateVal}`;
-    if(timeVal&&!isNow)fetchUrl+=`&time=${timeVal}`;
+    // Im "Jetzt"-Modus laufen die Felder mit der Uhr mit — sonst fragt die App nach
+    // Stunden/Tagen offener App noch die alte Zeit ab und zeigt "Keine Abfahrten".
+    const nowP=busNowParts();
+    if(!busTimeManual||!dateEl?.value||!timeEl?.value){
+      if(dateEl)dateEl.value=nowP.date;
+      if(timeEl)timeEl.value=nowP.time;
+    }
+    const dateVal=dateEl?.value||nowP.date,timeVal=timeEl?.value||nowP.time;
+    // Datum UND Uhrzeit immer mitsenden: der Worker rechnet intern in UTC und
+    // würde ohne beide Angaben 1–2 Stunden in der Vergangenheit starten.
+    let fetchUrl=`${WORKER_URL}/departures?stop=${stop.key}&limit=25&date=${dateVal}&time=${timeVal}`;
     const ctrl=new AbortController(),tid=setTimeout(()=>ctrl.abort(),10000);
     const res=await fetch(fetchUrl,{signal:ctrl.signal});clearTimeout(tid);
     if(!res.ok)throw new Error('HTTP '+res.status);
@@ -1941,8 +1971,8 @@ function getBusLineColor(name){
   const n=(name||'').toUpperCase();
   if(n.startsWith('RE')||n.startsWith('RB')||n.startsWith('MEX'))return{bg:'rgba(154,100,47,0.14)',text:'#9A642F'};
   if(n.startsWith('IC')||n.startsWith('EC'))return{bg:'rgba(140,59,46,0.14)',text:'#8C3B2E'};
-  if(n.startsWith('S'))return{bg:'rgba(74,107,79,0.16)',text:'#4A6B4F'};
   if(n.startsWith('SEV'))return{bg:'rgba(154,107,47,0.16)',text:'#9A6B2F'};
+  if(n.startsWith('S'))return{bg:'rgba(74,107,79,0.16)',text:'#4A6B4F'};
   const num=parseInt((name||'').replace(/\D/g,''))||0;
   if(num>=7900&&num<=7999)return{bg:'rgba(154,107,47,0.16)',text:'#9A6B2F'};
   if(num>=260&&num<=270)return{bg:'rgba(62,90,119,0.14)',text:'#3E5A77'};
@@ -1963,8 +1993,8 @@ async function searchConnection(){
   container.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:13px">Suche Verbindungen…</p></div>';
   try{
     let fetchUrl=`${WORKER_URL}/trip?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
-    if(dateVal)fetchUrl+=`&date=${dateVal}`;
-    if(timeVal)fetchUrl+=`&time=${timeVal}`;
+    const conNow=busNowParts();
+    fetchUrl+=`&date=${dateVal||conNow.date}&time=${timeVal||conNow.time}`;
     const ctrl=new AbortController(),tid=setTimeout(()=>ctrl.abort(),15000);
     const res=await fetch(fetchUrl,{signal:ctrl.signal});clearTimeout(tid);
     if(!res.ok)throw new Error('HTTP '+res.status);
@@ -2499,13 +2529,28 @@ function scheduleAllReminders(){
       const t=TYPES[p.type]||TYPES.sonstiges,days=settings.reminderDays;
       scheduledTimers.push(setTimeout(()=>{
         if(Notification.permission==='granted'&&settings.notificationsEnabled)
-          new Notification(`${t.label} – Tonne rausstellen`,{body:`Abholung am ${fmtDate(p.date)}${days>0?' (in '+days+' Tag'+(days>1?'en':'')+')':' (heute)'}`,icon:'icon-192.png',tag:`pickup-${p.id}`,requireInteraction:true});
+          showLocalNotification(`${pickupLabel(p)} – Tonne rausstellen`,{body:`Abholung am ${fmtDate(p.date)}${days>0?' (in '+days+' Tag'+(days>1?'en':'')+')':' (heute)'}`,icon:'icon-192.png',tag:`pickup-${p.id}`,requireInteraction:true});
       },ms));
     }
   });
 }
 function refreshReminders(){scheduleAllReminders();showToast('Erinnerungen aktualisiert');}
-function testNotification(){if(Notification.permission!=='granted'){showToast('Erst Benachrichtigungen aktivieren');return;}new Notification('Hausmüll – Tonne rausstellen',{body:'Test-Erinnerung der Ostalb App.',icon:'icon-192.png'});showToast('Test gesendet');}
+// Android-Chrome erlaubt kein "new Notification()" (Illegal constructor) — dort
+// muss die Meldung über den Service Worker laufen. Fallback für Desktop bleibt.
+async function showLocalNotification(title,opts){
+  try{
+    if('serviceWorker' in navigator){
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg&&reg.showNotification){await reg.showNotification(title,opts);return true;}
+    }
+  }catch(e){}
+  try{new Notification(title,opts);return true;}catch(e){return false;}
+}
+async function testNotification(){
+  if(!('Notification' in window)||Notification.permission!=='granted'){showToast('Erst Benachrichtigungen aktivieren');return;}
+  const ok=await showLocalNotification('Hausmüll – Tonne rausstellen',{body:'Test-Erinnerung der Ostalb App.',icon:'icon-192.png'});
+  showToast(ok?'Test gesendet':'Test konnte nicht angezeigt werden');
+}
 
 function startGreeting(){
   setInterval(()=>{
@@ -2522,7 +2567,7 @@ function showToast(msg){const t=document.getElementById('toast');t.textContent=m
 
 // ── INIT — bleibt IMMER ganz am Ende. Erst hier sind alle const/let initialisiert. ──
 function init(){
-  document.getElementById('add-date').value=new Date().toISOString().split('T')[0];
+  document.getElementById('add-date').value=busNowParts().date;
   document.getElementById('reminder-days').value=settings.reminderDays;
   document.getElementById('reminder-time').value=settings.reminderTime;
 
