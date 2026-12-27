@@ -282,7 +282,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="app.css?v=18">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -457,33 +457,23 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <button id="bus-mode-con" onclick="setBusMode('con')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s">Verbindung</button>
   </div>
   <div id="bus-dep-panel">
-    <div id="bus-loc-hint" style="display:none;margin:10px 16px 0;padding:9px 12px;background:var(--bg3);border-radius:var(--r);font-size:13px;color:var(--text2);line-height:1.45"><i class="ti ti-info-circle" style="font-size:14.5px;margin-right:5px;vertical-align:-1px"></i>Fahrpläne sind aktuell nur für Mögglingen verfügbar. Ostalb-weite Haltestellen folgen.</div>
-    <div style="padding:10px 16px 6px;display:flex;align-items:center;justify-content:space-between">
-      <div style="font-size:13px;font-weight:600;color:var(--text3)" id="bus-station-name">Mögglingen Bahnhof</div>
-      <div style="display:flex;align-items:center;gap:6px">
-        <span id="bus-autoupdate-lbl" style="font-size:13px;color:var(--text3)"></span>
-        <button class="icon-btn" onclick="toggleFavorite()" id="fav-btn" aria-label="Favorit" style="width:30px;height:30px;font-size:16px"><i class="ti ti-star" id="fav-icon"></i></button>
-        <button class="icon-btn" onclick="loadDepartures(true)" aria-label="Aktualisieren" style="width:30px;height:30px;font-size:16px"><i class="ti ti-refresh" id="bus-refresh-icon"></i></button>
+    <div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="halt-q" aria-label="Haltestelle oder Ort suchen" placeholder="Haltestelle oder Ort" autocomplete="off" enterkeyhint="search" oninput="haltSuche()"><button id="halt-x" hidden aria-label="Suche leeren" onclick="haltLeeren(true)"><i class="ti ti-x"></i></button></div>
+    <div id="halt-treffer" aria-live="polite" hidden></div>
+    <h2 id="bus-station-name" class="nur-vorlesen">Haltestelle</h2>
+    <div id="halt-kopf">
+      <div id="halt-wahl">
+        <select aria-label="Haltestelle in der Nähe" id="bus-station-select" onchange="selectStation(this.value)"></select>
+        <i class="ti ti-chevron-down" aria-hidden="true"></i>
       </div>
-    </div>
-    <div style="padding:0 16px 8px">
-      <div style="position:relative">
-        <select aria-label="Haltestelle" id="bus-station-select" onchange="selectStation(this.value)" style="width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 36px 8px 12px;font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none"></select>
-        <i class="ti ti-chevron-down" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3);pointer-events:none"></i>
-      </div>
+      <button class="icon-btn" onclick="toggleFavorite()" id="fav-btn" aria-label="Als Stammhaltestelle merken" aria-pressed="false"><i class="ti ti-star" id="fav-icon"></i></button>
+      <button class="icon-btn" onclick="loadDepartures(true)" aria-label="Aktualisieren"><i class="ti ti-refresh" id="bus-refresh-icon"></i></button>
     </div>
     <div style="padding:0 16px 8px;display:flex;gap:8px;align-items:center">
       <input type="date" aria-label="Datum" id="bus-date" onchange="updateBusTime()" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 12px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
       <input type="time" aria-label="Uhrzeit" id="bus-time" onchange="updateBusTime()" style="width:90px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 10px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
       <button onclick="resetToNow()" style="width:34px;height:34px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:16px;flex-shrink:0" title="Jetzt"><i class="ti ti-clock-hour-3"></i></button>
     </div>
-    <div style="display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none">
-      <button class="chip active" id="dir-all" onclick="setDirection('all')">Alle</button>
-      <button class="chip" id="dir-aalen" onclick="setDirection('aalen')">→ Aalen</button>
-      <button class="chip" id="dir-schorndorf" onclick="setDirection('schorndorf')">→ Schorndorf</button>
-      <button class="chip" id="dir-stuttgart" onclick="setDirection('stuttgart')">→ Stuttgart</button>
-      <button class="chip" id="dir-gmuend" onclick="setDirection('gmuend')">→ Gmünd</button>
-    </div>
+    <div class="chip-bar" id="bus-richtung" role="group" aria-label="Richtung"></div>
     <div id="bus-container">
       <div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:14.5px">Lade Abfahrten…</p></div>
     </div>
@@ -492,7 +482,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
       <div style="position:relative">
         <i class="ti ti-map-pin" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3)"></i>
-        <input type="text" aria-label="Von" id="con-from" placeholder="Von (z.B. Mögglingen Bahnhof)" value="Mögglingen Bahnhof"
+        <input type="text" aria-label="Von" id="con-from" oninput="this.dataset.selbst=1" placeholder="Von (z. B. Ellwangen Bahnhof)"
           style="width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none">
       </div>
       <div style="display:flex;align-items:center;gap:8px">
@@ -780,6 +770,9 @@ let goaAddress  = lsGet('goaAddress',null);
 let goaKommunen = null;
 // Eigenständiger App-Standort. Default = Mögglingen (Heimatbasis).
 // Wird aus der gewählten GOA-Kommune gefüllt; später ggf. manuell überschreibbar.
+const GEMEINDE_LAGE={'Aalen':[48.838,10.093],'Abtsgmünd':[48.895,10.002],'Adelmannsfelden':[48.955,10.005],'Bartholomä':[48.754,9.988],'Böbingen':[48.82,9.921],'Bopfingen':[48.858,10.354],'Durlangen':[48.856,9.797],'Ellenberg':[49.017,10.217],'Ellwangen':[48.962,10.132],'Eschach':[48.888,9.87],'Essingen':[48.809,10.028],'Göggingen':[48.861,9.884],'Gschwend':[48.933,9.744],'Heubach':[48.793,9.934],'Heuchlingen':[48.852,9.944],'Hüttlingen':[48.893,10.101],'Iggingen':[48.832,9.879],'Jagstzell':[49.031,10.098],'Kirchheim':[48.879,10.4],'Lauchheim':[48.871,10.242],'Leinzell':[48.849,9.877],'Lorch':[48.798,9.691],'Mögglingen':[48.825,9.9589],'Mutlangen':[48.826,9.797],'Neresheim':[48.755,10.33],'Neuler':[48.928,10.069],'Obergröningen':[48.894,9.909],'Oberkochen':[48.784,10.105],'Rainau':[48.917,10.14],'Riesbürg':[48.856,10.433],'Rosenberg':[49.019,10.03],'Ruppertshofen':[48.883,9.815],'Schechingen':[48.873,9.917],'Schwäbisch Gmünd':[48.799,9.798],'Spraitbach':[48.881,9.762],'Stödtlen':[49,10.3],'Täferrot':[48.85,9.838],'Tannhausen':[48.979,10.361],'Unterschneidheim':[48.933,10.367],'Waldstetten':[48.766,9.821],'Westhausen':[48.883,10.183],'Wört':[49.03,10.272]};
+// Feste Lage je Gemeinde: Die Namenssuche fand z. B. Rosenberg in Texas und Heubach in der Schweiz.
+{const l=goaAddress&&GEMEINDE_LAGE[goaAddress.kommuneLabel];if(l&&(goaAddress.lat!==l[0]||goaAddress.lng!==l[1])){goaAddress.lat=l[0];goaAddress.lng=l[1];storageSet('goaAddress',goaAddress);}}
 const DEFAULT_LOC={name:'Mögglingen',lat:48.825,lng:9.9589,kommune:'1338'};
 
 const GREETINGS=['Hallo','Merhaba','Servus','Grüß Gott','Guten Tag','Hey','Willkommen','Salut'];
@@ -794,24 +787,13 @@ const VAPID_PUBLIC = 'BKPZsH7SysrsrHTabzsGeHT6-IdGXRr4mhIhRxTzzEw1Dx6hZZeYhapRSA
 
 const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Tanken und Laden',bus:'Bus & Bahn',events:'Veranstaltungen',essen:'Essen',mehr:'Mehr'};
 
-const BUS_STATIONS=[
-  {key:'bahnhof',       name:'Mögglingen Bahnhof',     type:'train'},
-  {key:'bahnhof_bus',   name:'Bahnhof (Bussteig)',      type:'bus'},
-  {key:'mitte',         name:'Mitte',                   type:'bus'},
-  {key:'raiba',         name:'Raiffeisenbank',          type:'bus'},
-  {key:'schule',        name:'Schule',                  type:'bus'},
-  {key:'rosenstrasse',  name:'Rosenstraße',             type:'bus'},
-  {key:'nelkenstrasse', name:'Nelkenstraße',            type:'bus'},
-  {key:'lauterstrasse', name:'Lauterstraße Süd',        type:'bus'},
-  {key:'bruhlfeld',     name:'Im Brühlfeld',            type:'bus'},
-  {key:'gollenhof',     name:'Gollenhof',               type:'bus'},
-];
-let activeBusStation=0, allDepartures=[], activeDirection='all';
-let favStation=lsGet('favBusStation',0);
+const HALT_MOEGGLINGEN={id:'de:08136:7101',name:'Bahnhof',ort:'Mögglingen',zug:true,dist:0};
+let busListe=[],busHalt=null,busFuerOrt=null,allDepartures=[],activeDirection='all';
+let busFav=lsGet('busFav',null);
 let busMode='dep';
 let autoRefreshTimer=null;
 let lastRefreshTime=null;
-const DIRECTIONS={aalen:['aalen'],schorndorf:['schorndorf','waiblingen'],stuttgart:['stuttgart','waiblingen','schorndorf'],gmuend:['gmünd','gmuend','schwäbisch']};
+
 
 
 async function loadFromDB(){
@@ -847,7 +829,7 @@ function switchTab(tab){
   if(tab==='home'){renderHome();stopAutoRefresh();}
   if(tab==='muell'){renderMuell();if(muellAnsicht==='wohin')renderWohin();if(muellAnsicht==='hoefe')renderHoefe();}
   if(tab==='sprit'){spritZeigen();}
-  if(tab==='bus'){if(!isMoegglingen()&&!busModeGewaehlt){busModeGewaehlt=true;document.getElementById('con-from').value=goaAddress.kommuneLabel;setBusMode('con');}loadFavoriteOnOpen();renderStationTabs();loadDepartures(true);startAutoRefresh();}
+  if(tab==='bus')busOeffnen();
   if(tab==='events'){renderEventsList();}
   if(tab==='essen'){essenZeigen();}
   if(tab==='mehr'){renderVisibilitySettings();}
@@ -1350,6 +1332,7 @@ function renderGoaSavedHint(){
 // ── App-Standort: aus gewählter GOA-Kommune abgeleitet, eigenständig gespeichert ──
 async function geocodeKommune(name){
   if(!name)return null;
+  const l=GEMEINDE_LAGE[name];if(l)return{lat:l[0],lng:l[1]};
   try{
     const ctrl=new AbortController();const tid=setTimeout(()=>ctrl.abort(),8000);
     const res=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=1&language=de&country=DE`,{signal:ctrl.signal});
@@ -1383,8 +1366,7 @@ function updateLocationUI(){
     } else { g.href='https://www.ostalbkreis.de'; gs.textContent='Ostalbkreis'; }
   }
   renderWSH();renderStart();
-  const bh=document.getElementById('bus-loc-hint');
-  if(bh)bh.style.display=isMoegglingen()?'none':'block';
+  if(typeof kachelBus==='function'&&busFuerOrt&&busFuerOrt!==getActiveLocation().name){busKachelTs=0;busKachelDaten=null;kachelBus();if(activeTab==='bus')busOeffnen();}
 }
 
 async function initGoaAddress(){
@@ -1724,18 +1706,61 @@ function setBusMode(mode){
     if(timeEl&&!timeEl.value)timeEl.value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
   }
 }
-function renderStationTabs(){
-  const sel=document.getElementById('bus-station-select');
-  if(sel)sel.innerHTML=BUS_STATIONS.map((s,i)=>`<option value="${i}" ${i===activeBusStation?'selected':''}>${s.type==='train'?'Zug':'Bus'} · ${s.name}${i===favStation?' ★':''}</option>`).join('');
-  const nameEl=document.getElementById('bus-station-name');
-  if(nameEl)nameEl.textContent=BUS_STATIONS[activeBusStation].name;
-  updateFavBtn();
-  const n=new Date();
-  const dateEl=document.getElementById('bus-date'),timeEl=document.getElementById('bus-time');
-  if(dateEl&&!dateEl.value)dateEl.value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
-  if(timeEl&&!timeEl.value)timeEl.value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+const haltOrt=h=>(h.ort||'').replace(/\s*\(.*?\)/g,'').trim();
+const haltTitel=h=>{const o=haltOrt(h);return o&&!h.name.startsWith(o)?o+', '+h.name:h.name;};
+// Haltestellen rund um den gewählten Ort, 30 Tage gemerkt
+async function busHalteLaden(){
+  const l=getActiveLocation(),c=lsGet('busHalte',null);
+  if(busFuerOrt===l.name&&busListe.length)return;
+  let st=c&&c.ort===l.name&&Date.now()-c.ts<2592e6?c.stops:null;
+  if(!st){
+    const ctrl=new AbortController(),tid=setTimeout(()=>ctrl.abort(),10000);
+    try{const r=await fetch(`${WORKER_URL}/nearby?lat=${l.lat}&lng=${l.lng}`,{signal:ctrl.signal});const d=await r.json();if(!r.ok||!(d.stops||[]).length)throw 0;st=d.stops.map(({id,name,ort,zug,dist})=>({id,name,ort,zug,dist}));storageSet('busHalte',{ort:l.name,ts:Date.now(),stops:st});}
+    catch(e){if(l.name===DEFAULT_LOC.name)st=[HALT_MOEGGLINGEN];else throw new Error('Haltestellen gerade nicht erreichbar');}
+    finally{clearTimeout(tid);}
+  }
+  if(getActiveLocation().name!==l.name)return busHalteLaden();
+  busListe=st;busFuerOrt=l.name;
+  const alt=lsGet('favBusStation',0);if(alt&&!busFav&&isMoegglingen()){const n=[,,'Mitte','Raiffeisenbank','Schule','Rosenstraße','Nelkenstraße','Lauterstraße Süd','Im Brühlfeld','Gollenhof'][alt],h=n&&st.find(x=>x.name.includes(n));if(h){busFav={...h,fuer:l.name};storageSet('busFav',busFav);}storageSet('favBusStation',0);}
+  busHalt=busFav&&busFav.fuer===l.name?busFav:haltStandard(st);
 }
-function selectStation(i){activeBusStation=parseInt(i);renderStationTabs();loadDepartures(true);}
+// Bahnhof im Ort, sonst zentraler Halt, sonst der nächste
+function haltStandard(st){
+  return st.find(h=>h.zug&&h.dist<1500)||st.find(h=>h.dist<900&&/ZOB|busbahnhof/i.test(h.name))||st.find(h=>h.dist<900&&/rathaus|marktplatz|ortsmitte|^mitte/i.test(h.name))||st[0];
+}
+async function busOeffnen(){
+  renderStationTabs();startAutoRefresh();
+  try{await busHalteLaden();}catch(e){document.getElementById('bus-container').innerHTML=`<div class="card leer"><p>${escHtml(e.message)}</p><button class="btn-secondary" onclick="busOeffnen()"><i class="ti ti-refresh"></i>Nochmal versuchen</button></div>`;return;}
+  renderStationTabs();
+  const v=document.getElementById('con-from');if(!v.dataset.selbst)v.value=haltTitel(busHalt);
+  loadDepartures(true);
+}
+function renderStationTabs(){
+  const sel=document.getElementById('bus-station-select'),h=busHalt;
+  document.getElementById('halt-wahl').hidden=!busListe.length;
+  if(sel&&h){
+    const opt=x=>`<option value="${escHtml(x.id)}"${x.id===h.id?' selected':''}>${escHtml(haltTitel(x))}</option>`,nah=busListe.filter(x=>!x.zug).slice(0,40),zug=busListe.filter(x=>x.zug);
+    sel.innerHTML=(busListe.some(x=>x.id===h.id)?'':`<optgroup label="Gewählt">${opt(h)}</optgroup>`)+(zug.length?`<optgroup label="Bahnhöfe">${zug.map(opt).join('')}</optgroup>`:'')+`<optgroup label="Haltestellen rund um ${escHtml(busFuerOrt||'')}">${nah.map(opt).join('')}</optgroup>`;
+    document.getElementById('bus-station-name').textContent=haltTitel(h);
+  }
+  updateFavBtn();
+  const n=busNowParts(),dateEl=document.getElementById('bus-date'),timeEl=document.getElementById('bus-time');
+  if(dateEl&&!dateEl.value)dateEl.value=n.date;
+  if(timeEl&&!timeEl.value)timeEl.value=n.time;
+}
+function haltSetzen(h){busHalt=h;activeDirection='all';busKachelTs=0;busKachelDaten=null;renderStationTabs();const v=document.getElementById('con-from');if(!v.dataset.selbst)v.value=haltTitel(h);loadDepartures(true);}
+function selectStation(id){const h=busListe.find(x=>x.id===id);if(h)haltSetzen(h);}
+let haltT=null,haltNr=0,haltFunde=[];
+function haltSuche(){
+  const q=document.getElementById('halt-q').value.trim(),box=document.getElementById('halt-treffer');document.getElementById('halt-x').hidden=!q;clearTimeout(haltT);const nr=++haltNr;
+  if(q.length<3){box.hidden=true;box.innerHTML='';return;}
+  haltT=setTimeout(async()=>{
+    let t;try{const r=await fetch(`${WORKER_URL}/search?q=${encodeURIComponent(q)}`);if(!r.ok)throw 0;haltFunde=(await r.json()).stops||[];t=haltFunde.length?haltFunde.slice(0,8).map((h,i)=>`<button onclick="haltNehmen(${i})"><i class="ti ${h.zug?'ti-train':'ti-bus'}" aria-hidden="true"></i><span>${escHtml(haltTitel(h))}</span></button>`).join(''):'<p>Keine Haltestelle im Ostalbkreis gefunden</p>';}catch(e){t='<p>Suche gerade nicht erreichbar</p>';}
+    if(nr!==haltNr)return;box.innerHTML=t;box.hidden=false;
+  },300);
+}
+function haltNehmen(i){const h=haltFunde[i];haltLeeren();document.getElementById('halt-q').blur();haltSetzen(h);}
+function haltLeeren(f){const q=document.getElementById('halt-q');q.value='';haltSuche();if(f)q.focus();}
 // true = Nutzer hat Datum/Uhrzeit selbst gewählt. false = "ab jetzt" (Felder laufen mit der Uhr mit).
 let busTimeManual=false;
 function busNowParts(){
@@ -1752,43 +1777,30 @@ function resetToNow(){
   loadDepartures(true);startAutoRefresh();
 }
 function toggleFavorite(){
-  favStation=favStation===activeBusStation?0:activeBusStation;
-  try{localStorage.setItem('favBusStation',favStation);}catch(e){}
-  updateFavBtn();renderStationTabs();
-  showToast(favStation===activeBusStation?'★ Als Favorit gespeichert':'Favorit entfernt');
+  if(!busHalt)return;
+  const weg=busFav&&busFav.id===busHalt.id;busFav=weg?null:{...busHalt,fuer:getActiveLocation().name};
+  storageSet('busFav',busFav);updateFavBtn();
+  showToast(weg?'Nicht mehr gemerkt':'Gemerkt. Steht jetzt auch auf der Startseite');
 }
 function updateFavBtn(){
-  const icon=document.getElementById('fav-icon');
-  if(!icon)return;
-  const isFav=favStation===activeBusStation;
-  icon.className=isFav?'ti ti-star-filled':'ti ti-star';
-  const btn=document.getElementById('fav-btn');
-  if(btn)btn.style.color=isFav?'#9A7B2F':'';
+  const f=!!(busFav&&busHalt&&busFav.id===busHalt.id),b=document.getElementById('fav-btn');
+  document.getElementById('fav-icon').className=f?'ti ti-star-filled':'ti ti-star';b.setAttribute('aria-pressed',f);
 }
-function loadFavoriteOnOpen(){if(favStation!==activeBusStation)activeBusStation=favStation;}
-function setDirection(dir){
-  activeDirection=dir;
-  ['all','aalen','schorndorf','stuttgart','gmuend'].forEach(d=>{
-    const el=document.getElementById('dir-'+d);if(el)el.classList.toggle('active',d===dir);
-  });
-  applyDirectionFilter();
+// Richtungen ergeben sich aus den echten Zielen dieser Haltestelle
+const zielOrt=d=>(d.dest||'').split(',')[0].replace(/\s*\(.*?\)/g,'').replace(/\s+(Hbf|Hauptbahnhof|Bahnhof|ZOB)$/i,'').trim();
+function renderRichtungen(){
+  const z={};allDepartures.forEach(d=>{const o=zielOrt(d);if(o)z[o]=(z[o]||0)+1;});
+  const l=Object.keys(z).sort((a,b)=>z[b]-z[a]).slice(0,5),el=document.getElementById('bus-richtung');
+  if(!z[activeDirection])activeDirection='all';
+  el.hidden=l.length<2;if(activeDirection!=='all'&&!l.includes(activeDirection))l.push(activeDirection);
+  el.innerHTML=['all',...l].map(o=>`<button class="chip${o===activeDirection?' active':''}" aria-pressed="${o===activeDirection}" data-o="${escHtml(o)}" onclick="setDirection(this.dataset.o)">${o==='all'?'Alle':'→ '+escHtml(o)}</button>`).join('');
 }
+function setDirection(dir){activeDirection=dir;applyDirectionFilter();}
 function applyDirectionFilter(){
-  if(!allDepartures.length){
-    // vorher blieb hier "Lade Abfahrten…" für immer stehen
-    document.getElementById('bus-container').innerHTML='<div class="empty-state"><i class="ti ti-bus-off"></i><p>Keine Abfahrten gefunden</p></div>';
-    return;
-  }
-  let filtered=allDepartures;
-  if(activeDirection!=='all'){
-    const kw=DIRECTIONS[activeDirection]||[];
-    filtered=allDepartures.filter(d=>kw.some(k=>(d.dest||'').toLowerCase().includes(k)));
-  }
-  if(!filtered.length){
-    document.getElementById('bus-container').innerHTML='<div class="empty-state"><i class="ti ti-map-pin-off"></i><p style="font-size:14.5px">Keine Abfahrten in diese Richtung</p></div>';
-    return;
-  }
-  renderDepartureList(filtered,new Date());
+  renderRichtungen();
+  const c=document.getElementById('bus-container');
+  if(!allDepartures.length){c.innerHTML='<div class="card leer"><p>In den nächsten Stunden fährt hier nichts. Wähle oben eine andere Zeit oder Haltestelle.</p></div>';return;}
+  renderDepartureList(activeDirection==='all'?allDepartures:allDepartures.filter(d=>zielOrt(d)===activeDirection),new Date());
 }
 function startAutoRefresh(){
   stopAutoRefresh();
@@ -1800,12 +1812,6 @@ function startAutoRefresh(){
   },60000);
 }
 function stopAutoRefresh(){if(autoRefreshTimer){clearInterval(autoRefreshTimer);autoRefreshTimer=null;}}
-function updateRefreshLabel(){
-  const lbl=document.getElementById('bus-autoupdate-lbl');
-  if(!lbl||!lastRefreshTime)return;
-  const sec=Math.round((Date.now()-lastRefreshTime)/1000);
-  lbl.textContent=sec<10?'gerade aktualisiert':sec<60?`vor ${sec}s aktuell`:'';
-}
 async function loadDepartures(showLoader=true){
   const container=document.getElementById('bus-container');
   if(!container)return;
@@ -1815,7 +1821,7 @@ async function loadDepartures(showLoader=true){
     setTimeout(()=>{icon.style.transition='';icon.style.transform='';},600);
   }
   if(showLoader)container.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:14.5px">Lade Abfahrten…</p></div>';
-  const stop=BUS_STATIONS[activeBusStation];
+  const stop=busHalt;if(!stop)return busOeffnen();
   try{
     const dateEl=document.getElementById('bus-date'),timeEl=document.getElementById('bus-time');
     // Im "Jetzt"-Modus laufen die Felder mit der Uhr mit — sonst fragt die App nach
@@ -1828,27 +1834,26 @@ async function loadDepartures(showLoader=true){
     const dateVal=dateEl?.value||nowP.date,timeVal=timeEl?.value||nowP.time;
     // Datum UND Uhrzeit immer mitsenden: der Worker rechnet intern in UTC und
     // würde ohne beide Angaben 1–2 Stunden in der Vergangenheit starten.
-    let fetchUrl=`${WORKER_URL}/departures?stop=${stop.key}&limit=25&date=${dateVal}&time=${timeVal}`;
+    let fetchUrl=`${WORKER_URL}/departures?id=${encodeURIComponent(stop.id)}&limit=30&date=${dateVal}&time=${timeVal}`;
     const ctrl=new AbortController(),tid=setTimeout(()=>ctrl.abort(),10000);
     const res=await fetch(fetchUrl,{signal:ctrl.signal});clearTimeout(tid);
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     if(data.error)throw new Error(data.error);
+    if(stop!==busHalt)return;
     allDepartures=data.departures||[];
     lastRefreshTime=Date.now();
-    updateRefreshLabel();
     updateNextBanner();
     applyDirectionFilter();
   }catch(e){
-    allDepartures=[];
-    if(showLoader)container.innerHTML=`<div style="margin:16px">
-      <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad);margin-bottom:12px">
-        <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
-      </div>
-      <button class="btn-secondary" onclick="loadDepartures(true)"><i class="ti ti-refresh"></i>Nochmal versuchen</button>
-    </div>`;
+    if(stop!==busHalt)return;
+    if(!showLoader&&allDepartures.length)return; // beim stillen Aktualisieren die letzte Liste stehen lassen
+    allDepartures=[];renderRichtungen();updateNextBanner();
+    container.innerHTML='<div class="card leer"><p>Abfahrten gerade nicht erreichbar.</p><button class="btn-secondary" onclick="loadDepartures(true)"><i class="ti ti-refresh"></i>Nochmal versuchen</button></div>';
   }
 }
+const gleis=d=>d.platform?(/^(RE|RB|MEX|IC|EC|S\d|\d{3,4}$)/i.test(d.line)&&busHalt&&busHalt.zug?', Gleis ':', Steig ')+d.platform:'';
+const inZeit=m=>m<=0?'jetzt':m<60?`in ${m} Min`:`in ${Math.floor(m/60)} Std${m%60?' '+m%60+' Min':''}`;
 function updateNextBanner(){
   const banner=document.getElementById('bus-next-banner');
   if(!banner||!allDepartures.length){if(banner)banner.style.display='none';return;}
@@ -1859,13 +1864,13 @@ function updateNextBanner(){
   const planned=new Date(d.planned);
   const hhmm=planned.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   const diffMin=d.diffMin!==undefined?d.diffMin:Math.round((new Date(d.realtime||d.planned)-now)/60000);
-  const inText=diffMin<=0?'jetzt':diffMin===1?'in 1 Min':`in ${diffMin} Min`;
+  const inText=inZeit(diffMin);
   banner.style.display='block';
   document.getElementById('bus-next-line').textContent=d.line;
   document.getElementById('bus-next-line').style.background='rgba(255,255,255,0.12)';
   document.getElementById('bus-next-line').style.color='var(--hero-text)';
   document.getElementById('bus-next-dest').textContent=d.dest;
-  document.getElementById('bus-next-sub').textContent=BUS_STATIONS[activeBusStation].name+(d.platform?' · Gleis '+d.platform:'');
+  document.getElementById('bus-next-sub').textContent=haltTitel(busHalt)+gleis(d);
   document.getElementById('bus-next-time').textContent=hhmm;
   document.getElementById('bus-next-in').textContent=inText;
 }
@@ -1880,22 +1885,22 @@ function renderDepartureList(deps,now){
   if(!lines.length){container.innerHTML='<div class="empty-state"><i class="ti ti-bus-off"></i><p>Keine Abfahrten gefunden</p></div>';return;}
   const ts=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   container.innerHTML=`
-    <div style="font-size:13px;color:var(--text3);padding:0 20px 8px">Stand: ${ts} Uhr · EFA-BW, aktualisiert sich jede Minute</div>
+    <div style="font-size:13px;color:var(--text3);padding:0 20px 8px">Stand ${ts} Uhr, Fahrplan von EFA-BW, aktualisiert sich jede Minute</div>
     <div class="card" style="margin:0 16px;overflow:hidden">
       ${lines.map((d,i)=>{
         const dc=d.delayMin>1?'var(--bad)':'var(--ok)';
         const dt=d.delayMin>1?`+${d.delayMin} min`:'pünktlich';
         const difc=d.diffMin<=0?'var(--ok)':d.diffMin<=5?'var(--warn)':'var(--text2)';
-        const dift=d.diffMin<=0?'jetzt':d.diffMin===1?'1 Min':`${d.diffMin} Min`;
+        const dift=inZeit(d.diffMin);
         const lc=getBusLineColor(d.line);
-        const plat=d.platform?`<div style="font-size:13px;color:var(--text3)">Gleis ${d.platform}</div>`:'';
+        const plat=d.platform?`<div style="font-size:14px;color:var(--text3)">${escHtml(gleis(d).slice(2))}</div>`:'';
         return `<div class="pickup-row" style="animation:cardIn 0.3s ease ${i*30}ms both;padding-left:16px">
-          <div class="linie" style="background:${lc.bg}">${d.line}</div>
-          <div class="pickup-info"><div class="pickup-type">${d.dest}</div>${plat}</div>
+          <div class="linie" style="background:${lc.bg}">${escHtml(d.line)}</div>
+          <div class="pickup-info"><div class="pickup-type">${escHtml(d.dest)}</div>${plat}</div>
           <div style="text-align:right;flex-shrink:0;min-width:58px">
             <div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">${d.hhmm}</div>
             <div style="font-size:13px;color:${dc}">${dt}</div>
-            <div style="font-size:13px;color:${difc};font-weight:500">in ${dift}</div>
+            <div style="font-size:13px;color:${difc};font-weight:500">${dift}</div>
           </div>
         </div>`;
       }).join('')}
@@ -2443,7 +2448,6 @@ async function testNotification(){
   showToast(ok?'Test gesendet':'Test konnte nicht angezeigt werden');
 }
 
-let busModeGewaehlt=false;
 function ortAendern(){const z=goaAddress?'mehr':'home';switchTab(z);setTimeout(()=>{document.getElementById('goa-form').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('goa-kommune').focus({preventScroll:true});},60);}
 function startGreeting(){
 }
@@ -2831,17 +2835,18 @@ function kachelMuell(){
 let busKachelTs=0,busKachelDaten=null;
 async function kachelBus(){
   const o={icon:'ti-bus',titel:'Bus und Bahn',los:()=>switchTab('bus')};
-  if(!goaAddress||!isMoegglingen())return kachel('k-bus',{...o,wert:'Verbindung suchen',sub:goaAddress?'ab '+escHtml(goaAddress.kommuneLabel):'von Ort zu Ort'});
-  const st=BUS_STATIONS[activeBusStation]||BUS_STATIONS[0];
+  if(!goaAddress)return kachel('k-bus',{...o,wert:'Verbindung suchen',sub:'von Ort zu Ort'});
+  try{await busHalteLaden();}catch(e){return kachel('k-bus',{...o,wert:'Verbindung suchen',sub:'ab '+escHtml(goaAddress.kommuneLabel)});}
+  const st=busFav&&busFav.fuer===busFuerOrt?busFav:haltStandard(busListe);
   const zeig=()=>{
     const jetzt=Date.now(),a=(busKachelDaten||[]).map(d=>({...d,min:Math.round((new Date(d.planned).getTime()+(d.delayMin||0)*6e4-jetzt)/6e4)})).filter(d=>d.min>=0).slice(0,2);
     const innen=a.length?`<span class="k-fahrten">${a.map(d=>`<span><b>${escHtml(d.line)}</b><span>${escHtml(d.dest)}</span><em>${d.min===0?'jetzt':d.min<60?d.min+' Min':new Date(jetzt+d.min*6e4).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</em></span>`).join('')}</span>`:'';
-    kachel('k-bus',{...o,titel:escHtml(st.name),innen,wert:busKachelDaten?'Gerade nichts':'Abfahrten ansehen',sub:busKachelDaten?'In den nächsten Stunden fährt nichts':''});
+    kachel('k-bus',{...o,titel:escHtml(haltTitel(st)),innen,wert:busKachelDaten?'Gerade nichts':'Abfahrten ansehen',sub:busKachelDaten?'In den nächsten Stunden fährt nichts':''});
   };
   zeig();
   if(jetztFrisch(busKachelTs,60))return;
   busKachelTs=Date.now();
-  try{const n=busNowParts(),r=await fetch(`${WORKER_URL}/departures?stop=${st.key}&limit=8&date=${n.date}&time=${n.time}`);if(!r.ok)throw 0;busKachelDaten=(await r.json()).departures||[];}catch(e){busKachelTs=0;}
+  try{const n=busNowParts(),r=await fetch(`${WORKER_URL}/departures?id=${encodeURIComponent(st.id)}&limit=8&date=${n.date}&time=${n.time}`);if(!r.ok)throw 0;busKachelDaten=(await r.json()).departures||[];}catch(e){busKachelTs=0;}
   zeig();
 }
 const jetztFrisch=(ts,s)=>Date.now()-ts<s*1000;

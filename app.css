@@ -324,3 +324,10 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 .nav-item,.nav-item.active{padding:0 14px}
 }
 @media(min-width:800px) and (max-width:1099px){.view .h-vier .breit{grid-column:1/-1}#events-list{columns:1}.nav-item,.nav-item.active{padding:0 10px;font-size:15.5px}}
+/* Bus: Haltestellen für alle Orte */
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#halt-kopf{display:flex;align-items:center;gap:4px;padding:0 8px 8px 16px}#halt-wahl{position:relative;flex:1;min-width:0}#halt-wahl select{width:100%;padding:8px 40px 8px 14px;font:560 18px var(--font-ui)!important;letter-spacing:-.015em;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}#halt-wahl i{position:absolute;right:12px;top:50%;translate:0 -50%;font-size:18px;color:var(--text3);pointer-events:none}
+#halt-kopf .icon-btn{width:44px;height:44px;font-size:21px;flex-shrink:0}#fav-btn[aria-pressed="true"]{color:var(--t-gelb)}[data-theme="light"] #fav-btn[aria-pressed="true"]{color:#8A6A00}
+#halt-treffer{margin:-4px 12px 12px;background:var(--bg2);border-radius:var(--karte);padding:6px}#halt-treffer button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;border-radius:16px;text-align:left;font:500 17px var(--font-ui);color:var(--text);background:none;border:0;cursor:pointer}#halt-treffer button i{font-size:21px;color:var(--text3)}#halt-treffer p{margin:0;padding:14px;color:var(--text2)}
+#halt-treffer[hidden],#halt-wahl[hidden],#bus-richtung[hidden]{display:none}
+@media(hover:hover){#halt-treffer button:hover{background:var(--bg3)}}
+@media(min-width:800px){#halt-kopf{padding:0 0 12px}#halt-treffer{margin:-12px 0 18px;max-width:720px}#view-bus .suchfeld{margin:0 0 16px}#view-bus .suchfeld input{height:60px;font-size:18px}}
