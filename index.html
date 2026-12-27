@@ -282,26 +282,29 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=15">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
 
 <header class="app-header">
   <div class="header-inner">
-    <div>
+    <a class="marke" href="./" onclick="event.preventDefault();switchTab('home')">OstalbApp</a>
+    <div class="kopf">
       <button class="ort" onclick="ortAendern()" title="Ort ändern"><span id="header-location">Ort wählen</span><i class="ti ti-chevron-down" aria-hidden="true"></i></button><div id="kopf-wetter"></div>
       <div class="header-title" id="header-title"></div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleTheme()" aria-label="Hell oder dunkel"><i class="ti ti-sun" id="theme-icon"></i></button>
-      <button class="icon-btn" onclick="refreshReminders()" aria-label="Erinnerungen"><i class="ti ti-bell"></i></button>
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Dunkles Design einschalten"><i class="ti ti-moon" id="theme-icon"></i></button>
     </div>
   </div>
 </header>
 
+<div class="seiten-titel" id="seiten-titel"></div>
+
 <div id="view-home" class="view active">
   <section id="scene" class="scene" aria-live="polite"></section>
+  <div class="h-karte">
   <div id="home-setup"></div>
 <button id="notif-banner" class="notif-banner hidden" onclick="requestNotifications()">
   <i class="ti ti-bell-ringing"></i><span>Erinnerung einschalten</span>
@@ -321,6 +324,8 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 </div>
 
   <div class="card" id="home-muell-card" style="display:none"><div id="home-erinnern"></div><div id="home-muell-body"></div></div>
+  </div>
+  <div class="h-sprit">
   <div class="section-label" id="home-event-label">Nächstes Event</div>
   <div id="home-event-wrap"></div>
   <div class="section-label" id="home-sprit-label">Tanken</div>
@@ -344,41 +349,49 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <div style="padding:14px 16px;font-size:14.5px;color:var(--text3)">Tippe ↻ zum Laden</div>
     </div>
   </div>
+  </div>
+  <div class="h-wetter">
   <div class="section-label">Wetter</div>
   <div id="weather-hero-wrap"></div>
   <div class="week-row" id="week-row-home"></div>
+  </div>
+  <div class="h-rund">
   <div class="section-label">Rund um den Müll</div>
-  <div class="quicklinks" style="margin-bottom:16px">
-    <a href="https://www.goa-online.de/leistungen/abfuhrkalender/abfuhrkalender-fuer-privathaushalte/" target="_blank" class="ql-card">
-      <div class="ql-icon"><i class="ti ti-calendar-down"></i></div>
-      <div><div class="ql-label">GOA Kalender</div><div class="ql-sub">Originaltermine und PDF</div></div>
+  <div class="quicklinks">
+    <button onclick="muellTeil('wohin')" class="ql-card">
+      <div class="ql-icon"><i class="ti ti-search" aria-hidden="true"></i></div>
+      <div><div class="ql-label">Was gehört wohin?</div><div class="ql-sub">Batterien, Bücher, Styropor und mehr</div></div>
+    </button>
+    <button onclick="nichtGeleert()" class="ql-card">
+      <div class="ql-icon"><i class="ti ti-alert-circle" aria-hidden="true"></i></div>
+      <div><div class="ql-label">Tonne nicht geleert?</div><div class="ql-sub">Fertige E-Mail an die GOA</div></div>
+    </button>
+    <a href="tel:+49717427110" class="ql-card">
+      <div class="ql-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+      <div><div class="ql-label">GOA anrufen</div><div class="ql-sub">07174 2711-0</div></div>
     </a>
     <a href="https://www.ostalbkreis.de" target="_blank" class="ql-card" id="ql-gemeinde">
       <div class="ql-icon"><i class="ti ti-building"></i></div>
       <div><div class="ql-label">Rathaus</div><div class="ql-sub" id="ql-gemeinde-sub">Ostalbkreis</div></div>
     </a>
-    <a href="tel:+4971742711555" class="ql-card">
-      <div class="ql-icon"><i class="ti ti-phone"></i></div>
-      <div><div class="ql-label">GOA Bürgertelefon</div><div class="ql-sub">07174 / 2711-555</div></div>
-    </a>
-    <a href="https://www.goa-online.de" target="_blank" rel="noopener" class="ql-card">
-      <div class="ql-icon"><i class="ti ti-recycle"></i></div>
-      <div><div class="ql-label">Wertstoffhöfe</div><div class="ql-sub">GOA Standorte</div></div>
-    </a>
   </div>
-  <div class="card" id="wsh-card" style="margin:0 16px 16px;cursor:pointer" onclick="openWSHModal()">
+  <div class="card" id="wsh-card" role="button" tabindex="0" style="cursor:pointer" onclick="muellTeil('hoefe')" onkeydown="if(event.key==='Enter')this.click()">
     <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
       <div style="flex:1">
-        <div class="wsh-name">Wertstoffhof Ellert</div>
+        <div class="wsh-name" id="wsh-name">Wertstoffhof</div>
         <div id="wsh-status" class="wsh-status-open" style="margin-top:2px">Wird geprüft…</div>
-        <div id="wsh-hours" class="wsh-hours"></div>
       </div>
       <i class="ti ti-chevron-right" style="color:var(--text3);font-size:16px"></i>
     </div>
   </div>
 </div>
-
+</div>
+<!-- /start -->
 <div id="view-muell" class="view">
+<div class="umschalter drei" role="group" aria-label="Müll">
+  <button id="mt-termine" aria-pressed="true" onclick="muellTeil('termine')">Termine</button><button id="mt-wohin" aria-pressed="false" onclick="muellTeil('wohin')">Was wohin?</button><button id="mt-hoefe" aria-pressed="false" onclick="muellTeil('hoefe')">Wertstoffhöfe</button>
+</div>
+<div id="m-termine">
 <div id="onboarding-banner" class="onboarding-banner hidden">
   <i class="ti ti-calendar-plus" style="font-size:22px;color:var(--hero-muted);flex-shrink:0;margin-top:1px"></i>
   <div>
@@ -394,6 +407,18 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   <div id="muell-upcoming"></div>
   <div class="section-label" id="past-label" style="display:none">Vergangene Termine</div>
   <div id="muell-past"></div>
+  <p class="quelle">Termine laut <a href="https://www.goa-online.de/leistungen/abfuhrkalender/abfuhrkalender-fuer-privathaushalte/" target="_blank" rel="noopener">Abfuhrkalender der GOA</a></p>
+</div>
+<div id="m-wohin" hidden>
+  <div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="wohin-q" aria-label="Gegenstand suchen" placeholder="Was willst du loswerden?" autocomplete="off" enterkeyhint="search" oninput="renderWohin()"><button id="wohin-x" hidden aria-label="Suche leeren" onclick="document.getElementById('wohin-q').value='';renderWohin();document.getElementById('wohin-q').focus()"><i class="ti ti-x"></i></button></div>
+  <div id="wohin-liste" aria-live="polite"></div>
+  <p class="quelle">Abgeglichen mit dem <a href="https://www.goa-online.de/leistungen/abfall-abc/" target="_blank" rel="noopener">Abfall-ABC der GOA</a>, Stand Dezember 2026. Im Zweifel gilt die GOA.</p>
+</div>
+<div id="m-hoefe" hidden>
+  <div class="hoefe-kopf"><span id="hoefe-wo"></span><button class="btn-sm" onclick="hoefeStandort()"><i class="ti ti-current-location" aria-hidden="true"></i> Mein Standort</button></div>
+  <div id="hoefe-liste"></div>
+  <p class="quelle">Zeiten laut <a href="https://www.goa-online.de/leistungen/oeffnungszeiten/wertstoffhoefe/" target="_blank" rel="noopener">GOA</a>, Stand Dezember 2026. Du kannst dort bar oder mit EC-Karte zahlen.</p>
+</div>
 </div>
 
 <div id="view-sprit" class="view">
@@ -688,6 +713,12 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <strong>iPhone/iPad:</strong> Safari → Teilen → „Zum Home-Bildschirm"<br><br>
     <strong>Android:</strong> Chrome → Menü ⋮ → „App installieren"
   </div>
+  <div class="form-section" id="kaffee">
+    <h3>Gefällt dir die App?</h3>
+    <div id="kaffee-geld"><p>Sie ist kostenlos und hat keine Werbung. Wenn sie dir hilft, gib mir einen Kaffee aus.</p>
+    <a class="btn-primary" id="kaffee-link" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a></div>
+    <p>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></p>
+  </div>
   <div class="fuss">
     <a href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp">Veranstaltung melden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><br>
     <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
@@ -695,6 +726,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
 </div>
 
+<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
 <nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
   <button class="nav-item" id="nav-muell" onclick="switchTab('muell')"><i class="ti ti-trash"></i><span class="nav-label">Müll</span></button>
@@ -705,24 +737,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   <button class="nav-item" id="nav-mehr" onclick="switchTab('mehr')"><i class="ti ti-dots"></i><span class="nav-label">Mehr</span></button>
 </nav>
 
-<div class="modal-overlay" id="wsh-modal" onclick="closeWSHModal(event)">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div class="modal-title">Wertstoffhof Ellert</div>
-    <div class="modal-sub"><i class="ti ti-map-pin" style="font-size:14.5px;margin-right:4px"></i>An der B29, Ausfahrt Mögglingen-Ost</div>
-    <div style="font-size:13px;font-weight:600;color:var(--text3);margin-bottom:10px">Sommer (15. März – 31. Oktober)</div>
-    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Mo – Fr</span><span style="font-size:14.5px;color:var(--text2)">07:30 – 18:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Samstag</span><span style="font-size:14.5px;color:var(--text2)">08:00 – 13:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Sonntag</span><span style="font-size:14.5px;color:var(--bad)">Geschlossen</span></div>
-    <div style="font-size:13px;font-weight:600;color:var(--text3);margin:14px 0 10px">Winter (1. Nov – 14. März)</div>
-    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Mo – Fr</span><span style="font-size:14.5px;color:var(--text2)">07:30 – 17:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Samstag</span><span style="font-size:14.5px;color:var(--text2)">08:00 – 13:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Sonntag</span><span style="font-size:14.5px;color:var(--bad)">Geschlossen</span></div>
-    <a href="https://maps.google.com/?q=Wertstoffhof+Ellert+Mögglingen" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid var(--border2);border-radius:var(--r);padding:12px;font-size:16px;font-weight:500;color:var(--text);margin-top:16px">
-      <i class="ti ti-map-2"></i>In Google Maps öffnen
-    </a>
-  </div>
-</div>
+
 
 <div class="toast" id="toast"></div>
 
@@ -747,8 +762,6 @@ function pickupLabel(p){const t=TYPES[p.type]||TYPES.sonstiges;return (p.type===
 
 const GOA_TERMINE = [{"type":"bio","date":"2026-03-07"},{"type":"bio","date":"2026-03-20"},{"type":"papier","date":"2026-03-20"},{"type":"gelb","date":"2026-03-20"},{"type":"gartentonne","date":"2026-03-20"},{"type":"gartentonne","date":"2026-04-04"},{"type":"bio","date":"2026-04-07"},{"type":"restmuell","date":"2026-04-14"},{"type":"gartentonne","date":"2026-04-17"},{"type":"bio","date":"2026-04-20"},{"type":"papier","date":"2026-04-23"},{"type":"gelb","date":"2026-04-23"},{"type":"restmuell","date":"2026-04-28"},{"type":"gartentonne","date":"2026-05-02"},{"type":"bio","date":"2026-05-04"},{"type":"gruenabfuhr","date":"2026-05-04"},{"type":"bio","date":"2026-05-11"},{"type":"restmuell","date":"2026-05-12"},{"type":"gartentonne","date":"2026-05-16"},{"type":"bio","date":"2026-05-18"},{"type":"papier","date":"2026-05-21"},{"type":"gelb","date":"2026-05-21"},{"type":"bio","date":"2026-05-26"},{"type":"restmuell","date":"2026-05-27"},{"type":"gartentonne","date":"2026-05-30"},{"type":"bio","date":"2026-06-01"},{"type":"bio","date":"2026-06-08"},{"type":"restmuell","date":"2026-06-09"},{"type":"gartentonne","date":"2026-06-12"},{"type":"altpapier_verein","date":"2026-06-13"},{"type":"bio","date":"2026-06-15"},{"type":"papier","date":"2026-06-16"},{"type":"papier","date":"2026-06-18"},{"type":"gelb","date":"2026-06-18"},{"type":"bio","date":"2026-06-22"},{"type":"restmuell","date":"2026-06-23"},{"type":"gartentonne","date":"2026-06-26"},{"type":"bio","date":"2026-06-29"},{"type":"bio","date":"2026-07-06"},{"type":"restmuell","date":"2026-07-07"},{"type":"gartentonne","date":"2026-07-10"},{"type":"bio","date":"2026-07-13"},{"type":"papier","date":"2026-07-16"},{"type":"gelb","date":"2026-07-16"},{"type":"bio","date":"2026-07-20"},{"type":"restmuell","date":"2026-07-21"},{"type":"gartentonne","date":"2026-07-24"},{"type":"bio","date":"2026-07-27"},{"type":"bio","date":"2026-08-03"},{"type":"restmuell","date":"2026-08-04"},{"type":"gartentonne","date":"2026-08-07"},{"type":"bio","date":"2026-08-10"},{"type":"papier","date":"2026-08-13"},{"type":"gelb","date":"2026-08-13"},{"type":"bio","date":"2026-08-17"},{"type":"restmuell","date":"2026-08-18"},{"type":"gartentonne","date":"2026-08-21"},{"type":"bio","date":"2026-08-24"},{"type":"bio","date":"2026-08-31"},{"type":"restmuell","date":"2026-09-01"},{"type":"gartentonne","date":"2026-09-04"},{"type":"altpapier_verein","date":"2026-09-05"},{"type":"bio","date":"2026-09-07"},{"type":"papier","date":"2026-09-10"},{"type":"gelb","date":"2026-09-10"},{"type":"bio","date":"2026-09-14"},{"type":"restmuell","date":"2026-09-15"},{"type":"gartentonne","date":"2026-09-18"},{"type":"bio","date":"2026-09-21"},{"type":"bio","date":"2026-09-28"},{"type":"restmuell","date":"2026-09-29"},{"type":"gartentonne","date":"2026-10-02"},{"type":"bio","date":"2026-10-05"},{"type":"papier","date":"2026-10-08"},{"type":"gelb","date":"2026-10-08"},{"type":"bio","date":"2026-10-12"},{"type":"restmuell","date":"2026-10-13"},{"type":"gartentonne","date":"2026-10-16"},{"type":"bio","date":"2026-10-19"},{"type":"bio","date":"2026-10-26"},{"type":"restmuell","date":"2026-10-27"},{"type":"gartentonne","date":"2026-10-30"},{"type":"bio","date":"2026-11-02"},{"type":"papier","date":"2026-11-05"},{"type":"gelb","date":"2026-11-05"},{"type":"bio","date":"2026-11-09"},{"type":"restmuell","date":"2026-11-10"},{"type":"gartentonne","date":"2026-11-13"},{"type":"bio","date":"2026-11-16"},{"type":"gruenabfuhr","date":"2026-11-20"},{"type":"bio","date":"2026-11-23"},{"type":"restmuell","date":"2026-11-24"},{"type":"gartentonne","date":"2026-11-27"},{"type":"bio","date":"2026-11-30"},{"type":"bio","date":"2026-12-02"},{"type":"papier","date":"2026-12-03"},{"type":"gelb","date":"2026-12-03"},{"type":"restmuell","date":"2026-12-08"},{"type":"gartentonne","date":"2026-12-11"},{"type":"bio","date":"2026-12-14"},{"type":"bio","date":"2026-12-21"},{"type":"restmuell","date":"2026-12-22"},{"type":"bio","date":"2026-12-29"},{"type":"papier","date":"2027-01-02"},{"type":"gelb","date":"2027-01-02"},{"type":"bio","date":"2027-01-05"},{"type":"restmuell","date":"2027-01-07"},{"type":"christbaum","date":"2027-01-11"},{"type":"bio","date":"2027-01-12"},{"type":"bio","date":"2027-01-18"},{"type":"restmuell","date":"2027-01-19"},{"type":"bio","date":"2027-01-25"},{"type":"papier","date":"2027-01-28"},{"type":"gelb","date":"2027-01-28"},{"type":"bio","date":"2027-02-01"},{"type":"restmuell","date":"2027-02-02"},{"type":"bio","date":"2027-02-08"},{"type":"bio","date":"2027-02-15"},{"type":"restmuell","date":"2027-02-16"},{"type":"bio","date":"2027-02-22"},{"type":"papier","date":"2027-02-25"},{"type":"gelb","date":"2027-02-25"},{"type":"bio","date":"2027-03-01"},{"type":"restmuell","date":"2027-03-02"},{"type":"altpapier_verein","date":"2027-03-06"},{"type":"bio","date":"2027-03-08"},{"type":"bio","date":"2027-03-15"},{"type":"restmuell","date":"2027-03-16"},{"type":"bio","date":"2027-03-22"},{"type":"papier","date":"2027-03-25"},{"type":"gelb","date":"2027-03-25"},{"type":"bio","date":"2027-03-30"},{"type":"restmuell","date":"2027-03-31"}];
 
-const WSH_SOMMER = {weekday:'07:30–18:00',sa:'08:00–13:00'};
-const WSH_WINTER = {weekday:'07:30–17:00',sa:'08:00–13:00'};
 
 const DB_NAME='moeggling-app',DB_VER=1,DB_STORE='kv';
 let _db=null;
@@ -786,7 +799,7 @@ const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // Worker-Secret VAPID_PRIVATE passen — beide gehören zum selben Schlüsselpaar.
 const VAPID_PUBLIC = 'BKPZsH7SysrsrHTabzsGeHT6-IdGXRr4mhIhRxTzzEw1Dx6hZZeYhapRSAEAuktjLo8yktuVNl8gQC2gVdhzxL0';
 
-const TAB_TITLES={home:'Start',muell:'Müllkalender',sprit:'Tanken',bus:'Bus & Bahn',events:'Events',essen:'Essen & Trinken',mehr:'Mehr'};
+const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Tanken',bus:'Bus & Bahn',events:'Events',essen:'Essen & Trinken',mehr:'Mehr'};
 
 const BUS_STATIONS=[
   {key:'bahnhof',       name:'Mögglingen Bahnhof',     type:'train'},
@@ -825,7 +838,7 @@ async function loadFromDB(){
 
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
-  document.getElementById('theme-icon').className=isDark?'ti ti-moon':'ti ti-sun';
+  document.getElementById('theme-icon').className=isDark?'ti ti-sun':'ti ti-moon';document.getElementById('theme-btn').setAttribute('aria-label',isDark?'Helles Design einschalten':'Dunkles Design einschalten');
   document.querySelector('meta[name="theme-color"]').content=isDark?'#0C0E10':'#F3F4F6';
 }
 function toggleTheme(){isDark=!isDark;try{localStorage.setItem('theme',isDark?'dark':'light');}catch(e){}applyTheme();renderHome();renderMuell();}
@@ -839,11 +852,11 @@ function switchTab(tab){
   setTimeout(()=>newView.classList.remove('anim-view'),300);
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   const ni=document.getElementById('nav-'+tab);if(ni)ni.classList.add('active');
-  document.getElementById('header-title').textContent=tab==='home'?'':TAB_TITLES[tab]||'';
+  document.getElementById('header-title').textContent=document.getElementById('seiten-titel').textContent=tab==='home'?'':TAB_TITLES[tab]||'';
   document.querySelectorAll('.nav-item').forEach(n=>n.id==='nav-'+tab?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
   if(navigator.vibrate)navigator.vibrate(8);
   if(tab==='home'){renderHome();stopAutoRefresh();}
-  if(tab==='muell'){renderMuell();}
+  if(tab==='muell'){renderMuell();if(muellAnsicht==='wohin')renderWohin();if(muellAnsicht==='hoefe')renderHoefe();}
   if(tab==='sprit'){loadSprit();}
   if(tab==='bus'){if(!isMoegglingen()&&!busModeGewaehlt){busModeGewaehlt=true;document.getElementById('con-from').value=goaAddress.kommuneLabel;setBusMode('con');}loadFavoriteOnOpen();renderStationTabs();loadDepartures(true);startAutoRefresh();}
   if(tab==='events'){renderEventsList();}
@@ -941,24 +954,6 @@ function wCode(code){
   return{desc:'Gewitter',icon:'ti-bolt',animClass:''};
 }
 
-function renderWSH(){
-  const now=new Date(),dow=now.getDay(),h=now.getHours()+now.getMinutes()/60;
-  const md=(now.getMonth()+1)*100+now.getDate();
-  const isSummer=md>=315&&md<=1031;
-  const sched=isSummer?WSH_SOMMER:WSH_WINTER;
-  const statusEl=document.getElementById('wsh-status'),hoursEl=document.getElementById('wsh-hours');
-  if(!statusEl)return;
-  if(dow===0){statusEl.className='wsh-status-closed';statusEl.innerHTML='<span class="status-dot" style="background:var(--bad)"></span>Heute geschlossen';hoursEl.textContent='Sonntags geschlossen';return;}
-  const timeStr=dow===6?sched.sa:sched.weekday;
-  const parts=timeStr.split(/[–\-]/).map(t=>t.trim());
-  const[open,close]=parts.map(t=>{const[hh,mm]=t.split(':');return parseInt(hh)+parseInt(mm)/60;});
-  const isOpen=h>=open&&h<close;
-  statusEl.className=isOpen?'wsh-status-open':'wsh-status-closed';
-  statusEl.innerHTML=isOpen?`<span class="status-dot" style="background:var(--ok)"></span>Geöffnet · bis ${parts[1]} Uhr`:(h<open?`<span class="status-dot" style="background:var(--bad)"></span>Geschlossen · öffnet ${parts[0]} Uhr`:'<span class="status-dot" style="background:var(--bad)"></span>Jetzt geschlossen');
-  hoursEl.textContent=dow===6?`Sa ${timeStr} Uhr`:`Mo–Fr ${sched.weekday} Uhr`;
-}
-function openWSHModal(){document.getElementById('wsh-modal').classList.add('open');}
-function closeWSHModal(e){if(e.target===document.getElementById('wsh-modal'))document.getElementById('wsh-modal').classList.remove('open');}
 
 function renderHome(){
   renderHomePickups();
@@ -1030,18 +1025,18 @@ function renderMuell(){
   const done=visible.filter(p=>daysUntil(p.date)<0).length;
   document.getElementById('muell-stats').innerHTML=total?renderZeitleiste():'';
   document.getElementById('muell-share').innerHTML=total?
-    `<div style="padding:0 12px"><button class="btn-secondary" onclick="shareTermine()"><i class="ti ti-send"></i>Termine an Nachbarn schicken</button></div>`:'';
+    `<div style="padding:0 12px"><button class="btn-secondary" onclick="kalenderDatei()"><i class="ti ti-calendar-plus" aria-hidden="true"></i>In meinen Kalender</button><button class="btn-secondary" onclick="shareTermine()"><i class="ti ti-send"></i>Termine an Nachbarn schicken</button></div>`:'';
   const upEl=document.getElementById('muell-upcoming');
   if(!upcoming.length){
     upEl.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i><p>Keine Termine.<br>Wähle auf der Startseite deine Straße.</p></div>';
   } else {
     const byMonth={};upcoming.forEach(p=>{const m=getMonthKey(p.date);(byMonth[m]=byMonth[m]||[]).push(p);});
     upEl.innerHTML=Object.entries(byMonth).map(([month,items],mi)=>
-      `<div class="month-label">${month}</div>
+      `<section class="monat"><div class="month-label">${month}</div>
        <div class="card" style="margin:0 16px;overflow:hidden">
          ${items.map((p,i)=>renderPickupRow(p,false,mi*20+i,i>0&&items[i-1].date===p.date)).join('')}
-       </div>`
-    ).join('<div style="height:8px"></div>');
+       </div></section>`
+    ).join('');
   }
   const pastLabel=document.getElementById('past-label'),pastEl=document.getElementById('muell-past');
   if(past.length){
@@ -1388,8 +1383,7 @@ function updateLocationUI(){
       gs.textContent=goaAddress.kommuneLabel;
     } else { g.href='https://www.ostalbkreis.de'; gs.textContent='Ostalbkreis'; }
   }
-  const wsh=document.getElementById('wsh-card');
-  if(wsh)wsh.style.display=isMoegglingen()?'':'none';
+  renderWSH();
   const bh=document.getElementById('bus-loc-hint');
   if(bh)bh.style.display=isMoegglingen()?'none':'block';
 }
@@ -1439,7 +1433,7 @@ function setSpritSort(mode){
   // Kein Refetch nötig — wir haben die Daten schon, nur neu sortieren+rendern.
   if(spritCache){
     renderSpritList(spritCache.data);
-    renderSpritPreviewHome(sortStations(spritCache.data.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,3));
+    renderSpritPreviewHome(sortStations(spritCache.data.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,innerWidth>=800?5:3));
   }
 }
 function toggleSpritSort(){ setSpritSort(spritSortMode==='dist'?'price':'dist'); }
@@ -1546,7 +1540,7 @@ async function loadSpritPreview(){
     const loc=getSpritCoords();
     const useCache=!spritGpsCoords;
     if(useCache&&spritCache&&spritCache.fuel===activeFuel&&Date.now()-spritCache.ts<300000){
-      renderSpritPreviewHome(sortStations(spritCache.data.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,3));
+      renderSpritPreviewHome(sortStations(spritCache.data.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,innerWidth>=800?5:3));
       return;
     }
     const ctrl=new AbortController();
@@ -1556,7 +1550,7 @@ async function loadSpritPreview(){
     const data=await res.json();
     if(!data.ok)return;
     if(useCache)spritCache={data:data.stations,fuel:activeFuel,ts:Date.now()};
-    renderSpritPreviewHome(sortStations(data.stations.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,3));
+    renderSpritPreviewHome(sortStations(data.stations.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,innerWidth>=800?5:3));
   }catch(e){}
 }
 function renderSpritPreviewHome(stations){
@@ -2616,6 +2610,263 @@ function placeGoaForm(){
   if(f.parentNode!==ziel)ziel.appendChild(f);
 }
 
+// ── WAS WOHIN: Angaben abgeglichen mit dem Abfall-ABC und den Seiten der GOA (Dezember 2026) ──
+const ZIELE={
+  rest:{n:'Restmüll',m:'rest',t:'restmuell'},bio:{n:'Biotonne',m:'bio',t:'bio'},papier:{n:'Blaue Tonne',m:'papier',t:'papier'},gelb:{n:'Gelber Sack',m:'gelb',t:'gelb'},
+  glas:{n:'Glas- und Dosencontainer',i:'ti-bottle'},hof:{n:'Wertstoffhof',i:'ti-recycle'},sperr:{n:'Sperrmüll',i:'ti-sofa',d:'Mit Sperrmüllkarte zum Wertstoffhof bringen oder abholen lassen'},gruen:{n:'Grünabfall',m:'gruen'},schad:{n:'Schadstoffe',m:'schad',t:'schadstoff'},handel:{n:'Zurück zum Händler',i:'ti-building-store'}
+};
+// Ziel: Einträge "Name | Hinweis | weitere Suchwörter"
+const WOHIN_ROH={
+rest:`Windeln|||Hygieneartikel Binden Tampons
+Asche|Nur ganz erkaltet|Holzasche Kohleasche Kamin
+Holzkohle||Grillkohle
+Staubsaugerbeutel
+Zigarettenkippen||Kippen Aschenbecher
+Katzenstreu||Katzenklo
+Hundekot||Hundebeutel
+Tapeten||Kleister
+Kerzen||Wachs
+Backpapier
+Papiertaschentücher||Tempo Taschentuch
+Pizzakarton, verschmutzt|Sauber gehört er in die Blaue Tonne|Pizzaschachtel
+Pappbecher||Coffee to go Kaffeebecher
+Bücher mit festem Einband|Taschenbücher gehören in die Blaue Tonne|Buch Hardcover
+Geschenkpapier, beschichtet
+Glühbirnen||Birne Leuchtmittel
+Halogenlampen||Leuchtmittel
+Trinkgläser und Glasgeschirr|Nicht in den Glascontainer|Glas Trinkglas Weinglas
+Feuerfestes Glas und Flachglas||Auflaufform Ceran Scheibe
+Plexiglas
+Kleines Spielzeug|Aus reinem Hartplastik: Wertstoffhof|Spielsachen
+Feuerwerk|Mehrere Tage wässern, dann in einer Tüte|Böller Raketen Silvester
+Medikamente ohne Gefahrstoffsymbol|Mit Symbol: Schadstoffmobil|Tabletten Arznei Pillen
+Farbeimer mit eingetrockneter Farbe||Wandfarbe
+Fahrradreifen||Schlauch Mantel
+Luftmatratzen
+Putzlappen und Schwämme||Lappen
+Kaputte Kleidung|Gut erhalten: Altkleidercontainer|Textilien Stoff Kleider
+Teichfolie`,
+bio:`Obst- und Gemüsereste|Lose oder im Papierbeutel, nie in Plastik|Apfel Schalen Banane Kartoffel Salat
+Essensreste, roh und gekocht||Speisereste Lebensmittel Nudeln Reis
+Fleisch, Fisch und Knochen||Wurst Gräten
+Brot und Gebäck||Kuchen Brötchen
+Kaffeesatz und Kaffeefilter|Kapseln gehören in den Gelben Sack|Kaffee
+Teebeutel||Tee
+Eierschalen||Eier
+Nussschalen||Nüsse
+Schnitt- und Topfblumen||Blumen Pflanzen Strauß
+Kleintierstreu aus Stroh oder Spänen|Kein Katzenstreu|Hamster Hase Meerschweinchen
+Küchenpapier in kleinen Mengen||Küchenrolle Zewa`,
+papier:`Kartons|Flach zusammenlegen|Pappe Paket Schachtel Amazon
+Zeitungen und Zeitschriften||Prospekte Werbung Magazin
+Kataloge
+Taschenbücher|Bücher mit festem Einband gehören in den Restmüll|Buch`,
+gelb:`Joghurtbecher|Leer reicht, spülen ist nicht nötig|Becher
+Plastikflaschen ohne Pfand||Shampoo Duschgel PET Flasche
+Getränkekartons||Tetrapak Tetra Pak Milchtüte Milchkarton
+Alufolie|Nur sauber|Aluminium
+Verpackungsfolie||Plastikfolie Tüte Plastiktüte
+Styropor aus Verpackungen|Nur weiß und sauber, keine Dämmplatten
+Kaffeekapseln||Nespresso Kapsel
+Einweggeschirr aus Plastik||Plastikgeschirr
+Obst- und Gemüsenetze||Netz Zitronennetz
+Plastik-Blumentöpfe vom Einkauf||Blumentopf`,
+glas:`Glasflaschen ohne Pfand|Nach Farben trennen|Weinflasche Sektflasche Glas
+Marmeladen- und Gurkengläser|Der Deckel kommt zu den Dosen|Einmachglas Konservenglas Schraubglas
+Konservendosen|Einzelne Dosen gehen auch im Gelben Sack|Dose Blech Weißblech
+Kronkorken||Deckel
+Spraydosen, ganz leer|Volle gehören zu den Schadstoffen|Deo Haarspray
+Parfümflaschen, leer`,
+hof:`Handys|Kostenlos, nie in den Restmüll|Smartphone Telefon
+Computer, Laptop und Festplatten||PC Notebook Elektroschrott
+Kühlschrank||Gefriertruhe Elektrogerät
+Waschmaschine und Spülmaschine||Trockner Geschirrspüler Herd Backofen Elektrogerät
+Kleine Elektrogeräte||Toaster Wasserkocher Föhn Elektroschrott Fernseher Bildschirm Drucker
+Kabel||Ladekabel
+Energiesparlampen|Kostenlos|Leuchtmittel
+LED-Lampen|Kostenlos|Leuchtmittel
+CDs und DVDs|Kostenlos|Scheibe
+Druckerpatronen|Auch im Handel|Tinte
+Toner|Kostenlos|Drucker
+Korken aus Naturkork|Kostenlos|Weinkorken
+Speiseöl und Frittierfett||Öl Fett Bratfett
+Töpfe und Pfannen||Topf Metall
+Fahrrad||Rad
+Altmetall||Schrott Eisen Metall
+Rasenmäher|Benziner ohne Benzin und Öl
+Grill||Holzkohlegrill
+Eimer und Wannen aus Hartplastik||Plastikeimer Hartkunststoff
+Gut erhaltene Kleidung|Oder in den Altkleidercontainer|Altkleider Textilien Bettwäsche
+Gut erhaltene Schuhe||Altschuhe
+Autoreifen|Kostenpflichtig|Reifen Felge Winterreifen
+Bauschutt|Kostenpflichtig, am Hof bis 0,5 m³|Ziegel Beton Fliesen Steine
+Porzellan und Keramik|Zählt als Bauschutt, kostenpflichtig|Teller Tasse Geschirr Tontopf
+Blumenerde und Erde|Kostenpflichtig, am Hof bis 0,5 m³|Aushub
+Gipsplatten|Kostenpflichtig|Rigips
+Fenster und Holz von draußen|Kostenpflichtig|Gartenzaun Altholz Tür
+Dämmplatten aus Styropor|Kostenpflichtig|Styrodur
+Dachpappe|Nur auf den Entsorgungsanlagen der GOA|Teer
+Asbest und alte Eternitplatten|Nur staubdicht verpackt. Ruf vorher an: 07174 2711-0|Faserzement`,
+sperr:`Matratzen||Bett
+Möbel||Sofa Couch Schrank Regal Tisch Stuhl Kommode
+Gartenmöbel
+Teppiche||Teppichboden
+Laminat||Boden Fußboden
+Spiegel
+WC und Waschbecken aus Keramik||Toilette Klo
+Große Koffer und Taschen
+Ski- und Schlittschuhe
+Kinderwagen|Das Gestell zählt als Altmetall
+Künstlicher Christbaum||Weihnachtsbaum Plastiktanne`,
+gruen:`Äste und Heckenschnitt|Am Wertstoffhof bis 3 m³ kostenlos|Strauch Zweige Baumschnitt
+Laub|Am Wertstoffhof bis 3 m³ kostenlos|Blätter
+Rasenschnitt|Am Wertstoffhof bis 3 m³ kostenlos|Gras Mähgut Unkraut
+Echter Christbaum|Ohne Schmuck. Auch an den Sammelstellen|Weihnachtsbaum Tannenbaum
+Wurzelstöcke|Über 10 cm Durchmesser kostenpflichtig|Wurzel Baumstumpf`,
+schad:`Batterien|Am einfachsten: Sammelbox im Laden|Akku Knopfzelle
+Autobatterie|Auch im Handel
+E-Bike-Akku|Nur Ellert (freitags) oder Reutehau (letzter Samstag im Monat). Pole abkleben|Pedelec Scooter Akku
+Flüssige Farben und Lacke||Wandfarbe Dispersionsfarbe
+Klebstoff||Kleber
+Nagellack
+Putzmittelreste||Reiniger WC-Reiniger Rohrreiniger Chemikalien
+Pflanzenschutzmittel||Unkrautvernichter Gift
+Volle Spraydosen||Deo Haarspray
+Leuchtstoffröhren|Bis 10 Stück am Schadstoffmobil|Neonröhre
+Quecksilber-Thermometer||Fieberthermometer
+Medikamente mit Gefahrstoffsymbol||Tabletten Arznei
+Feuerlöscher|Gegen Gebühr, Ellert freitags oder Schadstoffmobil`,
+handel:`Motoröl|Der Händler nimmt Altöl zurück|Altöl Öl
+Gasflaschen|Die GOA nimmt sie nicht an|Gaskartusche Campinggas Propan
+Pfandflaschen||Flasche Dose`
+};
+const WOHIN=Object.entries(WOHIN_ROH).flatMap(([z,txt])=>txt.split('\n').map(l=>{const p=l.split('|');return{z,n:p[0],h:p[1]||'',s:p.slice(2).join(' ')};})).sort((a,b)=>a.n.localeCompare(b.n,'de'));
+const norm=s=>s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[^a-z0-9 ]/g,' ');
+function wohinSuche(q){
+  const w=norm(q).split(' ').filter(Boolean);if(!w.length)return[];
+  const stamm=x=>x.length>4?x.replace(/(en|er|es|n|s|e)$/,''):x;
+  return WOHIN.map(e=>{const name=norm(e.n),alle=name+' '+norm(e.s);let p=0;
+    for(const x of w){const t=stamm(x);if(name.startsWith(t))p+=4;else if(name.includes(' '+t))p+=3;else if((' '+alle).includes(' '+t))p+=2;else if(t.length>3&&alle.includes(t))p+=1;else return null;}
+    return{e,p};}).filter(Boolean).sort((a,b)=>b.p-a.p).map(x=>x.e);
+}
+function zielBild(z){const x=ZIELE[z];return `<span class="mini">${x.m?`<img src="tonnen/${x.m}-k.webp" alt="" loading="lazy">`:`<i class="ti ${x.i}" aria-hidden="true"></i>`}</span>`;}
+function naechsteFuer(z){const t=ZIELE[z].t;if(!t)return'';const p=pickups.filter(x=>x.type===t&&daysUntil(x.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];if(!p)return'';const d=daysUntil(p.date);return d===0?'heute':d===1?'morgen':new Date(p.date+'T12:00:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'}).replace('.,',',');}
+function renderWohin(){
+  const el=document.getElementById('wohin-liste'),q=document.getElementById('wohin-q').value.trim();if(!el)return;
+  document.getElementById('wohin-x').hidden=!q;
+  if(!q){
+    el.innerHTML='<div class="wohin-ziele">'+Object.keys(ZIELE).map(z=>{const a=WOHIN.filter(e=>e.z===z),n=naechsteFuer(z);
+      return `<details class="card ziel"><summary>${zielBild(z)}<span><b>${ZIELE[z].n}</b><small>${escHtml(a.slice(0,3).map(e=>e.n.split(',')[0]).join(', '))} …</small></span>${n?`<span class="wann">${n}</span>`:''}<i class="ti ti-chevron-down" aria-hidden="true"></i></summary><ul>${ZIELE[z].d?`<li><small>${ZIELE[z].d}</small></li>`:''}${a.map(e=>`<li>${escHtml(e.n)}${e.h?`<small>${escHtml(e.h)}</small>`:''}</li>`).join('')}</ul></details>`;}).join('')+'</div>';
+    return;
+  }
+  const r=wohinSuche(q).slice(0,12);
+  el.innerHTML=r.length?`<div class="card">${r.map(e=>{const n=naechsteFuer(e.z),hof=['hof','sperr','gruen'].includes(e.z);
+    return `<${hof?'button onclick="muellTeil(\'hoefe\')"':'div'} class="pickup-row wohin">${zielBild(e.z)}<span class="pickup-info"><span class="pickup-type">${escHtml(e.n)}</span><span class="wohin-ziel">${ZIELE[e.z].n}</span>${e.h||ZIELE[e.z].d?`<span class="pickup-date">${escHtml(e.h||ZIELE[e.z].d)}</span>`:''}</span>${n?`<span class="wann">${n}</span>`:hof?'<i class="ti ti-chevron-right" aria-hidden="true"></i>':''}</${hof?'button':'div'}>`;}).join('')}</div>`
+    :`<div class="card leer"><p>„${escHtml(q)}“ kennen wir noch nicht.</p><p>Schau ins <a href="https://www.goa-online.de/leistungen/abfall-abc/" target="_blank" rel="noopener">Abfall-ABC der GOA</a> oder ruf dort an: <a href="tel:+49717427110">07174 2711-0</a></p></div>`;
+}
+
+// ── WERTSTOFFHÖFE: Zeiten laut goa-online.de (Dezember 2026). [auf, zu Sommer, zu Winter], 1=Mo … 6=Sa ──
+const N=[14,18,17],G=[9,18,17],S=[8,13,13];
+const HOEFE=[
+  ['Aalen','Oesterleinstraße 19, 73430 Aalen',48.8459,10.0925,{1:[13,18,17],2:G,3:G,4:G,5:G,6:[8,15,15]}],
+  ['Unterkochen','Knöcklingstraße 22, 73432 Aalen',48.8163,10.1228,{2:N,4:G,5:[13,18,17],6:S}],
+  ['Abtsgmünd','Mühlstraße, 73453 Abtsgmünd',48.8939,10.0098,{1:N,3:G,5:N,6:S}],
+  ['Bopfingen','Carl-Zeiss-Straße 8, 73441 Bopfingen',48.845,10.3736,{2:N,4:G,5:N,6:S}],
+  ['Ellwangen','Hinterer Spitalhof 4, 73479 Ellwangen',48.9747,10.109,{1:N,2:N,3:G,5:N,6:S}],
+  ['Essingen','Alter Heerweg, 73457 Essingen',48.8184,10.0376,{2:N,5:N,6:[9,13,13]}],
+  ['Gschwend','Im Asperg, 74417 Gschwend',48.933,9.7478,{2:[15,18,17],5:[15,18,17],6:S},[3,11]],
+  ['Heubach/Böbingen','Siemensstraße 6, 73560 Böbingen',48.8052,9.9377,{1:N,2:N,3:G,5:N,6:S}],
+  ['Hüttlingen','Gottlieb-Daimler-Straße 12, 73460 Hüttlingen',48.8933,10.1144,{1:N,2:G,4:N,6:S}],
+  ['Lorch','Maierhofstraße 46, 73547 Lorch',48.7982,9.6803,{1:N,3:G,4:N,6:S}],
+  ['Neresheim','Im Riegel 38, 73450 Neresheim',48.7616,10.2984,{1:N,3:G,5:N,6:S}],
+  ['Oberkochen','Kreuzmühle 24, 73447 Oberkochen',48.7917,10.1237,{2:N,4:G,6:S}],
+  ['Gmünd-Gügling','Melitta-Bentz-Straße 1, 73529 Schwäbisch Gmünd',48.801,9.8625,{1:[13,18,17],2:G,4:[13,18,17],5:G,6:S}],
+  ['Gmünd-Kernstadt','Lorcher Straße 143, 73525 Schwäbisch Gmünd',48.7922,9.7747,{1:[13,18,17],2:G,3:G,4:G,5:G,6:S}],
+  ['Unterschneidheim','Walxheimer Straße 33, 73485 Unterschneidheim',48.9403,10.3565,{2:[15,18,17],5:[15,18,17],6:[9,13,13]}],
+  ['Waldstetten','Rudolf-Diesel-Straße 5, 73550 Waldstetten',48.7723,9.8333,{1:N,3:G,6:S}],
+  ['Ellert','Ellertstraße 1, 73457 Essingen',48.8325,9.9967,{1:[7.5,18,17],2:[7.5,18,17],3:[7.5,18,17],4:[7.5,18,17],5:[7.5,18,17],6:S},null,'Schadstoffe: freitags 8 bis 17 Uhr'],
+  ['Reutehau','Reutehau 1, 73479 Ellwangen',48.9124,10.2291,{1:[7.5,16.5,16.5],2:[7.5,16.5,16.5],3:[7.5,16.5,16.5],4:[7.5,16.5,16.5],5:[7.5,16.5,16.5],6:S},null,'Schadstoffe: letzter Samstag im Monat, 8 bis 13 Uhr']
+].map(h=>({n:h[0],a:h[1],lat:h[2],lng:h[3],z:h[4],saison:h[5]||[4,10],x:h[6]||''}));
+const HTAG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const uhr=h=>String(Math.floor(h))+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
+function feiertagBW(d){
+  const y=d.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,e=Math.floor((b+8)/25),g=(19*a+b-Math.floor(b/4)-Math.floor((b-e+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-g-c%4)%7,m=Math.floor((a+11*g+22*l)/451);
+  const o=new Date(y,Math.floor((g+l-7*m+114)/31)-1,(g+l-7*m+114)%31+1,12),t=Math.round((new Date(y,d.getMonth(),d.getDate(),12)-o)/864e5),k=(d.getMonth()+1)*100+d.getDate();
+  return [101,106,501,1003,1101,1225,1226].includes(k)||[-2,1,39,50,60].includes(t);
+}
+function hofZeit(h,d){
+  if(feiertagBW(d))return null;const z=h.z[d.getDay()];if(!z)return null;
+  const m=d.getMonth()+1,k=m*100+d.getDate();let zu=m>=h.saison[0]&&m<=h.saison[1]?z[1]:z[2];
+  if(k===1224||k===1231)zu=Math.min(zu,12);
+  return z[0]<zu?[z[0],zu]:null;
+}
+function hofStatus(h,jetzt=new Date()){
+  const u=jetzt.getHours()+jetzt.getMinutes()/60,z=hofZeit(h,jetzt);
+  if(z&&u>=z[0]&&u<z[1])return{auf:true,t:`Geöffnet bis ${uhr(z[1])} Uhr`};
+  for(let i=0;i<10;i++){const d=new Date(jetzt);d.setDate(d.getDate()+i);const y=hofZeit(h,d);if(!y||(i===0&&u>=y[0]))continue;return{auf:false,t:`Öffnet ${i===0?'heute':i===1?'morgen':HTAG[d.getDay()]} um ${uhr(y[0])} Uhr`};}
+  return{auf:false,t:'Geschlossen'};
+}
+let hofOrt=null;
+function hoefeSortiert(){
+  const p=hofOrt||(goaAddress&&goaAddress.lat?{lat:+goaAddress.lat,lng:+goaAddress.lng}:null);
+  const km=h=>{if(!p)return null;const r=Math.PI/180,a=Math.sin((h.lat-p.lat)*r/2)**2+Math.cos(p.lat*r)*Math.cos(h.lat*r)*Math.sin((h.lng-p.lng)*r/2)**2;return 12742*Math.asin(Math.sqrt(a));};
+  const l=HOEFE.map(h=>({...h,km:km(h)}));return p?l.sort((a,b)=>a.km-b.km):l.sort((a,b)=>a.n.localeCompare(b.n,'de'));
+}
+function renderHoefe(){
+  const el=document.getElementById('hoefe-liste');if(!el)return;const heute=new Date();
+  document.getElementById('hoefe-wo').textContent=hofOrt?'Sortiert nach deinem Standort':goaAddress&&goaAddress.lat?`Sortiert ab ${goaAddress.kommuneLabel}, Luftlinie`:'Alphabetisch sortiert';
+  const offen=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.n);
+  el.innerHTML=hoefeSortiert().map(h=>{const s=hofStatus(h,heute);
+    return `<details class="card hof" data-n="${h.n}"${offen.includes(h.n)?' open':''}><summary><span><b>${h.n}</b><small class="${s.auf?'auf':''}">${s.t}</small></span>${h.km!=null?`<span class="wann">${h.km<10?h.km.toFixed(1).replace('.',','):Math.round(h.km)} km</span>`:''}<i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+    <div class="hof-mehr"><table>${[1,2,3,4,5,6].map(t=>{const z=h.z[t];const m=heute.getMonth()+1,so=m>=h.saison[0]&&m<=h.saison[1];return `<tr${t===heute.getDay()?' class="heute"':''}><th scope="row">${HTAG[t]}</th><td>${z?`${uhr(z[0])} bis ${uhr(so?z[1]:z[2])} Uhr`:'geschlossen'}</td></tr>`;}).join('')}</table>${h.x?`<p>${h.x}</p>`:''}<p>${h.a}</p><a class="btn-secondary" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.a)}" target="_blank" rel="noopener"><i class="ti ti-navigation" aria-hidden="true"></i>Route</a></div></details>`;}).join('');
+}
+function hoefeStandort(){
+  if(!navigator.geolocation){showToast('Standort nicht verfügbar');return;}
+  navigator.geolocation.getCurrentPosition(p=>{hofOrt={lat:p.coords.latitude,lng:p.coords.longitude};renderHoefe();},()=>showToast('Standort nicht freigegeben'),{timeout:9000,maximumAge:3e5});
+}
+function renderWSH(){
+  const h=hoefeSortiert(),x=(goaAddress&&goaAddress.lat)||hofOrt?h[0]:h.find(y=>y.n==='Ellert'),s=hofStatus(x),st=document.getElementById('wsh-status');if(!st)return;
+  document.getElementById('wsh-name').textContent='Wertstoffhof '+x.n;st.className=s.auf?'wsh-status-open':'wsh-status-closed';st.textContent=s.t;
+}
+let muellAnsicht='termine';
+function muellTeil(t){
+  muellAnsicht=t;if(activeTab!=='muell')switchTab('muell');
+  for(const x of['termine','wohin','hoefe']){document.getElementById('m-'+x).hidden=x!==t;document.getElementById('mt-'+x).setAttribute('aria-pressed',x===t);}
+  if(t==='wohin')renderWohin();if(t==='hoefe')renderHoefe();window.scrollTo(0,0);
+}
+
+// ── KALENDERDATEI: alle Termine mit Erinnerung am Vorabend, ohne Konto und ohne Server ──
+function icsText(){
+  const f=s=>s.replace(/([,;\\])/g,'\\$1'),jetzt=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OstalbApp//Abfuhrtermine//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Müllabfuhr',...nextPickupDays().flatMap(t=>{
+    const n=undListe([...new Set(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz))]),e=new Date(t.date+'T12:00:00');e.setDate(e.getDate()+1);
+    const ende=e.getFullYear()+String(e.getMonth()+1).padStart(2,'0')+String(e.getDate()).padStart(2,'0');
+    return ['BEGIN:VEVENT',`UID:${t.date}-muell@ostalbapp.de`,`DTSTAMP:${jetzt}`,`DTSTART;VALUE=DATE:${t.date.replace(/-/g,'')}`,`DTEND;VALUE=DATE:${ende}`,`SUMMARY:${f('Müll: '+n)}`,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${f(n+' rausstellen')}`,'TRIGGER:-PT6H','END:VALARM','END:VEVENT'];}),'END:VCALENDAR',''].join('\r\n');
+}
+async function kalenderDatei(){
+  if(!nextPickupDays().length){showToast('Noch keine Termine geladen');return;}
+  const datei=new File([icsText()],'Muellabfuhr.ics',{type:'text/calendar'});
+  if(isIOSDevice()&&navigator.canShare&&navigator.canShare({files:[datei]})){try{await navigator.share({files:[datei]});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(datei);a.download='Muellabfuhr.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  showToast('Datei öffnen, dann sind die Termine im Kalender');
+}
+// ── TONNE NICHT GELEERT: fertige E-Mail, geht aus dem Mailprogramm des Nutzers raus ──
+function nichtGeleert(){
+  const l=pickups.filter(p=>daysUntil(p.date)<=0).sort((a,b)=>b.date.localeCompare(a.date))[0],g=goaAddress||{};
+  const was=l?(TONNE[l.type]||TONNE.sonstiges).kurz:'',wann=l?new Date(l.date+'T12:00:00').toLocaleDateString('de-DE'):'';
+  const t=`Guten Tag,\n\nunsere Tonne wurde nicht geleert.\n\nTonne: ${was}\nAbfuhrtag: ${wann}\nStraße: ${g.strasseLabel||''}\nHausnummer: \nOrt: ${g.kommuneLabel||''}\nName: \nTelefon: \n\nBitte geben Sie mir Bescheid, wann sie geleert wird.\n\nViele Grüße\n`;
+  location.href='mailto:goa@goa-online.de?subject='+encodeURIComponent('Tonne nicht geleert'+(g.kommuneLabel?' in '+g.kommuneLabel:''))+'&body='+encodeURIComponent(t);
+}
+
+// PayPal.Me-Adresse für Trinkgeld. Leer = Knopf bleibt unsichtbar.
+const TRINKGELD='';
+if(TRINKGELD)document.getElementById('kaffee-link').href=TRINKGELD;
+else{
+  document.getElementById('kaffee-geld').style.display='none';
+  document.querySelector('#kaffee h3').textContent='Eigene Website oder App?';
+  document.querySelector('#kaffee>p').firstChild.textContent='Ich entwickle beides für Betriebe und Vereine in der Region. ';
+  document.querySelector('#kaffee>p a').textContent='Zu EC-Syncora';
+}
 // ── INIT — bleibt IMMER ganz am Ende. Erst hier sind alle const/let initialisiert. ──
 function init(){
   document.getElementById('add-date').value=busNowParts().date;
