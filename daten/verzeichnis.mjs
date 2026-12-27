@@ -61,6 +61,7 @@ const ERGAENZT=[
   {k:'friseur',n:'Friseur Vanessa Melber',...AB,s:'Hauptstraße 43',lat:48.89439,lng:10.00685,p:'07366 9670175'},
   {k:'bad',n:'Hallenbad Abtsgmünd',...AB,s:'Gaildorfer Straße 4',lat:48.89604,lng:10.00056,h:'Su 08:00-12:00,14:00-18:00; PH off',p:'07366 7940',w:'https://www.abtsgmuend.de/erholung-kultur/seen-baeder/hallenbad',i:'Nur sonntags für alle geöffnet'},
   {k:'werkstatt',n:'Autohaus Vogt',...AB,s:'Hohenstadter Straße 1',lat:48.89493,lng:10.00049,p:'07366 969710',w:'https://www.citroen-haendler.de/vogt-abtsgmuend/'},
+  {k:'baumarkt',n:'Kfz- und Heimwerkerbedarf Kunzmann',...AB,s:'Hauptstraße 42',lat:48.89379,lng:10.00605,i:'Autoteile, Kfz-Zubehör und Werkzeug'},
   {k:'hofladen',n:'Hofladen Hermannsfeld, Lebensmittelautomat',...AB,s:'Kirchstraße 8',lat:48.89515,lng:10.00366,h:'24/7',p:'0175 3403935',f:['Automat']},
   {k:'arzt',n:'Hausarztpraxis Christos Bomporis',g:'Waldstetten',o:'Wißgoldingen',z:'73550',s:'Herrengasse 4/1',lat:48.73022,lng:9.81057,p:'07162 27172',f:['Hausarzt']},
   {k:'arzt',n:'Dr. Ulf Krause und Veronika Ebert',g:'Waldstetten',z:'73550',s:'Hardtstraße 27',lat:48.76664,lng:9.8143,p:'07171 42590',w:'https://www.drmedkrause.de/',f:['Hausarzt']},
@@ -80,7 +81,7 @@ const BERICHTIGT={'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'H
 export function nachtragen(liste){
   const o=liste.map(x=>({...x,...BERICHTIGT[x.k+'|'+x.g+'|'+x.n]}));
   // Steht der Betrieb inzwischen in OpenStreetMap, gilt der Eintrag von dort
-  for(const x of ERGAENZT)if(!o.some(y=>y.k===x.k&&(km(x.lat,x.lng,y.lat,y.lng)<.03||(y.p&&y.p.replace(/ /g,'')===x.p.replace(/ /g,''))||(y.g===x.g&&platt(y.n)===platt(x.n)))))o.push({...x});
+  for(const x of ERGAENZT)if(!o.some(y=>y.k===x.k&&(km(x.lat,x.lng,y.lat,y.lng)<.03||(x.p&&y.p&&y.p.replace(/ /g,'')===x.p.replace(/ /g,''))||(y.g===x.g&&platt(y.n)===platt(x.n)))))o.push({...x});
   return o.sort((a,b)=>a.k.localeCompare(b.k)||a.g.localeCompare(b.g,'de')||a.n.localeCompare(b.n,'de'));
 }
 export function verzeichnis(elemente,orte){
