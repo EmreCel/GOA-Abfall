@@ -277,7 +277,7 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 .k-sub{font-size:15px;color:var(--text2);line-height:1.3;margin-top:4px;overflow-wrap:break-word}
 #k-muell .k-wert{font-size:32px}#k-muell .k-sub{font-size:17px}#k-muell>span:not(.k-bilder){max-width:62%}
 .k-bilder{position:absolute;right:12px;top:0;bottom:0;display:flex;align-items:center}.k-bilder img{height:88px;width:auto;display:block}.k-bilder img+img{margin-left:-6px}
-.k-fahrten{width:100%;display:grid;gap:9px}.k-fahrten>span{display:flex;align-items:center;gap:11px;font-size:17px;letter-spacing:-.012em}.k-fahrten b{font-size:14px;font-weight:600;background:var(--bg3);border-radius:8px;padding:4px 8px;min-width:58px;text-align:center}.k-fahrten>span>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k-fahrten em{font-style:normal;font-weight:560;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k-fahrten{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}.k-fahrten>span{display:flex;align-items:center;gap:11px;font-size:17px;letter-spacing:-.012em}.k-fahrten b{font-size:14px;font-weight:600;background:var(--bg3);border-radius:8px;padding:4px 8px;min-width:58px;text-align:center}.k-fahrten>span>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k-fahrten em{font-style:normal;font-weight:560;font-variant-numeric:tabular-nums;white-space:nowrap}
 #tonnen .sc-text h2{font-size:clamp(38px,11vw,50px);font-weight:560;letter-spacing:-.04em;line-height:1}#tonnen .sc-text{padding-top:8px}
 #s-tanken[hidden],#s-laden[hidden]{display:none}
 #view-sprit>.umschalter.drei,#view-essen>.umschalter.drei{margin-bottom:12px}#s-laden .chip-bar{padding-top:0}
@@ -335,11 +335,11 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 .view #android-install-banner,#android-install-banner{display:grid;grid-template-columns:60px 1fr;gap:4px 16px;align-items:center;padding:18px}#android-install-banner.hidden{display:none}#android-install-banner img{border-radius:15px;display:block}
 .inst-tun{grid-column:1/-1;display:flex;gap:6px;margin-top:12px}.inst-tun .onboarding-btn{flex:1;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:17px}.inst-tun .onboarding-btn i{font-size:21px}#android-install-banner .inst-spaeter{min-height:52px;padding:0 18px!important;background:none;border:0;font:500 16px var(--font-ui)!important;color:var(--text2)!important;cursor:pointer}
 #inst-kopf[hidden]{display:none}
-#inst-blatt{width:100%;max-width:480px;margin:auto auto 0;padding:0;border:0;border-radius:28px 28px 0 0;background:var(--bg2);color:var(--text);max-height:92dvh;overflow:auto}#inst-blatt::backdrop{background:rgba(8,10,12,.55)}
+#inst-blatt,.blatt{width:100%;max-width:480px;margin:auto auto 0;padding:0;border:0;border-radius:28px 28px 0 0;background:var(--bg2);color:var(--text);max-height:92dvh;overflow:auto}#inst-blatt::backdrop,.blatt::backdrop{background:rgba(8,10,12,.55)}
 .inst-innen{position:relative;padding:28px 24px calc(28px + env(safe-area-inset-bottom))}.inst-innen>img{border-radius:16px;display:block;margin-bottom:18px}.inst-innen h2{font-size:28px;font-weight:560;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px;text-wrap:balance}.inst-innen p{color:var(--text2);font-size:16.5px;line-height:1.45;margin:0 0 18px}.inst-innen .btn-primary{margin:0 0 18px;text-decoration:none}
 .inst-zu{position:absolute;right:16px;top:16px;width:44px;height:44px;font-size:22px}
 .inst-innen ol{list-style:none;margin:0;padding:0}.inst-innen li{display:flex;align-items:center;gap:16px;min-height:64px;padding:10px 0;border-top:1px solid var(--border);font-size:17px;line-height:1.35}.inst-innen li>i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--bg3);display:grid;place-items:center;font-size:23px}.inst-innen .inst-klein{font-size:15px;color:var(--text3);margin:14px 0 0}
-@media(min-width:800px){#inst-blatt{margin:auto;border-radius:28px}}
+@media(min-width:800px){#inst-blatt,.blatt{margin:auto;border-radius:28px}}
 /* == Teilorte, Baustellen == */
 .teil-zeile .suchfeld{margin:6px 0 0;max-width:none}.teil-zeile .suchfeld input{height:54px;background:var(--bg3)!important;padding-right:16px;font-size:17px}
 .treffer{margin-top:6px;border-radius:var(--karte);background:var(--bg3);padding:6px}.treffer[hidden],#teil-hinweis[hidden]{display:none}
@@ -374,3 +374,16 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 /* Gemerkte Haltestellen und Hinweis zur Hausnummer */
 #halt-gemerkt{display:flex;flex-wrap:wrap;padding:0 16px 12px}#halt-gemerkt[hidden],#hnr-hinweis[hidden]{display:none}#halt-gemerkt .chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;text-align:left}#halt-gemerkt .chip i{font-size:15px;flex-shrink:0}#hnr-hinweis{margin:8px 2px 0;font-size:15px;line-height:1.4;color:var(--text2)}
 @media(min-width:800px){#halt-gemerkt{padding:0 0 14px!important}}
+/* Anleitung zum Installieren: so sieht die Leiste von Safari aus */
+.inst-leiste{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:14px;border-radius:20px;background:var(--bg3)}.inst-leiste span{flex:1;height:48px;border-radius:24px;background:var(--bg2);display:grid;place-items:center;font-size:17px;font-weight:500}.inst-leiste b{flex:none;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--auf);display:grid;place-items:center;font-size:26px;outline:3px solid var(--accent);outline-offset:3px}
+/* Kaffeebecher neben dem Ostalb-Modell */
+#becher{position:absolute;left:14px;bottom:-4px;display:flex;align-items:flex-end;gap:0;padding:4px 8px 4px 0;background:none;border:0;color:var(--text2);font:500 13.5px var(--font-ui);letter-spacing:-.005em;cursor:pointer;z-index:2}#becher[hidden]{display:none}.b-bild{position:relative;display:block;width:76px;flex:none}.b-bild img{width:76px;height:auto;margin:0;display:block}.b-text{margin:0 0 9px -9px}
+.alb .b-bild .b-nacht,.blatt .b-nacht,[data-theme="dark"] .alb .b-bild .b-tag,[data-theme="dark"] .blatt .b-tag{display:none}[data-theme="dark"] .alb .b-bild .b-nacht,[data-theme="dark"] .blatt .b-nacht{display:block}
+.b-bild svg{position:absolute;left:7px;top:-17px;width:30px;height:23px;fill:none;stroke:var(--text3);stroke-width:2.4;stroke-linecap:round;opacity:.5}.b-bild path{stroke-dasharray:12 40;animation:dampf 3.6s linear infinite}.b-bild path+path{animation-delay:-1.7s}@keyframes dampf{from{stroke-dashoffset:12}to{stroke-dashoffset:-34}}
+@media(hover:hover){#becher:hover{color:var(--text)}#becher .b-bild img{transition:rotate .3s;transform-origin:35% 95%}#becher:hover .b-bild img{rotate:-5deg}}
+.blatt .inst-innen>img{border-radius:0;width:168px;height:auto;margin:0 0 10px -12px}
+@media(min-width:800px){#becher{left:34px;bottom:10px;font-size:15px}.b-bild,.b-bild img{width:98px}.b-bild svg{left:12px;top:-16px;width:35px;height:27px}}
+@media(prefers-reduced-motion:reduce){.b-bild path{animation:none;stroke-dasharray:none}}
+#bus-date,#con-date{min-width:0}@media(max-width:350px){#bus-time,#con-time{width:84px!important}#view-bus input[type=date],#view-bus input[type=time]{padding:8px 6px!important}#view-sprit .hoefe-kopf{gap:4px}#view-sprit .hoefe-kopf .icon-btn{width:40px}#view-sprit .hoefe-kopf>*{min-width:0}}
+#becher .b-bild img{-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent 90%);mask-image:linear-gradient(90deg,#000 60%,transparent 90%)}.b-text{margin:0 0 5px -6px}@media(max-width:350px){.fuel-chip{padding:0 9px;font-size:14.5px}}
+.blatt .inst-innen>img{-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 94%);mask-image:linear-gradient(90deg,#000 62%,transparent 94%)}
