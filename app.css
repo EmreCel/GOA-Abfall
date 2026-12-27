@@ -340,3 +340,15 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 .inst-zu{position:absolute;right:16px;top:16px;width:44px;height:44px;font-size:22px}
 .inst-innen ol{list-style:none;margin:0;padding:0}.inst-innen li{display:flex;align-items:center;gap:16px;min-height:64px;padding:10px 0;border-top:1px solid var(--border);font-size:17px;line-height:1.35}.inst-innen li>i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--bg3);display:grid;place-items:center;font-size:23px}.inst-innen .inst-klein{font-size:15px;color:var(--text3);margin:14px 0 0}
 @media(min-width:800px){#inst-blatt{margin:auto;border-radius:28px}}
+/* == Teilorte, Baustellen == */
+.teil-zeile .suchfeld{margin:6px 0 0;max-width:none}.teil-zeile .suchfeld input{height:54px;background:var(--bg3)!important;padding-right:16px;font-size:17px}
+.treffer{margin-top:6px;border-radius:var(--karte);background:var(--bg3);padding:6px}.treffer[hidden],#teil-hinweis[hidden]{display:none}
+.treffer button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 14px;border:0;border-radius:16px;background:none;color:var(--text);font:500 17px var(--font-ui);text-align:left;cursor:pointer}.treffer button i{font-size:21px;color:var(--text3)}.treffer small{display:block;font-size:14.5px;font-weight:400;color:var(--text2)}.treffer p{padding:12px 14px;color:var(--text2);font-size:15.5px}
+#teil-hinweis{margin:10px 2px 0;font-size:15.5px;color:var(--text2);line-height:1.4}
+.schild{flex:0 0 66px;border-radius:9px;padding:6px 4px;text-align:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--bg3);color:var(--text)}.schild.zu,.k-fahrten b.schild.zu{background:#b3261e;color:#fff}
+#s-strassen[hidden]{display:none}
+.strasse{color:inherit;text-decoration:none;align-items:center;gap:14px}.strasse .pickup-info>span{display:block}.strasse em{font-style:normal;font-size:15px;color:var(--text2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.k-strassen{grid-template-columns:minmax(0,1fr)}.k-strassen b{min-width:66px}.k-strassen em{font-weight:400;color:var(--text2);font-size:15px}
+.ruf{display:flex;gap:7px;margin-top:5px;font-size:14.5px;line-height:1.4;color:var(--text2)}.ruf i{font-size:17px;flex:none;margin-top:1px}.ruf a{color:var(--text);font-weight:560;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.ruf-marke{font-size:13px;font-weight:600;padding:2px 8px;border-radius:7px;background:var(--bg3);color:var(--text)}
+@media(hover:hover){.treffer button:hover{background:var(--bg2)}.strasse:hover .pickup-type{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}}
+@media(min-width:800px){.view .h-vier #k-strassen{grid-column:1/-1}#s-strassen:not([hidden]){display:contents}#s-strassen>*{grid-column:1}#strassen-liste{grid-column:2!important;grid-row:1/-1;min-width:0}#strassen-liste>section{margin-bottom:26px}}
