@@ -44,7 +44,7 @@ const wahl=(p)=>`<nav class="wann" aria-label="Zeitraum">${[['heute','Heute'],['
 const ortsliste=(o,t)=>`<section><h2>${t}</h2><ul class="orte">${o.map(x=>`<li><a href="/veranstaltungen/${ORTE[x][0]}">${x}</a></li>`).join('')}</ul></section>`;
 const app=`<section class="app"><h2>Alles, was auf der Ostalb ansteht</h2><p>Die OstalbApp zeigt dir Veranstaltungen, Mülltermine, Spritpreise und Abfahrten für deinen Ort. Kostenlos, ohne Anmeldung, ohne App-Store.</p><a class="knopf" href="/">OstalbApp öffnen</a></section>`;
 const fuss=`</main>
-<footer><p>Die Termine stammen aus den öffentlichen Kalendern der Städte und Gemeinden, Stand ${kurz(D.updated)}. Antippen öffnet die Seite mit allen Angaben. Dort stehen auch kurzfristige Änderungen und Absagen.</p><a href="/veranstaltungen/">Veranstaltungen</a><a href="/muellabfuhr/">Müllabfuhr</a><a href="/">OstalbApp</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
+<footer><p>Die Termine stammen aus den öffentlichen Kalendern der Städte und Gemeinden, Stand ${kurz(D.updated)}. Antippen öffnet die Seite mit allen Angaben. Dort stehen auch kurzfristige Änderungen und Absagen.</p><a href="/veranstaltungen/">Veranstaltungen</a><a href="/orte/">Ärzte und Läden</a><a href="/muellabfuhr/">Müllabfuhr</a><a href="/">OstalbApp</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <script>(function(){var h=new Date().toLocaleDateString('sv-SE');document.querySelectorAll('[data-bis]').forEach(function(x){if(x.dataset.bis<h)x.hidden=true});document.querySelectorAll('.tag').forEach(function(s){if(!s.querySelector('li:not([hidden])'))s.hidden=true})})()</script>
 </body>
 </html>
