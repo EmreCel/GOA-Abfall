@@ -1,0 +1,13 @@
+/* Ortsverzeichnis: Ergänzung zu /muellabfuhr/seite.css */
+h1{font-size:clamp(36px,6.4vw,76px)}
+.eintraege{list-style:none;background:var(--bg2);border-radius:var(--r);padding:4px 20px;margin-top:26px}
+.eintraege li{display:grid;gap:8px 24px;padding:16px 0}.eintraege li+li{border-top:1px solid var(--border)}.eintraege li>div{min-width:0}
+.eintraege b{display:block;font-weight:540;font-size:18px;letter-spacing:-.014em;line-height:1.28;overflow-wrap:anywhere}
+.eintraege small{display:block;font-size:15.5px;color:var(--text2);margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.zeit{color:var(--text3)!important}.zeit span{display:inline-block;margin-right:16px}.zeit i{font-style:normal;color:var(--text2);font-weight:500}
+.stand{color:var(--text2)!important}.stand.auf{color:#17703a!important;font-weight:540}[data-theme="dark"] .stand.auf{color:#6fce93!important}
+.tun{display:flex;flex-wrap:wrap;gap:8px}.tun a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--bg3);text-decoration:none;font-size:15.5px;font-weight:500;white-space:nowrap}
+@media(hover:hover){.tun a:hover{background:var(--bg4)}}
+.notdienst{margin-top:26px;padding:16px 20px;border-radius:var(--r);background:var(--bg3);font-size:16.5px}.notdienst b{font-weight:560}.notdienst a{font-weight:560}
+.gemeinde .eintraege,.gruppe .eintraege{margin-top:12px}.gruppe h3{font-size:19px;font-weight:560;letter-spacing:-.02em;margin:26px 0 0}.gruppe h2+h3{margin-top:14px}
+@media(min-width:760px){.eintraege{padding:4px 26px}.eintraege li{grid-template-columns:minmax(0,1fr) auto;align-items:center}.tun{justify-content:flex-end}}
