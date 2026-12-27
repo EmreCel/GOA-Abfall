@@ -46,6 +46,7 @@ const app=`<section class="app"><h2>Alles, was auf der Ostalb ansteht</h2><p>Die
 const fuss=`</main>
 <footer><p>Die Termine stammen aus den öffentlichen Kalendern der Städte und Gemeinden, Stand ${kurz(D.updated)}. Antippen öffnet die Seite mit allen Angaben. Dort stehen auch kurzfristige Änderungen und Absagen.</p><a href="/veranstaltungen/">Veranstaltungen</a><a href="/orte/">Ärzte und Läden</a><a href="/muellabfuhr/">Müllabfuhr</a><a href="/">OstalbApp</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <script>(function(){var h=new Date().toLocaleDateString('sv-SE');document.querySelectorAll('[data-bis]').forEach(function(x){if(x.dataset.bis<h)x.hidden=true});document.querySelectorAll('.tag').forEach(function(s){if(!s.querySelector('li:not([hidden])'))s.hidden=true})})()</script>
+<script src="/zaehler.js" defer></script>
 </body>
 </html>
 `;

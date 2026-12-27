@@ -83,6 +83,7 @@ const datum=new Date(V.updated+'T12:00:00').toLocaleDateString('de-DE',{day:'num
 const fuss=`</main>
 <footer><p>Daten: © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), aufbereitet, Stand ${datum}. Die Liste ist nicht vollständig, und einzelne Angaben können veraltet sein. Fehlt etwas oder stimmt etwas nicht? <a href="mailto:info@ec-syncora.de?subject=Ortsverzeichnis">Schreib uns</a>.</p><a href="/orte/">Orte</a><a href="/veranstaltungen/">Veranstaltungen</a><a href="/muellabfuhr/">Müllabfuhr</a><a href="/">OstalbApp</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></footer>
 <script src="/orte/orte.js?v=1" defer></script>
+<script src="/zaehler.js" defer></script>
 </body>
 </html>
 `;
