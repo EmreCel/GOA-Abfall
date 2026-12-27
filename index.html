@@ -858,7 +858,9 @@ function applyTheme(){
 }
 function toggleTheme(){isDark=!isDark;try{localStorage.setItem('theme',isDark?'dark':'light');}catch(e){}applyTheme();renderHome();renderMuell();}
 
+function zaehlenApp(s){if(window.zaehle)zaehle(s);} // Besucherzahlen, siehe zaehler.js
 function switchTab(tab){
+  if(tab!=='home')zaehlenApp('/app/'+(tab==='essen'?'orte':tab));
   activeTab=tab;document.body.dataset.tab=tab;window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   const newView=document.getElementById('view-'+tab);
@@ -2991,7 +2993,7 @@ setInterval(()=>{if(activeTab==='home'&&!document.hidden){renderStart();kachelBu
 
 // ── TANKEN / LADEN ──
 let spritModus='tanken',spritOrt=null,nurSchnell=false,ladenLimit=30,ladenListe=[],spritSucheTimer=null;
-function spritTeil(m){
+function spritTeil(m){if(activeTab==='sprit'&&m!=='sprit')zaehlenApp('/app/sprit/'+m);
   spritModus=m;
   ['tanken','laden','strassen'].forEach(x=>{document.getElementById('sm-'+x).setAttribute('aria-pressed',x===m);document.getElementById('s-'+x).hidden=x!==m;});
   const q=document.getElementById('sprit-q');q.value='';q.placeholder=m==='laden'?'Ort, Straße oder Anbieter':m==='strassen'?'Straße oder Ort, z. B. B29':'Preise in einem anderen Ort';q.setAttribute('aria-label',q.placeholder);
@@ -3039,7 +3041,7 @@ async function renderLaden(){
 
 // ── ESSEN / EINKAUFEN ──
 let gastroModus='alle',marktDaten=null;
-function essenTeil(m){
+function essenTeil(m){if(activeTab==='essen'&&m!=='alle')zaehlenApp('/app/orte/'+m);
   gastroModus=m;gastroShowLimit=40;
   ['alle','gastro','markt'].forEach(x=>document.getElementById('em-'+x).setAttribute('aria-pressed',x===m));
   document.getElementById('gastro-cat-bar').style.visibility=m==='markt'?'hidden':'';document.getElementById('view-essen').classList.toggle('markt',m==='markt');document.getElementById('view-essen').classList.toggle('alle',m==='alle');
@@ -3185,7 +3187,7 @@ function vzKlapp(b,i){
   m.innerHTML=`<p><i class="ti ti-map-pin" aria-hidden="true"></i><span>${escHtml(adr)}</span></p>${x.i?`<p><i class="ti ti-info-circle" aria-hidden="true"></i><span>${escHtml(x.i)}</span></p>`:''}<p><i class="ti ti-clock" aria-hidden="true"></i><span>${x.h?vzWoche(x.h):'Keine Öffnungszeiten eingetragen'}</span></p><div class="vz-tun">${x.p?`<a class="btn-sm" href="tel:${x.p.replace(/\D/g,'')}"><i class="ti ti-phone" aria-hidden="true"></i> ${escHtml(x.p)}</a>`:''}<button class="btn-sm" onclick="vzRoute(${i})"><i class="ti ti-navigation" aria-hidden="true"></i> Route</button>${x.w?`<a class="btn-sm" href="${escHtml(x.w)}" target="_blank" rel="noopener"><i class="ti ti-world" aria-hidden="true"></i> Website</a>`:''}<a class="btn-sm" href="mailto:info@ec-syncora.de?subject=${encodeURIComponent('Eintrag stimmt nicht: '+x.n)}&body=${encodeURIComponent(x.n+', '+adr+'\n\nWas stimmt nicht?\n')}"><i class="ti ti-flag" aria-hidden="true"></i> Stimmt nicht?</a></div>`;
 }
 function vzRoute(i){const x=vzListe[i];if(x)openStationMaps({lat:x.lat,lng:x.lng});}
-function vzOeffne(k){
+function vzOeffne(k){if(k)zaehlenApp('/app/orte/'+k);
   vzKat=k;vzOffen=false;vzFach='';vzLimit=25;const q=document.getElementById('essen-q');q.value='';document.getElementById('essen-x').hidden=true;
   if(gastroModus!=='alle')essenTeil('alle');else renderVz();window.scrollTo(0,0);
 }
@@ -3343,6 +3345,7 @@ function init(){
 }
 init();
 </script>
+  <script src="zaehler.js" defer></script>
   <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1d469e56ab53443ebdf171f3b8ba58ce"}'></script>
 <!-- End Cloudflare Web Analytics -->

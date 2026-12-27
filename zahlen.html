@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src https://ostalb-zahlen.emre18celik.workers.dev;img-src 'self';base-uri 'none';form-action 'none'"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Besucherzahlen OstalbApp</title>
+<style>
+:root{--bg:#F3F4F6;--k:#fff;--k2:#E8EAEE;--t:#101214;--t2:#4A5059;--l:#E3E6EA;--b:#2F6FDE;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0C0E10;--k:#16191C;--k2:#22262B;--t:#F3F5F6;--t2:#B0B8BF;--l:#282D32;--b:#6EA0F5;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--t);font:16px/1.45 system-ui,sans-serif;padding:24px 18px 60px}main{max-width:1080px;margin:auto}[hidden]{display:none!important}
+h1{font-size:30px;letter-spacing:-.03em;font-weight:650;line-height:1.1}h2{font-size:19px;letter-spacing:-.015em;margin:0 0 12px}
+.oben{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.wahl{display:flex;background:var(--k2);border-radius:99px;padding:4px}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 16px;border-radius:99px}.wahl button[aria-pressed=true]{background:var(--k);font-weight:600}
+.karte{background:var(--k);border-radius:20px;padding:20px}.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}.zahlen b{display:block;font-size:34px;letter-spacing:-.035em;font-weight:620;line-height:1.15}.zahlen span,.klein{color:var(--t2);font-size:14.5px}
+.reihe{display:grid;gap:12px;margin-top:12px}@media(min-width:860px){.reihe{grid-template-columns:2fr 1fr;align-items:start}}
+svg{display:block;width:100%;height:190px;overflow:visible}.achse{fill:var(--t2);font-size:12px}
+table{width:100%;border-collapse:collapse}th{font-weight:500;color:var(--t2);font-size:14px;text-align:right;padding:6px 0}th:first-child,td:first-child{text-align:left;padding-right:12px}td{border-top:1px solid var(--l);padding:10px 0;text-align:right;font-variant-numeric:tabular-nums;width:86px}td:first-child{width:auto;overflow-wrap:anywhere}td a{color:inherit;text-decoration-color:var(--t2);text-underline-offset:3px}.null{color:var(--t2)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.filter button{background:var(--k2);font-size:15px}.filter button[aria-pressed=true]{background:var(--t);color:var(--bg)}input{font:inherit;color:inherit;width:100%;min-height:48px;border:1px solid var(--l);background:var(--bg);border-radius:14px;padding:0 14px;margin-bottom:12px}
+#tor{max-width:400px;margin:12vh auto}#tor h1{margin-bottom:16px}.haupt{background:var(--t);color:var(--bg);font-weight:600;width:100%}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+</style></head><body><main>
+<form id="tor" class="karte" hidden><h1>Besucherzahlen</h1><label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required><button class="haupt">Anzeigen</button><p id="falsch" class="klein" role="alert" style="margin-top:10px"></p></form>
+<div id="alles" hidden>
+<div class="oben"><h1>Besucherzahlen</h1><div class="wahl" id="zeit"></div></div>
+<div class="zahlen" id="zahlen"></div>
+<div class="karte"><h2 id="kurve-t">Personen pro Tag</h2><div id="kurve"></div></div>
+<div class="reihe"><div class="karte"><h2>Alle Seiten</h2><div class="filter" id="filter"></div><input id="such" type="search" placeholder="Seite suchen" aria-label="Seite suchen"><table><thead><tr><th>Seite</th><th>Personen</th><th>Aufrufe</th></tr></thead><tbody id="liste"></tbody></table></div>
+<div class="karte"><h2>Woher sie kommen</h2><table><thead><tr><th>Quelle</th><th>Besuche</th></tr></thead><tbody id="quellen"></tbody></table><p class="klein" style="margin-top:12px">Ohne Quelle: Adresse getippt, App vom Startbildschirm oder Link aus einem Messenger.</p></div></div>
+<p class="klein" style="margin-top:18px">Eine Person zählt pro Tag und Seite einmal. Kommt sie morgen wieder, zählt sie morgen neu. Wer zwischen WLAN und Mobilfunk wechselt, kann doppelt zählen. <button id="ab" style="text-decoration:underline;padding:0 4px">Abmelden</button></p>
+</div></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D,tage=7,art='alle',pw='';try{pw=localStorage.getItem('zahlenPw')||''}catch(e){}
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})},z=function(n){return Number(n||0).toLocaleString('de-DE')};
+var APP={muell:'Müll',sprit:'Auto',bus:'Bus',events:'Events',essen:'Orte',mehr:'Mehr',orte:'Orte',laden:'Laden',strassen:'Baustellen',gastro:'Essen',markt:'Supermärkte',alle:'Übersicht'};
+function name(s){if(s==='/')return'Startseite der App';var t=s.split('/').filter(Boolean),w=function(x){return x.split('-').map(function(y){return y.charAt(0).toUpperCase()+y.slice(1)}).join(' ').replace(/ae/g,'ä').replace(/Ae/g,'Ä').replace(/oe/g,'ö').replace(/([^aäeq])ue/g,'$1ü')};
+ if(t[0]==='app')return'App: '+t.slice(1).map(function(x){return APP[x]||w(x)}).join(', ');var a={muellabfuhr:'Müllabfuhr',veranstaltungen:'Veranstaltungen',orte:'Orte'}[t[0]]||w(t[0]);return t[1]?a+': '+w(t[1]):t.length===1&&/^\/(muellabfuhr|veranstaltungen|orte)/.test(s)?a+': Übersicht':a}
+function gruppe(s){return s==='/'||s.indexOf('/app/')===0?'app':s.indexOf('/muell')===0?'muell':s.indexOf('/veranst')===0?'events':s.indexOf('/orte')===0?'orte':'rest'}
+function holen(){return fetch('https://ostalb-zahlen.emre18celik.workers.dev/daten?tage='+tage,{headers:{authorization:'Bearer '+pw}}).then(function(r){return r.json().then(function(d){if(!r.ok)throw Object.assign(Error(d.fehler),{s:r.status});return d})})}
+function knopfe(el,l,ist,tu){el.innerHTML=l.map(function(x){return'<button type="button" data-w="'+x[0]+'" aria-pressed="'+(String(x[0])===String(ist))+'">'+x[1]+'</button>'}).join('');el.onclick=function(e){var b=e.target.closest('button');if(b)tu(b.dataset.w)}}
+function liste(){var m={};D.alle.forEach(function(s){m[s]={seite:s,aufrufe:0,personen:0}});D.seiten.forEach(function(x){m[x.seite]=x});
+ var q=$('such').value.toLowerCase(),l=Object.keys(m).map(function(k){return m[k]}).filter(function(x){return(art==='alle'||gruppe(x.seite)===art)&&(name(x.seite)+x.seite).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return b.personen-a.personen||b.aufrufe-a.aufrufe||a.seite.localeCompare(b.seite)});
+ $('liste').innerHTML=l.map(function(x){var n=esc(name(x.seite));return'<tr'+(x.aufrufe?'':' class="null"')+'><td>'+(x.seite.indexOf('/app/')===0?n:'<a href="https://ostalbapp.de'+esc(x.seite)+'" target="_blank" rel="noopener">'+n+'</a>')+'</td><td>'+z(x.personen)+'</td><td>'+z(x.aufrufe)+'</td></tr>'}).join('')||'<tr><td colspan="3">Nichts gefunden</td></tr>'}
+function kurve(){var m={},l=[],d=new Date(D.von+'T12:00:00Z');D.tage.forEach(function(x){m[x.tag]=x});for(;;){var k=d.toISOString().slice(0,10);l.push([k,(m[k]||{}).personen||0]);if(k>=D.bis)break;d.setUTCDate(d.getUTCDate()+1)}
+ var W=1000,H=190,max=Math.max.apply(0,l.map(function(x){return x[1]}).concat(4)),b=W/l.length,dt=function(k){return Number(k.slice(8))+'.'+Number(k.slice(5,7))+'.'},jede=Math.ceil(l.length/8),breit=$('kurve').clientWidth||W;W=breit;b=W/l.length;
+ $('kurve').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Personen pro Tag, höchster Wert '+max+'">'+l.map(function(x,i){var h=x[1]/max*(H-48),w=Math.min(b*.7,64),X=i*b+(b-w)/2;return'<rect x="'+X+'" y="'+(H-24-h)+'" width="'+w+'" height="'+Math.max(h,1.5)+'" rx="'+Math.min(5,w/3)+'" fill="var(--b)"><title>'+dt(x[0])+' '+z(x[1])+' Personen</title></rect>'+(l.length<=14&&x[1]?'<text class="achse" text-anchor="middle" x="'+(X+w/2)+'" y="'+(H-30-h)+'">'+z(x[1])+'</text>':'')+(i%jede===0?'<text class="achse" text-anchor="middle" x="'+(X+w/2)+'" y="'+(H-5)+'">'+dt(x[0])+'</text>':'')}).join('')+'</svg>'}
+function zeigen(){$('tor').hidden=true;$('alles').hidden=false;var h=D.tage.filter(function(x){return x.tag===D.bis})[0]||{},s=function(f){return D.tage.reduce(function(a,x){return a+x[f]},0)},n=D.tage.length||1;
+ $('zahlen').innerHTML=[[z(h.personen),'Personen heute'],[z(h.aufrufe),'Aufrufe heute']].concat(tage>1?[[z(Math.round(s('personen')/n)),'Personen im Schnitt pro Tag'],[z(s('aufrufe')),'Aufrufe in '+tage+' Tagen']]:[]).map(function(x){return'<div class="karte"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+ $('quellen').innerHTML=D.quellen.map(function(x){return'<tr><td>'+esc(x.quelle)+'</td><td>'+z(x.anzahl)+'</td></tr>'}).join('')||'<tr><td colspan="2">Noch keine</td></tr>';
+ knopfe($('zeit'),[[1,'Heute'],[7,'7 Tage'],[30,'30 Tage'],[365,'Jahr']],tage,function(w){tage=+w;laden()});filter();kurve();liste()}
+function filter(){knopfe($('filter'),[['alle','Alle'],['app','App'],['muell','Müll'],['events','Veranstaltungen'],['orte','Orte']],art,function(w){art=w;filter();liste()})}
+function laden(){return holen().then(function(d){D=d;zeigen()}).catch(function(e){$('alles').hidden=true;$('tor').hidden=false;$('falsch').textContent=pw?(e.message||'Gerade nicht erreichbar'):'';if(e.s===401){pw='';try{localStorage.removeItem('zahlenPw')}catch(x){}}})}
+$('tor').onsubmit=function(e){e.preventDefault();pw=$('pw').value;laden().then(function(){if(pw&&D)try{localStorage.setItem('zahlenPw',pw)}catch(x){}})};
+$('such').oninput=liste;$('ab').onclick=function(){try{localStorage.removeItem('zahlenPw')}catch(e){}location.reload()};addEventListener('resize',function(){if(D)kurve()});
+if(pw)laden();else $('tor').hidden=false;
+})();
+</script></body></html>

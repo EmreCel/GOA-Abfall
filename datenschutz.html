@@ -92,6 +92,30 @@ strong{color:var(--text);font-weight:600}
   Abruf eines Abfuhrkalenders ein rein zahlenmäßiger Zähler je Gemeinde erhöht; dieser enthält keine
   personenbezogenen Daten. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
 </p>
+<p>
+  <strong>Eigene Besucherzählung:</strong> Außerdem zählen wir selbst, wie oft und von wie vielen Personen
+  pro Tag die einzelnen Seiten und Bereiche der App aufgerufen werden. Dafür sendet die Seite ihre Adresse und
+  beim Einstieg den Namen der Website, von der Sie kommen (z.&nbsp;B. google.com), an unsere Schnittstelle bei Cloudflare.
+  Es werden keine Cookies gesetzt und keine Kennungen auf Ihrem Gerät gespeichert. Um eine Person am selben Tag nicht doppelt
+  zu zählen, bildet die Schnittstelle aus IP-Adresse, Browserkennung und einem täglich neuen Zufallswert eine
+  Prüfsumme. Die IP-Adresse selbst speichern wir nicht. Prüfsummen und Zufallswert werden mit dem ersten Aufruf des folgenden
+  Tages gelöscht; danach bleiben nur Summen ohne Personenbezug. Ein Wiedererkennen über mehrere Tage ist nicht möglich.
+  Unser berechtigtes Interesse ist, zu verstehen, welche Inhalte genutzt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+</p>
+<p>
+  Sie können der eigenen Zählung widersprechen. Diese Einstellung wird dann in Ihrem Browser gemerkt und gilt für dieses Gerät:
+  <button type="button" id="zaehl-knopf" style="font:inherit;min-height:44px;padding:0 18px;margin-top:8px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;display:block">Eigene Zählung ausschalten</button>
+  <span id="zaehl-stand" role="status"></span>
+</p>
+<script>
+(function(){
+  var k=document.getElementById('zaehl-knopf'),s=document.getElementById('zaehl-stand');
+  function aus(){try{return localStorage.getItem('zaehlenAus')==='1'}catch(e){return false}}
+  function zeig(){k.textContent=aus()?'Eigene Zählung wieder einschalten':'Eigene Zählung ausschalten'}
+  k.onclick=function(){try{if(aus())localStorage.removeItem('zaehlenAus');else localStorage.setItem('zaehlenAus','1');s.textContent=aus()?'Dieses Gerät wird nicht mehr gezählt.':'Dieses Gerät wird wieder gezählt.'}catch(e){s.textContent='Ihr Browser lässt das Speichern nicht zu.'}zeig()};
+  zeig();
+})();
+</script>
 
 <h2>5. Inhalte, die direkt vom Endgerät geladen werden</h2>
 <p>Beim Wetterdienst wird Ihre IP-Adresse direkt an den Anbieter übermittelt:</p>
@@ -204,5 +228,6 @@ strong{color:var(--text);font-weight:600}
 <div class="foot">
   Stand: Dezember 2026 · EC-Syncora · Emre Celik
 </div>
+<script src="/zaehler.js" defer></script>
 </body>
 </html>
