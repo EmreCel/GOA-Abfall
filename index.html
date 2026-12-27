@@ -2131,8 +2131,10 @@ function toggleTripDetail(i){
 // der Worker liefert immer den kompletten Kreis-Datensatz, gefiltert wird lokal.
 const GASTRO_WORKER='https://ostalb-gastro.emre18celik.workers.dev';
 // Von Nutzern gemeldet, in OpenStreetMap noch alt. Gilt nur, solange dort der alte Name steht.
-const GASTRO_NEU={'node/8978962065':{alt:/^Hinz? und Kunz/,neu:{name:'Bistro Kostbar',type:'restaurant',addr:'Rathausplatz',city:'Abtsgmünd',zip:'73453'}}};
-const gastroStimmt=l=>l.map(x=>{const k=GASTRO_NEU[x.id];return k&&k.alt.test(x.name)?{id:x.id,lat:x.lat,lon:x.lon,...k.neu}:x;});
+const GASTRO_NEU={'node/8978962065':{alt:/^Hinz? und Kunz/,neu:{name:'Bistro Kostbar',type:'restaurant',hours:'Tu-Sa 16:00+; Su[-1] 14:00+',phone:'0177 5885518',addr:'Rathausplatz',city:'Abtsgmünd',zip:'73453'}}};
+// Fehlt in OpenStreetMap ganz. Sobald es dort steht, gilt der Eintrag von dort.
+const GASTRO_DAZU=[{id:'neu/b19-bar',name:'B19 Bar',type:'bar',lat:48.89505,lon:10.00888,phone:'0176 23906849',addr:'Hauptstraße 55',city:'Abtsgmünd',zip:'73453',alt:/^B ?19\b/i}];
+const gastroStimmt=l=>l.map(x=>{const k=GASTRO_NEU[x.id];return k&&k.alt.test(x.name)?{id:x.id,lat:x.lat,lon:x.lon,...k.neu}:x;}).concat(GASTRO_DAZU.filter(n=>!l.some(x=>n.alt.test(x.name)&&haversineKm(n.lat,n.lon,x.lat,x.lon)<1)));
 let gastroItems=null;        // kompletter Datensatz nach erstem Laden (Session-Cache)
 // Restaurants kommen aus dem wöchentlichen Lauf wie Ärzte und Märkte, der Worker ist nur noch Ersatz
 const gastroHole=o=>fetch('daten/gastro.json',{cache:'no-cache',...o}).then(r=>{if(!r.ok)throw 0;return r;}).catch(e=>{if(e&&e.name==='AbortError')throw e;return fetch(GASTRO_WORKER+'/gastro',o);});
@@ -2188,6 +2190,7 @@ function germanizeHours(raw){
   let s=String(raw||'').trim();
   if(!s)return'';
   s=s.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g,m=>OH_DAY_DE[m]||m);
+  s=s.replace(/\b(Mo|Di|Mi|Do|Fr|Sa|So)\[-1\]/g,'letzter $1 im Monat').replace(/\b(\d{1,2}:\d{2})\+/g,'ab $1');
   s=s.replace(/\boff\b/gi,'geschlossen').replace(/\bclosed\b/gi,'geschlossen');
   s=s.replace(/\b24\/7\b/g,'täglich durchgehend');
   s=s.replace(/;\s*/g,' · ').replace(/,\s*/g,', ');
@@ -2201,6 +2204,7 @@ function gastroOpenState(item){
   if(window.opening_hours){
     try{
       const oh=new opening_hours(item.hours,OH_NOMINATIM,{locale:'de'});
+      if(oh.getUnknown())return{cls:'open',text:'Geöffnet · Ende offen'};
       const isOpen=oh.getState();
       const next=oh.getNextChange();
       const sameDay=next&&next.toDateString()===new Date().toDateString();
@@ -2962,6 +2966,7 @@ function naechsterOffen(liste){
     if(!it.hours)continue;
     try{
       const oh=new opening_hours(it.hours,OH_NOMINATIM,{locale:'de'}),n=oh.getNextChange();
+      if(oh.getUnknown())continue;
       if(oh.getState())return{it,offen:true,bis:n};
       if(n&&(!bald||n<bald.bis))bald={it,offen:false,bis:n};
     }catch(e){}
@@ -3335,16 +3340,24 @@ function init(){
   loadFromDB().catch(()=>{}).then(adresseVonSeite).catch(()=>{}).then(()=>autoSyncTermine(false));
   initGoaAddress();
   // App war im Hintergrund (z.B. über Nacht): "Heute/Morgen" neu berechnen + ggf. abgleichen
-  let wegSeit=0;
+  // Neu laden nur, wenn gerade niemand etwas eintippt oder ein Fenster offen hat
+  const darfNeu=()=>navigator.onLine&&!document.querySelector('dialog[open]')&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'');
+  let wegSeit=0,daSeit=Date.now(),neueVersion=false,swReg=null;
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){wegSeit=Date.now();return;}
-    // Länger als eine halbe Stunde weg: neu laden, sonst zeigt eine nur weggewischte App tagelang alte Daten
-    if(wegSeit&&Date.now()-wegSeit>18e5&&navigator.onLine&&!document.querySelector('dialog[open]')&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')){location.reload();return;}
+    daSeit=Date.now();
+    // Länger als eine halbe Stunde weg oder neue Version da: neu laden, sonst zeigt eine nur weggewischte App tagelang alte Daten
+    if(wegSeit&&(neueVersion||Date.now()-wegSeit>18e5)&&darfNeu()){location.reload();return;}
+    if(swReg)swReg.update().catch(()=>{});
     renderHomePickups();renderMuell();checkOnboarding();
     autoSyncTermine(false);
   });
-
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator){
+    // Neue Version kommt kurz nach dem Öffnen an: sofort zeigen. Später erst beim nächsten Öffnen, damit niemand beim Lesen gestört wird.
+    let alt=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!alt){alt=true;return;}neueVersion=true;if(!document.hidden&&Date.now()-daSeit<1e4&&darfNeu())location.reload();});
+    navigator.serviceWorker.register('sw.js').then(g=>{swReg=g;}).catch(()=>{});
+  }
 }
 init();
 </script>

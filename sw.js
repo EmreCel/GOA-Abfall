@@ -1,5 +1,5 @@
-const CACHE_NAME = 'muelltonne-v34';
-const SW_VERSION = 'v34';
+const CACHE_NAME = 'muelltonne-v35';
+const SW_VERSION = 'v35';
 // Worker, der Push-Nachrichten verschickt und die "pending"-Texte vorhält.
 const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // App-Shell: wird beim Install vorgeladen → App startet offline
@@ -66,7 +66,7 @@ self.addEventListener('install', e => {
       // Precache-Eintrag hätte bisher die GESAMTE Installation zu Fall gebracht,
       // wodurch der SW nie aktiv wurde (→ "keine Registrierung", obwohl sw.js
       // selbst einwandfrei lädt). Jetzt: jede Datei einzeln, best-effort.
-      const results = await Promise.allSettled(PRECACHE.map(url => cache.add(url)));
+      const results = await Promise.allSettled(PRECACHE.map(url => cache.add(new Request(url,{cache:'no-cache'}))));
       results.forEach((r, i) => {
         if (r.status === 'rejected') console.warn('[SW] Precache übersprungen:', PRECACHE[i], r.reason);
       });
@@ -92,8 +92,9 @@ self.addEventListener('fetch', e => {
   }
   // Network-first MIT Cache-Schreiben:
   // frisch laden → Kopie in den Cache → bei Offline aus dem Cache
+  // Die Seite selbst immer beim Server nachfragen, sonst liefert der Browser bis zu 10 Minuten die alte
   e.respondWith(
-    fetch(req)
+    (req.mode === 'navigate' ? fetch(req, { cache: 'no-cache' }) : fetch(req))
       .then(res => {
         if (res && res.ok) {
           const copy = res.clone();
