@@ -2978,7 +2978,7 @@ async function kachelEssen(){
 }
 function mitAbstand(a,l){return a.map(x=>({...x,dist:haversineKm(l.lat,l.lng,x.lat,x.lng??x.lon)})).sort((x,y)=>x.dist-y.dist);}
 const datenHolung={};
-function holeDaten(n){return datenHolung[n]||(datenHolung[n]=fetch(`daten/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>Array.isArray(d.items)&&d.items.length?d:null).catch(()=>{delete datenHolung[n];return null;}));}
+function holeDaten(n){return datenHolung[n]||(datenHolung[n]=fetch(`daten/${n}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>Array.isArray(d.items)&&d.items.length?d:null).catch(()=>{delete datenHolung[n];return null;}));}
 let gastroHolung=null;
 function holeGastro(){
   if(gastroItems)return Promise.resolve(gastroItems);
@@ -3330,8 +3330,11 @@ function init(){
   loadFromDB().catch(()=>{}).then(adresseVonSeite).catch(()=>{}).then(()=>autoSyncTermine(false));
   initGoaAddress();
   // App war im Hintergrund (z.B. über Nacht): "Heute/Morgen" neu berechnen + ggf. abgleichen
+  let wegSeit=0;
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)return;
+    if(document.hidden){wegSeit=Date.now();return;}
+    // Länger als eine halbe Stunde weg: neu laden, sonst zeigt eine nur weggewischte App tagelang alte Daten
+    if(wegSeit&&Date.now()-wegSeit>18e5&&navigator.onLine&&!document.querySelector('dialog[open]')&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||'')){location.reload();return;}
     renderHomePickups();renderMuell();checkOnboarding();
     autoSyncTermine(false);
   });
