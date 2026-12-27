@@ -287,7 +287,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=20">
+<link rel="stylesheet" href="app.css?v=21">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -338,6 +338,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <button class="kachel" id="k-markt"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
     <button class="kachel breit" id="k-bus"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
     <button class="kachel breit" id="k-event"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
+    <button class="kachel breit" hidden id="k-orte"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
     <button class="kachel breit" hidden id="k-strassen"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
   </div>
   <div class="h-wetter">
@@ -528,11 +529,14 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
      Datenquelle: OpenStreetMap (ODbL) via ostalb-gastro Worker (wöchentlicher Cron → KV).
      Distanzberechnung & Geolocation laufen KOMPLETT im Browser — der Standort des
      Nutzers verlässt das Gerät nie (Datenschutz-Kernversprechen dieses Features). -->
-<div id="view-essen" class="view">
-<div class="umschalter drei" role="group" aria-label="Essen gehen oder einkaufen">
-  <button id="em-gastro" aria-pressed="true" onclick="essenTeil('gastro')">Essen gehen</button><button id="em-markt" aria-pressed="false" onclick="essenTeil('markt')">Einkaufen</button>
+<div id="view-essen" class="view alle">
+<div class="umschalter drei" role="group" aria-label="Alle Orte, Essen oder Supermärkte">
+  <button id="em-alle" aria-pressed="true" onclick="vzKat='';essenTeil('alle')">Alle Orte</button><button id="em-gastro" aria-pressed="false" onclick="essenTeil('gastro')">Essen</button><button id="em-markt" aria-pressed="false" onclick="essenTeil('markt')">Supermärkte</button>
 </div>
-<div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="essen-q" aria-label="Name, Küche oder Ort" placeholder="Name, Küche oder Ort" autocomplete="off" enterkeyhint="search" oninput="essenSuche()"><button id="essen-x" hidden aria-label="Suche leeren" onclick="essenLeeren()"><i class="ti ti-x"></i></button></div>
+<div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="essen-q" aria-label="Was suchst du?" placeholder="Was suchst du?" autocomplete="off" enterkeyhint="search" oninput="essenSuche()"><button id="essen-x" hidden aria-label="Suche leeren" onclick="essenLeeren()"><i class="ti ti-x"></i></button></div>
+  <div id="vz-not" hidden></div>
+  <div id="vz-inhalt" aria-live="polite"></div>
+  <p class="quelle" id="vz-quelle">Daten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), aufbereitet, Stand <span id="vz-stand"></span>. Freiwillige pflegen die Einträge, manches kann veraltet sein. Ruf vor einem weiten Weg lieber kurz an.</p>
   <div id="essen-kopf" style="display:flex;align-items:center;gap:8px;padding:12px 16px 0">
     <div class="chip-bar" id="gastro-cat-bar" style="flex:1;padding:0;min-width:0">
       <button class="chip active" id="gchip-alle" onclick="setGastroFilter('alle')">Alle</button>
@@ -563,7 +567,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
   <div id="gastro-src" style="font-size:13px;color:var(--text3);padding:0 20px 8px"></div>
   <div id="gastro-list"></div>
-  <div style="font-size:13px;color:var(--text3);text-align:center;padding:14px 24px 4px;line-height:1.6">Quelle: OpenStreetMap · © OpenStreetMap-Mitwirkende (ODbL)<br>Einträge können unvollständig oder veraltet sein · Angaben ohne Gewähr</div>
+  <div id="gastro-quelle" style="font-size:13px;color:var(--text3);text-align:center;padding:14px 24px 4px;line-height:1.6">Quelle: OpenStreetMap · © OpenStreetMap-Mitwirkende (ODbL)<br>Einträge können unvollständig oder veraltet sein · Angaben ohne Gewähr</div>
 </div>
 
 <div id="view-mehr" class="view">
@@ -724,7 +728,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   <button class="nav-item" id="nav-sprit" onclick="switchTab('sprit')"><i class="ti ti-car"></i><span class="nav-label">Auto</span></button>
   <button class="nav-item" id="nav-bus" onclick="switchTab('bus')"><i class="ti ti-bus"></i><span class="nav-label">Bus</span></button>
   
-  <button class="nav-item" id="nav-essen" onclick="switchTab('essen')"><i class="ti ti-tools-kitchen-2"></i><span class="nav-label">Essen</span></button>
+  <button class="nav-item" id="nav-essen" onclick="switchTab('essen')"><i class="ti ti-map-pin"></i><span class="nav-label">Orte</span></button>
   <button class="nav-item" id="nav-events" onclick="switchTab('events')"><i class="ti ti-calendar-event"></i><span class="nav-label">Events</span></button>
   <button class="nav-item" id="nav-mehr" onclick="switchTab('mehr')"><i class="ti ti-dots"></i><span class="nav-label">Mehr</span></button>
 </nav>
@@ -825,7 +829,7 @@ const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // Worker-Secret VAPID_PRIVATE passen — beide gehören zum selben Schlüsselpaar.
 const VAPID_PUBLIC = 'BKPZsH7SysrsrHTabzsGeHT6-IdGXRr4mhIhRxTzzEw1Dx6hZZeYhapRSAEAuktjLo8yktuVNl8gQC2gVdhzxL0';
 
-const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Auto',bus:'Bus & Bahn',events:'Veranstaltungen',essen:'Essen',mehr:'Mehr'};
+const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Auto',bus:'Bus & Bahn',events:'Veranstaltungen',essen:'Orte',mehr:'Mehr'};
 
 const HALT_MOEGGLINGEN={id:'de:08136:7101',name:'Bahnhof',ort:'Mögglingen',zug:true,dist:0};
 let busListe=[],busHalt=null,busFuerOrt=null,allDepartures=[],activeDirection='all';
@@ -2192,6 +2196,7 @@ function refreshGastro(){
   loadGastro(true);
 }
 function renderGastro(){
+  if(gastroModus==='alle')return renderVz();
   const list=document.getElementById('gastro-list');
   if(!list||!gastroQuelle())return;
   const q=document.getElementById('essen-q').value.trim(),markt=gastroModus==='markt',stand0=markt?marktDaten.updated:gastroUpdated;
@@ -2981,7 +2986,7 @@ function holeGastro(){
   if(gastroItems)return Promise.resolve(gastroItems);
   return gastroHolung||(gastroHolung=fetch(GASTRO_WORKER+'/gastro').then(r=>r.json()).then(d=>{if(!Array.isArray(d.items))throw 0;gastroItems=d.items;gastroUpdated=d.updated||null;return gastroItems;}).catch(()=>null).finally(()=>{gastroHolung=null;}));
 }
-function renderKacheln(){renderStart();kachelMuell();kachelBus();kachelTanken();kachelLaden();kachelEssen();kachelEvents();kachelStrassen();}
+function renderKacheln(){renderStart();kachelMuell();kachelBus();kachelTanken();kachelLaden();kachelEssen();kachelEvents();kachelStrassen();kachelOrte();}
 setInterval(()=>{if(activeTab==='home'&&!document.hidden){renderStart();kachelBus();}},30000);
 
 // ── TANKEN / LADEN ──
@@ -3033,19 +3038,20 @@ async function renderLaden(){
 }
 
 // ── ESSEN / EINKAUFEN ──
-let gastroModus='gastro',marktDaten=null;
+let gastroModus='alle',marktDaten=null;
 function essenTeil(m){
   gastroModus=m;gastroShowLimit=40;
-  ['gastro','markt'].forEach(x=>document.getElementById('em-'+x).setAttribute('aria-pressed',x===m));
-  document.getElementById('gastro-cat-bar').style.visibility=m==='markt'?'hidden':'';document.getElementById('view-essen').classList.toggle('markt',m==='markt');
-  const q=document.getElementById('essen-q');q.value='';document.getElementById('essen-x').hidden=true;q.placeholder=m==='markt'?'Markt oder Ort':'Name, Küche oder Ort';q.setAttribute('aria-label',q.placeholder);
+  ['alle','gastro','markt'].forEach(x=>document.getElementById('em-'+x).setAttribute('aria-pressed',x===m));
+  document.getElementById('gastro-cat-bar').style.visibility=m==='markt'?'hidden':'';document.getElementById('view-essen').classList.toggle('markt',m==='markt');document.getElementById('view-essen').classList.toggle('alle',m==='alle');
+  const q=document.getElementById('essen-q');q.value='';document.getElementById('essen-x').hidden=true;q.placeholder=m==='alle'?'Was suchst du?':m==='markt'?'Markt oder Ort':'Name, Küche oder Ort';q.setAttribute('aria-label',q.placeholder);
   if(activeTab==='essen')essenZeigen();
 }
 function essenZeigen(){
+  if(gastroModus==='alle'){renderVz();loadOpeningHoursLib().then(ok=>{if(ok&&gastroModus==='alle'&&(vzKat||document.getElementById('essen-q').value))renderVz();});return;}
   if(gastroModus==='gastro')return loadGastro(false);
   holeDaten('maerkte').then(d=>{marktDaten=d;if(!d){document.getElementById('gastro-src').textContent='';document.getElementById('gastro-list').innerHTML='<div class="card leer"><p>Die Märkte sind gerade nicht erreichbar.</p><p>Schau in ein paar Minuten noch mal rein.</p></div>';return;}renderGastro();loadOpeningHoursLib().then(ok=>{if(ok&&gastroModus==='markt')renderGastro();});});
 }
-function essenSuche(){document.getElementById('essen-x').hidden=!document.getElementById('essen-q').value;gastroShowLimit=40;renderGastro();}
+function essenSuche(){vzLimit=25;if(vzKat){vzKat='';vzOffen=false;vzFach='';}document.getElementById('essen-x').hidden=!document.getElementById('essen-q').value;gastroShowLimit=40;renderGastro();}
 function essenLeeren(){const q=document.getElementById('essen-q');q.value='';essenSuche();q.focus();}
 const gastroQuelle=()=>gastroModus==='markt'?marktDaten&&marktDaten.items:gastroItems;
 
@@ -3079,6 +3085,117 @@ async function renderEventsList(){
   el.innerHTML=Object.keys(tage).sort().map(k=>`<section class="ev-tag"><h2 class="section-label">${evTag(k)}</h2><div class="card">${tage[k].sort((x,y)=>(x.z||'99').localeCompare(y.z||'99')||evKm(x)-evKm(y)).map(e=>zeile(e)).join('')}</div></section>`).join('')
     +(kurz.length>evLimit?`<div class="mehr-knopf"><button class="btn-secondary" onclick="evLimit+=60;renderEventsList()">Mehr anzeigen (${kurz.length-evLimit} weitere)</button></div>`:'')
     +(lang.length?`<section class="ev-tag"><h2 class="section-label">Über längere Zeit</h2><div class="card">${lang.sort((x,y)=>(x.bis||'').localeCompare(y.bis||'')).map(e=>zeile(e,1)).join('')}</div></section>`:'');
+}
+// ── ORTSVERZEICHNIS (OpenStreetMap, wöchentlich über GitHub Actions) ──
+// Rubrik: [Name, Symbol, Gruppe, Wörter für die Suche, Farbe]
+const VZ={
+  arzt:['Ärzte','ti-stethoscope','g','arzt ärztin praxis doktor hausarzt'],zahnarzt:['Zahnärzte','ti-dental','g','zahnarzt zähne kieferorthopäde zahnspange'],apotheke:['Apotheken','ti-pill','g','apotheke medikamente'],therapie:['Physio und Therapie','ti-massage','g','physiotherapie krankengymnastik massage psychotherapie logopädie ergotherapie podologie therapeut'],optik:['Brillen, Hörgeräte','ti-eyeglass','g','optiker brille hörgerät akustiker'],klinik:['Krankenhäuser','ti-building-hospital','g','krankenhaus klinik notaufnahme klinikum'],tierarzt:['Tierärzte','ti-paw','g','tierarzt tierklinik hund katze'],aed:['Defibrillatoren','ti-heartbeat','g','defibrillator aed defi herz'],
+  baecker:['Bäcker','ti-bread','e','bäckerei bäcker brot brötchen'],metzger:['Metzger','ti-meat','e','metzgerei metzger fleischerei wurst'],markt:['Supermärkte','ti-shopping-cart','e','supermarkt'],hofladen:['Hofläden, Automaten','ti-egg','e','hofladen eier milch automat regiomat bauernhof direkt'],getraenke:['Getränke','ti-bottle','e','getränkemarkt wein bier'],drogerie:['Drogerien','ti-sparkles','e','drogerie dm rossmann müller'],baumarkt:['Baumarkt, Garten','ti-hammer','e','baumarkt gärtnerei garten werkzeug eisenwaren'],blumen:['Blumen','ti-flower','e','blumen florist blumenladen'],
+  geld:['Bank, Geldautomat','ti-cash','a','bank sparkasse volksbank geldautomat bargeld geld abheben'],post:['Post und Pakete','ti-mailbox','a','post paket packstation briefkasten dhl hermes gls paketshop'],rathaus:['Rathäuser','ti-building-community','a','rathaus gemeinde bürgerbüro bezirksamt stadtverwaltung ausweis'],polizei:['Polizei','ti-shield','a','polizei wache posten revier'],friseur:['Friseure','ti-scissors','a','friseur frisör haare barber'],werkstatt:['Auto\u00adwerkstätten','ti-car-garage','a','autowerkstatt werkstatt kfz reifen'],fahrrad:['Fahrräder','ti-bike','a','fahrrad fahrradladen ebike'],buecherei:['Büchereien','ti-books','a','bücherei bibliothek bücher'],bad:['Schwimmbäder','ti-swimming','a','schwimmbad freibad hallenbad therme baden'],spielplatz:['Spielplätze','ti-horse-toy','a','spielplatz kinder'],wc:['Toiletten','ti-badge-wc','a','toilette wc klo']
+};
+const VZ_GRUPPE={g:'Gesundheit',e:'Einkaufen',a:'Alltag'},VZ_EINS={arzt:'Arztpraxis',zahnarzt:'Zahnarztpraxis',tierarzt:'Tierarztpraxis',klinik:'Krankenhaus'};
+let vzKat='',vzOffen=false,vzFach='',vzLimit=25,vzListe=[];
+function vzLage(){return getGastroCoords();}
+// Öffnungsstatus mit Wochentag. Feiertage ohne eigene Angabe werden nicht geraten.
+const vzMerk=new Map();
+// Ohne Feiertagsangabe zählt ein Feiertag nicht als nächster Öffnungstag
+const vzZeiten=h=>new opening_hours(/PH|24\/7/.test(h)?h:h.replace(/;\s*$/,'')+'; PH off',OH_NOMINATIM,{locale:'de'});
+function vzWoche(h){
+  const alt=()=>escHtml(germanizeHours(h)).replace(/ · /g,'<br>');if(!window.opening_hours)return alt();
+  if(/^24\/7$/.test(h.trim()))return'Rund um die Uhr';
+  try{
+    const von=new Date();von.setHours(0,0,0,0);const bis=new Date(von);bis.setDate(bis.getDate()+7);
+    const iv=vzZeiten(h).getOpenIntervals(von,bis),ph=new opening_hours('PH',OH_NOMINATIM);if(!iv.length)return alt();
+    const z=d=>d.toLocaleTimeString('de-DE',{hour:'numeric',minute:'2-digit'}).replace(':00','');
+    return'<span class="vz-woche">'+[0,1,2,3,4,5,6].map(i=>{const t=new Date(von);t.setDate(t.getDate()+i);const f=new Date(t);f.setDate(f.getDate()+1);const mittag=new Date(t);mittag.setHours(12);
+      const a=iv.filter(v=>v[0]>=t&&v[0]<f).map((v,q,w)=>{const n=v[3]&&w[q+1]&&w[q+1][3]===v[3]?'':v[3]?escHtml(v[3]):v[2]?'nach Vereinbarung':'';return v[1]-v[0]>=864e5?(n||'ganztägig'):z(v[0])+' bis '+(v[1]>=f&&v[1].getHours()===0?'24':z(v[1]))+(n?', '+n:'');}),frei=ph.getState(mittag);
+      return`<span${i?'':' class="heute"'}><b>${i?t.toLocaleDateString('de-DE',{weekday:'long'}):'Heute'}</b><span>${a.length?a.join('<br>'):frei?(/PH/.test(h)?'zu, Feiertag':'Feiertag, vorher anrufen'):'zu'}</span></span>`;}).join('')+'</span>';
+  }catch(e){return alt();}
+}
+function vzStatus(x){
+  if(!x.h||!window.opening_hours)return null;
+  const key=x.h+Math.floor(Date.now()/6e4);if(vzMerk.has(key))return vzMerk.get(key);
+  let r=null;
+  try{
+    const j=new Date();
+    if(!/PH|24\/7/.test(x.h)&&new opening_hours('PH',OH_NOMINATIM).getState(j))r={auf:null,t:'Heute Feiertag, Zeiten können abweichen'};
+    else{
+      const oh=vzZeiten(x.h),auf=oh.getState(),n=oh.getNextChange(),z=n&&n.toLocaleTimeString('de-DE',{hour:'numeric',minute:'2-digit'}).replace(':00','');
+      const tage=n?Math.round((new Date(n).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5):0,tag=!n?'':tage===0?'':tage===1?'morgen ':tage<7?n.toLocaleDateString('de-DE',{weekday:'long'})+' ':n.toLocaleDateString('de-DE',{day:'numeric',month:'long'})+' ';
+      r=oh.getUnknown()?{auf:null,t:'Nach Vereinbarung'}:auf?{auf:true,t:(n&&(tage===0||n-j<432e5)?`Offen bis ${z} Uhr`:'Offen')+(j.getMonth()===11&&/^(24|31)$/.test(j.getDate())&&!/24\/7/.test(x.h)?', heute oft kürzer':''),kurz:n&&tage===0?`bis ${z} Uhr`:'offen',n}:{auf:false,t:n?`Zu, öffnet ${tag||'um '}${z} Uhr`:'Zu',kurz:n?(tage===0?`ab ${z} Uhr`:n.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')+` ab ${z} Uhr`):'zu',n};
+    }
+  }catch(e){r=null;}
+  if(vzMerk.size>4000)vzMerk.clear();vzMerk.set(key,r);return r;
+}
+const vzPlz=(d,l)=>{const m=mitAbstand(d.items.filter(x=>x.z),l)[0];return m?m.z:'';};
+const vzNotApo=plz=>`https://www.aponet.de/notdienstsuche/${plz}`;
+function vzText(x){const v=VZ[x.k]||['','','',''];return[x.n,x.o,x.g,x.s,(x.f||[]).join(' '),x.i,v[0],v[3]].join(' ');}
+function vzSuche(d,q){
+  const w=suchText(q).split(/\s+/).filter(x=>x&&!/^(in|im|bei|der|die|das|und|nahe?)$/.test(x));if(!w.length)return[];
+  return d.items.map(x=>({x,t:suchText(vzText(x)),n:suchText(x.n)})).filter(e=>w.every(s=>e.t.includes(s))).map(e=>({...e.x,rang:w.every(s=>e.n.includes(s))?0:1}));
+}
+async function renderVz(){
+  const el=document.getElementById('vz-inhalt'),not=document.getElementById('vz-not'),d=await holeDaten('verzeichnis');if(gastroModus!=='alle')return;
+  const q=document.getElementById('essen-q').value.trim();
+  if(!d){el.innerHTML='<div class="card leer"><p>Das Verzeichnis ist gerade nicht erreichbar.</p><p>Schau in ein paar Minuten noch mal rein.</p></div>';not.hidden=true;return;}
+  const l=vzLage(),plz=vzPlz(d,l);
+  not.hidden=!!q||(!!vzKat&&VZ[vzKat][2]!=='g');not.classList.toggle('kat',!!vzKat);
+  if(!not.dataset.plz||not.dataset.plz!==plz){not.dataset.plz=plz;not.innerHTML=vzNot(plz);}
+  document.getElementById('vz-stand').textContent=new Date(d.updated+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+  if(!q&&!vzKat)return vzUebersicht(el,d,l);
+  let a=q?vzSuche(d,q):d.items.filter(x=>x.k===vzKat);
+  if(q){const m=await holeDaten('maerkte');if(document.getElementById('essen-q').value.trim()!==q)return;
+    a=a.concat(vzSuche({items:((m&&m.items)||[]).map(x=>({k:'markt',n:x.name,g:x.city.replace(/ \(.*| an der .*| am .*/,''),s:x.street,lat:x.lat,lng:x.lon,h:x.hours,p:telHuebsch(x.phone)}))},q));}
+  a=mitAbstand(a,l);if(q)a.sort((x,y)=>x.rang-y.rang||x.dist-y.dist);
+  const faecher={};if(!q)a.forEach(x=>(x.f||[]).forEach(f=>faecher[f]=(faecher[f]||0)+1));
+  const ohne=vzKat==='arzt'&&!q?a.filter(x=>!x.f).length:0;
+  if(vzFach&&!q)a=a.filter(x=>(x.f||[]).includes(vzFach));
+  const zeiten=a.filter(x=>x.h).length;
+  if(vzOffen)a=a.filter(x=>{const s=vzStatus(x);return s&&s.auf;});
+  vzListe=a;
+  const fl=Object.entries(faecher).sort((x,y)=>y[1]-x[1]),wo=gastroGpsCoords?'deinem Standort':ortName()||'Mögglingen';
+  el.innerHTML=`<div class="vz-kopf">${q?'':`<button class="vz-zurueck" onclick="vzOeffne('')"><i class="ti ti-chevron-left" aria-hidden="true"></i>Alle Orte</button>`}<h2>${q?`Treffer für „${escHtml(q)}“`:VZ[vzKat][0]}</h2></div>
+  <div class="chip-bar vz-chips">${zeiten?`<button class="chip${vzOffen?' active':''}" aria-pressed="${vzOffen}" onclick="vzOffen=!vzOffen;vzLimit=25;renderVz()">Jetzt offen</button>`:''}${fl.length>1?fl.map(([f])=>`<button class="chip${vzFach===f?' active':''}" aria-pressed="${vzFach===f}" onclick="vzFach=vzFach==='${f}'?'':'${f}';vzLimit=25;renderVz()">${f}</button>`).join(''):''}</div>
+  ${q?'':vzHinweis(vzKat,plz)}<div class="hoefe-kopf"><span>${a.length} ${a.length===1?'Eintrag':'Einträge'}, ${q?'Abstand':'sortiert'} ab ${escHtml(wo)}</span><button class="btn-sm" onclick="toggleGastroLocation()"><i class="ti ti-current-location" aria-hidden="true"></i> ${gastroGpsCoords?'Zurück zu '+escHtml(ortName()||'Mögglingen'):'Mein Standort'}</button></div>
+  ${a.length?`<div class="card vz-liste">${a.slice(0,vzLimit).map(vzZeile).join('')}</div>`:`<div class="card leer"><p>${vzOffen?'Gerade ist hier nichts als offen eingetragen.':`Nichts gefunden${q?` für „${escHtml(q)}“`:''}.`}</p>${vzOffen?`<p>Bei manchen Einträgen fehlen die Zeiten.${vzKat==='apotheke'?` <a href="${vzNotApo(plz)}" target="_blank" rel="noopener">Notdienst-Apotheke suchen</a>`:''}</p>`:''}</div>`}
+  ${a.length>vzLimit?`<div class="mehr-knopf"><button class="btn-secondary" onclick="vzLimit+=40;renderVz()">Mehr anzeigen (${a.length-vzLimit})</button></div>`:''}
+  ${vzFach&&ohne?`<p class="quelle">Bei ${ohne} Praxen fehlt die Fachrichtung in den Daten. Du findest sie, wenn du „${vzFach}“ wieder ausschaltest.</p>`:''}`;
+}
+function vzHinweis(k,plz){
+  const h={arzt:['Praxis zu? 116 117 hilft weiter','tel:116117','ti-phone'],klinik:['Lebensgefahr? 112 anrufen','tel:112','ti-phone'],aed:['Erst 112 anrufen, dann den Defi holen','tel:112','ti-phone'],zahnarzt:['Notdienst: 0761 120 120 00','tel:076112012000','ti-phone'],apotheke:['Welche Apotheke hat heute Notdienst?',vzNotApo(plz),'ti-external-link']}[k];
+  return h?`<a class="vz-hinweis" href="${h[1]}"${h[1][0]==='h'?' target="_blank" rel="noopener"':''}><span>${h[0]}</span><i class="ti ${h[2]}" aria-hidden="true"></i></a>`:'';
+}
+function telHuebsch(p){return String(p||'').split(/[;,]/)[0].replace(/^\+49[\s/-]*(\(0\))?/,'0').replace(/[^\d\s/-]/g,'').trim();}
+function vzNot(plz){return `<h2 class="nur-vorlesen">Notfall und Notdienst</h2><div class="vz-not-reihe">
+  <a class="rot" href="tel:112"><b>112</b><span>Notruf</span></a>
+  <a href="tel:116117"><b>116 117</b><span>Arzt, wenn die Praxis zu hat</span></a>
+  <a href="${vzNotApo(plz)}" target="_blank" rel="noopener"><b><i class="ti ti-pill" aria-hidden="true"></i></b><span>Apotheke mit Notdienst</span></a></div>
+  <details><summary>Weitere Nummern</summary><ul><li><span>Polizei</span><a href="tel:110">110</a></li><li><span>Giftnotruf Freiburg</span><a href="tel:076119240">0761 19240</a></li><li><span>Zahnarzt am Wochenende und an Feiertagen</span><a href="tel:076112012000">0761 120 120 00</a></li></ul></details>`;}
+function vzUebersicht(el,d,l){
+  const nah={};for(const x of d.items){const k=haversineKm(l.lat,l.lng,x.lat,x.lng);if(!(nah[x.k]<=k))nah[x.k]=k;}
+  el.innerHTML=Object.entries(VZ_GRUPPE).map(([g,t])=>`<section class="vz-gruppe"><h2 class="section-label">${t}</h2><div class="vz-raster">${Object.entries(VZ).filter(([,v])=>v[2]===g).map(([k,v])=>k!=='markt'&&nah[k]===undefined?'':`<button onclick="${k==='markt'?"essenTeil('markt')":`vzOeffne('${k}')`}"><i class="ti ${v[1]}" aria-hidden="true"></i><span>${v[0]}</span></button>`).join('')}</div></section>`).join('');
+}
+function vzZeile(x,i){
+  const s=vzStatus(x),art=x.f?x.f.join(', '):VZ_EINS[x.k]||(x.k==='markt'?'Supermarkt':document.getElementById('essen-q').value.trim()?VZ[x.k][0]:''),ort=x.o&&x.o!==x.g?`${x.o} (${x.g})`:x.g;
+  return `<div class="vz-zeile"><button class="vz-auf" aria-expanded="false" aria-controls="vz-d${i}" onclick="vzKlapp(this,${i})"><span class="pickup-type">${escHtml(x.n)}</span><span class="pickup-date">${[art,ort,kmText(x.dist)].filter(Boolean).map(escHtml).join(', ')}</span>${s?`<span class="vz-st${s.auf?' auf':''}">${s.t}</span>`:x.k==='aed'||x.k==='wc'||x.k==='hofladen'?(x.i?`<span class="pickup-date">${escHtml(x.i)}</span>`:''):''}</button>${x.p?`<a class="gastro-action" href="tel:${x.p.replace(/\D/g,'')}" aria-label="${escHtml(x.n)} anrufen"><i class="ti ti-phone" aria-hidden="true"></i></a>`:`<button class="gastro-action" onclick="vzRoute(${i})" aria-label="Weg zu ${escHtml(x.n)}"><i class="ti ti-navigation" aria-hidden="true"></i></button>`}<div class="vz-mehr" id="vz-d${i}" hidden></div></div>`;
+}
+function vzKlapp(b,i){
+  const x=vzListe[i],m=document.getElementById('vz-d'+i),auf=m.hidden;m.hidden=!auf;b.setAttribute('aria-expanded',auf);if(!auf||m.innerHTML)return;
+  const adr=[x.s,[x.z,x.o&&x.o!==x.g?x.o:x.g].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  m.innerHTML=`<p><i class="ti ti-map-pin" aria-hidden="true"></i><span>${escHtml(adr)}</span></p>${x.i?`<p><i class="ti ti-info-circle" aria-hidden="true"></i><span>${escHtml(x.i)}</span></p>`:''}<p><i class="ti ti-clock" aria-hidden="true"></i><span>${x.h?vzWoche(x.h):'Keine Öffnungszeiten eingetragen'}</span></p><div class="vz-tun">${x.p?`<a class="btn-sm" href="tel:${x.p.replace(/\D/g,'')}"><i class="ti ti-phone" aria-hidden="true"></i> ${escHtml(x.p)}</a>`:''}<button class="btn-sm" onclick="vzRoute(${i})"><i class="ti ti-navigation" aria-hidden="true"></i> Route</button>${x.w?`<a class="btn-sm" href="${escHtml(x.w)}" target="_blank" rel="noopener"><i class="ti ti-world" aria-hidden="true"></i> Website</a>`:''}<a class="btn-sm" href="mailto:info@ec-syncora.de?subject=${encodeURIComponent('Eintrag stimmt nicht: '+x.n)}&body=${encodeURIComponent(x.n+', '+adr+'\n\nWas stimmt nicht?\n')}"><i class="ti ti-flag" aria-hidden="true"></i> Stimmt nicht?</a></div>`;
+}
+function vzRoute(i){const x=vzListe[i];if(x)openStationMaps({lat:x.lat,lng:x.lng});}
+function vzOeffne(k){
+  vzKat=k;vzOffen=false;vzFach='';vzLimit=25;const q=document.getElementById('essen-q');q.value='';document.getElementById('essen-x').hidden=true;
+  if(gastroModus!=='alle')essenTeil('alle');else renderVz();window.scrollTo(0,0);
+}
+// Startseite: nächste Apotheke und nächster Bäcker, der offen hat oder als Erster aufmacht
+async function kachelOrte(){
+  const[d,ok]=await Promise.all([holeDaten('verzeichnis'),loadOpeningHoursLib()]);if(!d)return kachel('k-orte',{weg:true});
+  const l=getActiveLocation(),z=[['apotheke','Apotheke'],['baecker','Bäcker']].map(([k,t])=>{
+    const a=mitAbstand(d.items.filter(x=>x.k===k&&x.h),l).slice(0,8).map(x=>({x,s:ok&&vzStatus(x)})).filter(e=>e.s&&e.s.auf!==null&&e.s.kurz),r=a.find(e=>e.s.auf)||a.sort((p,q)=>(p.s.n||9e15)-(q.s.n||9e15))[0];
+    return r?`<span><b>${t}</b><span>${escHtml(r.x.n)}</span><em>${r.s.kurz}</em></span>`:'';}).join('');
+  kachel('k-orte',{icon:'ti-map-pin',titel:'Ärzte, Läden, Ämter',los:()=>{vzKat='';essenTeil('alle');switchTab('essen');},innen:z?`<span class="k-fahrten k-orte">${z}</span>`:'',wert:'Orte in deiner Nähe',sub:''});
 }
 // ── BAUSTELLEN ──
 const strTag=(t,j)=>new Date(t).toLocaleDateString('de-DE',{timeZone:'Europe/Berlin',day:'numeric',month:'long',...(j&&new Date(t).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})});
