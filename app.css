@@ -305,3 +305,22 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 }
 @media(min-width:800px) and (max-width:1099px){.view .h-vier{grid-template-columns:1fr 1fr}.h-karte,#view-home .sc-text{grid-column:1/7}.alb{grid-column:7/13;margin:40px -30px 0 -10px}#view-home .sc-text h1{font-size:60px}.k-bilder img{height:76px}}
 @media(max-width:374px){.k-wert{font-size:20px}.kachel{padding:14px 15px}}
+
+/* == Veranstaltungen, Film == */
+.alb{overflow:hidden}#alb-film{position:absolute;inset:0 0 auto;width:100%;max-width:560px;aspect-ratio:1440/983;margin:0 auto;display:block;pointer-events:none}
+.event{color:inherit;text-decoration:none;align-items:center;gap:14px}.event>.pickup-info>span{display:block}.event>i{font-size:18px;color:var(--text3);flex:none}
+.ev-zeit{flex:0 0 50px;font-size:17px;font-weight:560;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.ev-zeit i{font-size:23px;color:var(--text3);font-weight:400}.ev-zeit small{display:block;font-size:13px;font-weight:400;color:var(--text3);line-height:1.1}
+.ev-tag{margin-bottom:8px}.ev-tag h2{margin:0;font-weight:560}.ev-fuss .btn-secondary{margin:0 12px;width:calc(100% - 24px);text-decoration:none;color:var(--text)}.ev-fuss .quelle{padding-bottom:14px}
+#view-events .suchfeld{margin-bottom:12px}
+.k-termine b{min-width:74px;white-space:nowrap}.k-termine em{font-weight:400;color:var(--text2);font-size:15px}
+.nav-label{letter-spacing:-.01em}
+@media(max-width:799px){.nav-item,.nav-item.active{font-size:12.5px}.nav-item i{font-size:24px}}
+@media(hover:hover){.event:hover .pickup-type{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}}
+@media(min-width:800px){
+.alb{overflow:visible}#alb-film{max-width:none}
+.view .h-vier .breit{grid-column:span 2}.view .h-vier .breit:has(+[hidden]){grid-column:1/-1}
+#events-list{columns:2;column-gap:28px}.ev-tag{break-inside:avoid;margin-bottom:26px}#view-events .chip-bar{padding:0 0 22px}#view-events .umschalter{max-width:480px}#events-list>.card.leer{max-width:720px}
+.ev-fuss .btn-secondary{width:auto;display:inline-flex;margin:0;padding:0 26px}.ev-fuss .quelle{max-width:760px}
+.nav-item,.nav-item.active{padding:0 14px}
+}
+@media(min-width:800px) and (max-width:1099px){.view .h-vier .breit{grid-column:1/-1}#events-list{columns:1}.nav-item,.nav-item.active{padding:0 10px;font-size:15.5px}}

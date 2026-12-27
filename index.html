@@ -282,7 +282,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=17">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -305,7 +305,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 <div id="view-home" class="view active">
   <section id="scene" class="start">
     <div class="sc-text"><h1 id="st-titel">Deine Ostalb</h1><p id="st-sub">Müll, Bus, Tanken und Essen auf einen Blick</p></div>
-    <div class="alb"><img class="tag" src="bilder/alb-tag.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, Bus, Zug und See" loading="lazy"><img class="nacht" src="bilder/alb-nacht.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, Bus, Zug und See bei Nacht" loading="lazy"></div>
+    <div class="alb"><img class="tag" src="bilder/szene-tag.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, fahrendem Zug, Bus und Booten auf dem See" loading="lazy"><img class="nacht" src="bilder/szene-nacht.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, fahrendem Zug, Bus und Booten auf dem See, bei Nacht" loading="lazy"><canvas id="alb-film" aria-hidden="true"></canvas></div>
   </section>
   <div class="h-karte">
   <div id="home-setup"></div>
@@ -336,6 +336,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <button class="kachel" id="k-essen"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
     <button class="kachel" id="k-markt"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
     <button class="kachel breit" id="k-bus"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
+    <button class="kachel breit" id="k-event"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
   </div>
   <div class="h-wetter">
   <div class="section-label">Wetter</div>
@@ -517,26 +518,14 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 </div>
 
 <div id="view-events" class="view">
-  <div class="event-filter-bar" id="event-filter-bar">
-    <button class="chip active" id="efchip-alle" onclick="setEventFilter('alle')">Alle</button>
-    <button class="chip" id="efchip-kostenlos" onclick="setEventFilter('kostenlos')">Kostenlos</button>
-    <button class="chip" id="efchip-eintritt" onclick="setEventFilter('eintritt')">Mit Eintritt</button>
-    <button class="chip" id="efchip-sport" onclick="setEventFilter('sport')">Sport</button>
-    <button class="chip" id="efchip-kultur" onclick="setEventFilter('kultur')">Kultur</button>
-    <button class="chip" id="efchip-markt" onclick="setEventFilter('markt')">Markt</button>
-    <button class="chip" id="efchip-musik" onclick="setEventFilter('musik')">Musik</button>
-  </div>
-  <div id="events-list"></div>
-  <div style="margin:16px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:flex-start;gap:12px">
-    <i class="ti ti-calendar-plus" style="font-size:20px;color:var(--text3);flex-shrink:0;margin-top:2px"></i>
-    <div>
-      <div style="font-family:var(--font-display);font-size:16px;font-weight:520;color:var(--text);margin-bottom:3px">Event einreichen</div>
-      <div style="font-size:14.5px;color:var(--text3);line-height:1.5">Du möchtest ein Event in der App sehen? Schreib uns eine kurze Nachricht.</div>
-      <a href="mailto:info@ec-syncora.de?subject=Event einreichen&body=Eventname:%0ADatum:%0AOrt:%0ABeschreibung:%0AKostenlos/Eintritt:%0AWebsite:" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--accent);color:var(--hero-text);border-radius:var(--r);padding:8px 16px;font-size:14.5px;font-weight:600">
-        <i class="ti ti-send" style="font-size:14.5px"></i>Event vorschlagen
-      </a>
-    </div>
-  </div>
+<div class="umschalter drei" role="group" aria-label="Zeitraum">
+  <button id="ev-heute" aria-pressed="false" onclick="evWaehle('heute')">Heute</button><button id="ev-we" aria-pressed="false" onclick="evWaehle('we')">Wochenende</button><button id="ev-alle" aria-pressed="true" onclick="evWaehle('alle')">Alle</button>
+</div>
+<div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="ev-q" aria-label="Veranstaltung oder Ort" placeholder="Veranstaltung oder Ort" autocomplete="off" enterkeyhint="search" oninput="evSuche()"><button id="ev-x" hidden aria-label="Suche leeren" onclick="evLeeren()"><i class="ti ti-x"></i></button></div>
+<div class="chip-bar" id="ev-chips"></div>
+<div id="events-list" aria-live="polite"></div>
+<div class="ev-fuss"><p class="quelle">Aus den öffentlichen Kalendern von <span id="ev-orte"></span>, Stand <span id="ev-stand"></span>. Antippen öffnet die Seite der Gemeinde. Dort stehen auch kurzfristige Änderungen.</p>
+<a class="btn-secondary" href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp&body=Titel%3A%0ADatum%20und%20Uhrzeit%3A%0AOrt%3A%0ALink%3A"><i class="ti ti-calendar-plus" aria-hidden="true"></i>Veranstaltung melden</a></div>
 </div>
 
 <!-- ── ESSEN & TRINKEN: Gastronomie im Ostalbkreis ──
@@ -737,6 +726,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   <button class="nav-item" id="nav-bus" onclick="switchTab('bus')"><i class="ti ti-bus"></i><span class="nav-label">Bus</span></button>
   
   <button class="nav-item" id="nav-essen" onclick="switchTab('essen')"><i class="ti ti-tools-kitchen-2"></i><span class="nav-label">Essen</span></button>
+  <button class="nav-item" id="nav-events" onclick="switchTab('events')"><i class="ti ti-calendar-event"></i><span class="nav-label">Events</span></button>
   <button class="nav-item" id="nav-mehr" onclick="switchTab('mehr')"><i class="ti ti-dots"></i><span class="nav-label">Mehr</span></button>
 </nav>
 
@@ -802,7 +792,7 @@ const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // Worker-Secret VAPID_PRIVATE passen — beide gehören zum selben Schlüsselpaar.
 const VAPID_PUBLIC = 'BKPZsH7SysrsrHTabzsGeHT6-IdGXRr4mhIhRxTzzEw1Dx6hZZeYhapRSAEAuktjLo8yktuVNl8gQC2gVdhzxL0';
 
-const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Tanken und Laden',bus:'Bus & Bahn',events:'Events',essen:'Essen',mehr:'Mehr'};
+const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Tanken und Laden',bus:'Bus & Bahn',events:'Veranstaltungen',essen:'Essen',mehr:'Mehr'};
 
 const BUS_STATIONS=[
   {key:'bahnhof',       name:'Mögglingen Bahnhof',     type:'train'},
@@ -823,10 +813,6 @@ let autoRefreshTimer=null;
 let lastRefreshTime=null;
 const DIRECTIONS={aalen:['aalen'],schorndorf:['schorndorf','waiblingen'],stuttgart:['stuttgart','waiblingen','schorndorf'],gmuend:['gmünd','gmuend','schwäbisch']};
 
-const EVENTS = [
-  {id:1,title:'[DEMO] Sommerfest Mögglingen 2026',desc:'Das jährliche Sommerfest auf dem Rathausplatz mit Live-Musik, Essen & Trinken und einem bunten Rahmenprogramm für die ganze Familie.',date:'2026-07-19',timeStart:'14:00',timeEnd:'23:00',location:'Rathausplatz Mögglingen',category:'kultur',isFree:true,price:null,website:'https://www.moegglingen.de',image:'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80'},
-  {id:2,title:'[DEMO] Flohmarkt Ostalbkreis',desc:'Großer Flohmarkt mit über 200 Ständen. Stöbern, handeln und entdecken — von Vintage-Möbeln bis Elektrokleinkram ist alles dabei.',date:'2026-08-02',timeStart:'08:00',timeEnd:'16:00',location:'Messeplatz Schwäbisch Gmünd',category:'markt',isFree:false,price:'2,00 €',website:null,image:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80'}
-];
 
 async function loadFromDB(){
   const [p,s,h,c]=await Promise.all([dbGet('pickups',null),dbGet('settings',null),dbGet('hiddenTypes',null),dbGet('checkedIds',null)]);
@@ -2007,49 +1993,6 @@ function toggleTripDetail(i){
   if(ch)ch.style.transform=open?'':'rotate(180deg)';
 }
 
-function setEventFilter(f){
-  activeEventFilter=f;
-  document.querySelectorAll('[id^="efchip-"]').forEach(el=>el.classList.remove('active'));
-  const chip=document.getElementById('efchip-'+f);
-  if(chip)chip.classList.add('active');
-  renderEventsList();
-}
-function getFilteredEvents(){
-  return EVENTS.filter(e=>{
-    if(activeEventFilter==='kostenlos')return e.isFree;
-    if(activeEventFilter==='eintritt')return !e.isFree;
-    if(['sport','kultur','markt','musik'].includes(activeEventFilter))return e.category===activeEventFilter;
-    return true;
-  }).sort((a,b)=>a.date.localeCompare(b.date));
-}
-function fmtEventDate(e){
-  const d=new Date(e.date+'T12:00:00');
-  const dateStr=d.toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-  return dateStr+(e.timeStart?` · ${e.timeStart}${e.timeEnd?'–'+e.timeEnd:''} Uhr`:'');
-}
-function eventInitial(e){return (e.title.replace('[DEMO] ','').trim().charAt(0)||'E').toUpperCase();}
-function renderEventsList(){
-  const bar=document.getElementById('event-filter-bar');
-  if(bar)bar.style.display='none';
-  const list=document.getElementById('events-list');
-  if(!list)return;
-  list.innerHTML=`<div style="margin:8px 16px 0">
-    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:30px 22px;text-align:center">
-      <div style="width:54px;height:54px;border-radius:var(--r);background:var(--accent-tint);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);margin:0 auto 16px"><i class="ti ti-calendar-star"></i></div>
-      <div style="font-family:var(--font-display);font-size:20px;font-weight:520;color:var(--text);margin-bottom:6px">Events – in Arbeit</div>
-      <div style="font-size:14.5px;color:var(--text3);line-height:1.6;max-width:280px;margin:0 auto">Hier entsteht ein kuratierter Veranstaltungskalender für die Region. Wir füllen ihn gerade mit den ersten echten Events.</div>
-      <div style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:7px 14px;border-radius:var(--r);border:1px solid var(--border2);font-size:14.5px;font-weight:600;color:var(--text2)"><i class="ti ti-tools" style="font-size:14.5px"></i>Bald verfügbar</div>
-    </div>
-  </div>`;
-}
-function renderHomeEventWidget(){
-  // Events noch nicht live → Home-Widget komplett ausblenden.
-  const wrap=document.getElementById('home-event-wrap');
-  const label=document.getElementById('home-event-label');
-  if(label)label.style.display='none';
-  if(wrap){wrap.style.display='none';wrap.innerHTML='';}
-}
-
 // ── ESSEN & TRINKEN: Gastro im Ostalbkreis (OpenStreetMap via ostalb-gastro Worker) ──
 // Datenschutz-Design: Geolocation & Distanzberechnung laufen ausschließlich im Browser.
 // GPS-Koordinaten werden auf 5 Dezimalen gerundet und NIE an einen Server gesendet —
@@ -2955,7 +2898,7 @@ function holeGastro(){
   if(gastroItems)return Promise.resolve(gastroItems);
   return gastroHolung||(gastroHolung=fetch(GASTRO_WORKER+'/gastro').then(r=>r.json()).then(d=>{if(!Array.isArray(d.items))throw 0;gastroItems=d.items;gastroUpdated=d.updated||null;return gastroItems;}).catch(()=>null).finally(()=>{gastroHolung=null;}));
 }
-function renderKacheln(){renderStart();kachelMuell();kachelBus();kachelTanken();kachelLaden();kachelEssen();}
+function renderKacheln(){renderStart();kachelMuell();kachelBus();kachelTanken();kachelLaden();kachelEssen();kachelEvents();}
 setInterval(()=>{if(activeTab==='home'&&!document.hidden){renderStart();kachelBus();}},30000);
 
 // ── TANKEN / LADEN ──
@@ -3019,6 +2962,106 @@ function essenZeigen(){
 function essenSuche(){document.getElementById('essen-x').hidden=!document.getElementById('essen-q').value;gastroShowLimit=40;renderGastro();}
 function essenLeeren(){const q=document.getElementById('essen-q');q.value='';essenSuche();q.focus();}
 const gastroQuelle=()=>gastroModus==='markt'?marktDaten&&marktDaten.items:gastroItems;
+
+// ── VERANSTALTUNGEN aus den Kalendern der Städte und Gemeinden ──
+const ORT_LAGE={'Aalen':[48.837,10.093],'Abtsgmünd':[48.893,10.003],'Böbingen an der Rems':[48.82,9.918],'Bopfingen':[48.857,10.352],'Durlangen':[48.857,9.795],'Ellwangen':[48.961,10.131],'Göggingen':[48.86,9.885],'Heubach':[48.789,9.933],'Iggingen':[48.833,9.88],'Jagstzell':[49.03,10.093],'Kirchheim am Ries':[48.878,10.4],'Lorch':[48.798,9.69],'Mögglingen':[48.824,9.959],'Neuler':[48.928,10.07],'Rainau':[48.916,10.15],'Schwäbisch Gmünd':[48.8,9.8],'Tannhausen':[48.978,10.361],'Waldstetten':[48.767,9.821],'Westhausen':[48.882,10.187],'Wört':[49.031,10.269]};
+const RUBRIK={musik:['Musik','ti-music'],kultur:['Bühne und Führung','ti-masks-theater'],fest:['Feste','ti-confetti'],familie:['Familie','ti-balloon'],sport:['Sport','ti-run'],markt:['Märkte','ti-building-store'],ausstellung:['Ausstellungen','ti-photo'],essen:['Essen und Treffen','ti-coffee'],kirche:['Kirche','ti-building-church'],mehr:['Weitere','ti-calendar-event']};
+let evWann='alle',evRubrik='',evLimit=40;
+const isoTag=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const tageLang=e=>e.bis?Math.round((new Date(e.bis+'T12:00')-new Date(e.von+'T12:00'))/864e5)+1:1;
+const evDauer=e=>tageLang(e)>7; // Ausstellungen und Ähnliches: nicht jeden Tag neu aufführen
+function evWochenende(){const w=new Date().getDay(),fr=w===0?-2:5-w;return[isoTag(Math.max(0,w===6?-1:fr)),isoTag(w===0?0:7-w)];}
+const evTag=(k,kurz)=>k===isoTag()?'Heute':k===isoTag(1)?'Morgen':new Date(k+'T12:00').toLocaleDateString('de-DE',kurz?{weekday:'short',day:'numeric',month:'numeric'}:{weekday:'long',day:'numeric',month:'long'});
+const evKm=e=>{const o=ORT_LAGE[e.g],l=getActiveLocation();return o?haversineKm(l.lat,l.lng,o[0],o[1]):99;};
+function evWaehle(w){evWann=w;evLimit=40;['heute','we','alle'].forEach(x=>document.getElementById('ev-'+x).setAttribute('aria-pressed',x===w));renderEventsList();}
+function evRub(r){evRubrik=evRubrik===r?'':r;evLimit=40;renderEventsList();}
+function evSuche(){document.getElementById('ev-x').hidden=!document.getElementById('ev-q').value;evLimit=40;renderEventsList();}
+function evLeeren(){const q=document.getElementById('ev-q');q.value='';evSuche();q.focus();}
+async function renderEventsList(){
+  const el=document.getElementById('events-list'),d=await holeDaten('termine');if(!el)return;
+  if(!d){el.innerHTML='<div class="card leer"><p>Die Veranstaltungen sind gerade nicht erreichbar.</p><p>Schau in ein paar Minuten noch mal rein.</p></div>';return;}
+  const h=isoTag(),q=document.getElementById('ev-q').value.trim(),[a,b]=evWann==='heute'?[h,h]:evWann==='we'?evWochenende():[h,'9999'];
+  const imZeitraum=d.items.filter(e=>(e.bis||e.von)>=a&&e.von<=b&&(!q||passt(q,e.t,e.o,e.g,(RUBRIK[e.k]||RUBRIK.mehr)[0])));
+  const da=Object.keys(RUBRIK).filter(r=>imZeitraum.some(e=>e.k===r));if(evRubrik&&!da.includes(evRubrik))evRubrik='';
+  document.getElementById('ev-chips').innerHTML=`<button class="chip${evRubrik?'':' active'}" onclick="evRub(evRubrik)">Alle</button>`+da.map(r=>`<button class="chip${evRubrik===r?' active':''}" aria-pressed="${evRubrik===r}" onclick="evRub('${r}')">${RUBRIK[r][0]}</button>`).join('');
+  document.getElementById('ev-orte').textContent=(d.orte||[]).join(', ');
+  document.getElementById('ev-stand').textContent=new Date(d.updated+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+  const alle=evRubrik?imZeitraum.filter(e=>e.k===evRubrik):imZeitraum,kurz=alle.filter(e=>!evDauer(e)),lang=alle.filter(evDauer);
+  if(!alle.length){el.innerHTML=`<div class="card leer"><p>${q?`Nichts gefunden für „${escHtml(q)}“.`:evWann==='heute'?'Heute steht nichts im Kalender.':'Für diese Tage steht nichts im Kalender.'}</p>${evWann!=='alle'?'<p><button class="btn-sm" onclick="evWaehle(\'alle\')">Alle Termine ansehen</button></p>':''}</div>`;return;}
+  const zeile=(e,l)=>{const km=evKm(e);return`<a class="pickup-row event" href="${escHtml(e.u)}" target="_blank" rel="noopener"><span class="ev-zeit">${l?`<small>bis</small>${new Date((e.bis||e.von)+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})}`:e.z?e.z.replace(/^0/,''):`<i class="ti ${(RUBRIK[e.k]||RUBRIK.mehr)[1]}" aria-hidden="true"></i>`}</span><span class="pickup-info"><span class="pickup-type">${escHtml(e.t)}</span><span class="pickup-date">${escHtml([e.o,e.o&&e.o.includes(e.g)?'':e.g].filter(Boolean).join(', '))}${km>2&&km<90?`, ${Math.round(km)} km`:''}${!l&&e.bis&&e.bis>h?`, bis ${evTag(e.bis,1).replace('Heute','heute').replace('Morgen','morgen')}`:''}</span></span><i class="ti ti-chevron-right" aria-hidden="true"></i></a>`;};
+  const tage={};kurz.slice(0,evLimit).forEach(e=>{const k=e.von<a?a:e.von;(tage[k]=tage[k]||[]).push(e);});
+  el.innerHTML=Object.keys(tage).sort().map(k=>`<section class="ev-tag"><h2 class="section-label">${evTag(k)}</h2><div class="card">${tage[k].sort((x,y)=>(x.z||'99').localeCompare(y.z||'99')||evKm(x)-evKm(y)).map(e=>zeile(e)).join('')}</div></section>`).join('')
+    +(kurz.length>evLimit?`<div class="mehr-knopf"><button class="btn-secondary" onclick="evLimit+=60;renderEventsList()">Mehr anzeigen (${kurz.length-evLimit} weitere)</button></div>`:'')
+    +(lang.length?`<section class="ev-tag"><h2 class="section-label">Über längere Zeit</h2><div class="card">${lang.sort((x,y)=>(x.bis||'').localeCompare(y.bis||'')).map(e=>zeile(e,1)).join('')}</div></section>`:'');
+}
+async function kachelEvents(){
+  const d=await holeDaten('termine');if(!d)return kachel('k-event',{weg:true});
+  const h=isoTag(),jetzt=new Date().toTimeString().slice(0,5),a=d.items.filter(e=>!evDauer(e)&&(e.bis||e.von)>=h&&!(e.z&&e.von===h&&!e.bis&&e.z<jetzt)).map(e=>({...e,tag:e.von<h?h:e.von,km:evKm(e)}));
+  const top=a.filter(e=>!['mehr','kirche','essen'].includes(e.k)),nah=(top.length>1?top:a).filter(e=>e.km<16),w=(nah.length>1?nah:a).sort((x,y)=>x.tag.localeCompare(y.tag)||x.km-y.km).slice(0,2);
+  if(!w.length)return kachel('k-event',{weg:true});
+  kachel('k-event',{icon:'ti-calendar-event',titel:'Veranstaltungen',los:()=>switchTab('events'),innen:`<span class="k-fahrten k-termine">${w.map(e=>`<span><b>${evTag(e.tag,1).replace('.,',',')}</b><span>${escHtml(e.t)}</span><em>${escHtml(e.g.replace('Schwäbisch ','').replace(/ (an|am) .*/,''))}</em></span>`).join('')}</span>`});
+}
+
+// ── OSTALB-MODELL: Zug, Bus, Autos, Boote, Windräder und jemand, der den Müll rausbringt ──
+// Standbild plus kleine Einzelbilder auf einer Leinwand. Läuft nur, solange es zu sehen ist.
+const ALB={"m":[[3.1138,0.82883,0.0,-0.13911],[-0.58467,2.19651,3.81924,-0.69068],[-0.22108,0.83058,-0.51153,11.46867],[-0.22104,0.83041,-0.51142,11.66636]],"zug":[0.1035,0.1023,0.0981,0.0971,0.0989,0.1018,0.0971,0.0975,0.088,0.088,0.088,0.1007,0.1046,0.1019,0.1002],"naben":[[2.45,1.395,1.6154],[-0.05,1.565,1.3207]],"person":[-0.4,-0.25,0.1111],"tonne":[-0.62,-0.315,0.1166],"tuer":0.0932,"tag":{"vorn1":[0,0,1196,289,87,501],"vorn2":[0,291,1196,246,87,544],"bus-13":[1198,291,127,57,-51.6,-38.4],"bus-14":[0,539,129,57,-51.8,-39.1],"bus-3":[131,539,116,55,-46.6,-37.3],"bus-1":[249,539,110,54,-42.7,-37.1],"bus-2":[361,539,114,54,-45.3,-37.5],"bus-4":[477,539,118,54,-48.3,-36.5],"bus-0":[597,539,110,53,-41.8,-36.1],"bus-5":[709,539,121,53,-49.7,-36.1],"bus-12":[832,539,126,53,-51.6,-36.3],"zug-14":[960,539,124,52,-47.6,-39.5],"bus-6":[1086,539,123,51,-51.4,-35.0],"bus-7":[1211,539,124,51,-51.8,-34.1],"bus-10":[0,598,124,51,-50.3,-34.2],"bus-11":[126,598,125,51,-51.3,-35.4],"bus-8":[253,598,122,50,-51.1,-33.3],"zug-13":[377,598,122,50,-46.8,-38.2],"bus-9":[501,598,124,49,-51.5,-33.6],"zug-12":[627,598,121,49,-46.6,-37.7],"zug-11":[750,598,120,48,-47.0,-37.5],"zug-9":[872,598,119,47,-47.2,-37.0],"zug-10":[993,598,118,47,-46.1,-36.5],"zug-2":[1113,598,112,46,-42.8,-35.9],"zug-4":[1227,598,113,46,-43.1,-35.9],"zug-5":[0,651,115,46,-44.4,-35.9],"zug-6":[117,651,116,46,-45.3,-36.2],"zug-7":[235,651,117,46,-45.6,-36.4],"zug-8":[354,651,116,46,-44.9,-35.9],"tonne-1":[472,651,54,46,-17.2,-38.7],"zug-0":[528,651,110,45,-42.6,-36.1],"zug-1":[640,651,111,45,-42.7,-35.4],"zug-3":[753,651,113,45,-43.6,-35.4],"boot-0":[868,651,50,42,-13.4,-36.7],"boot-1":[920,651,54,41,-13.3,-36.9],"hin-4":[976,651,47,38,-11.5,-33.5],"hin-5":[1025,651,47,38,-11.5,-33.5],"her-0":[1074,651,41,37,-5.9,-33.5],"her-1":[1117,651,44,37,-8.8,-33.5],"her-2":[1163,651,44,37,-8.8,-33.5],"her-3":[1209,651,41,37,-5.9,-33.5],"her-4":[1252,651,46,37,-9.7,-33.5],"her-5":[1300,651,46,37,-9.7,-33.5],"wurf-1":[1348,651,50,37,-15.9,-33.5],"hin-0":[0,699,45,36,-11.5,-33.5],"hin-1":[47,699,48,36,-11.5,-33.5],"hin-2":[97,699,48,36,-11.5,-33.5],"hin-3":[147,699,45,36,-11.5,-33.5],"wurf-0":[194,699,52,36,-18.5,-33.5],"blau-14":[248,699,64,34,-25.6,-21.2],"blau-13":[314,699,64,33,-26.1,-20.7],"gelb-14":[380,699,63,33,-24.6,-21.2],"tonne-0":[445,699,52,33,-14.7,-26.1],"gelb-13":[499,699,63,32,-25.1,-20.7],"blau-3":[564,699,61,31,-24.6,-20.0],"gelb-3":[627,699,60,31,-23.6,-20.0],"blau-4":[689,699,62,31,-24.8,-19.9],"blau-11":[753,699,62,31,-25.2,-19.9],"blau-12":[817,699,63,31,-25.8,-19.6],"gelb-12":[882,699,62,31,-24.8,-19.6],"blau-0":[946,699,59,30,-23.0,-19.5],"gelb-0":[1007,699,59,30,-23.0,-19.5],"blau-1":[1068,699,59,30,-23.5,-19.2],"gelb-1":[1129,699,58,30,-22.5,-19.2],"blau-2":[1189,699,60,30,-23.6,-19.5],"gelb-2":[1251,699,60,30,-23.6,-19.5],"gelb-4":[1313,699,61,30,-23.8,-19.9],"blau-5":[1376,699,63,30,-25.6,-19.3],"gelb-5":[0,737,62,30,-24.6,-19.3],"blau-9":[64,737,62,30,-25.7,-18.2],"gelb-11":[128,737,61,30,-24.2,-19.9],"blau-6":[191,737,63,29,-25.7,-18.9],"gelb-6":[256,737,62,29,-24.7,-18.9],"blau-7":[320,737,63,29,-26.4,-18.9],"gelb-7":[385,737,62,29,-25.4,-18.9],"blau-8":[449,737,63,29,-25.0,-18.9],"gelb-8":[514,737,62,29,-24.0,-18.9],"gelb-9":[578,737,61,29,-24.7,-18.2],"blau-10":[641,737,62,29,-25.8,-18.7],"gelb-10":[705,737,61,29,-24.8,-18.7]},"nacht":{"vorn1":[0,0,1206,295,89,495],"vorn2":[0,297,1206,244,89,546],"bus-12":[1208,297,94,62,-46.6,-36.3],"bus-9":[1304,297,91,57,-45.5,-33.6],"bus-14":[0,543,96,53,-45.8,-39.1],"bus-13":[98,543,92,52,-43.6,-38.4],"bus-11":[192,543,103,51,-57.3,-35.4],"bus-3":[297,543,86,50,-44.6,-37.3],"zug-12":[385,543,91,50,-43.6,-37.7],"zug-14":[478,543,94,50,-44.6,-39.5],"bus-0":[574,543,80,49,-40.8,-36.1],"bus-1":[656,543,81,49,-41.7,-37.1],"bus-2":[739,543,82,49,-42.3,-37.5],"zug-13":[823,543,92,49,-43.8,-38.2],"bus-4":[917,543,85,48,-43.3,-36.5],"zug-11":[1004,543,90,48,-44.0,-37.5],"bus-5":[1096,543,87,47,-43.7,-36.1],"zug-9":[1185,543,88,47,-43.2,-37.0],"bus-10":[1275,543,89,47,-43.3,-34.2],"zug-10":[0,598,88,47,-43.1,-36.5],"zug-0":[90,598,83,45,-42.6,-36.1],"bus-6":[175,598,88,45,-44.4,-35.0],"bus-7":[265,598,89,45,-44.8,-34.1],"zug-7":[356,598,88,45,-44.6,-36.4],"bus-8":[446,598,94,45,-50.1,-33.3],"zug-8":[542,598,87,45,-43.9,-35.9],"tonne-1":[631,598,66,45,-30.2,-38.7],"zug-2":[699,598,85,44,-42.8,-35.9],"zug-4":[786,598,85,44,-43.1,-35.9],"zug-5":[873,598,88,44,-44.4,-35.9],"zug-6":[963,598,86,44,-43.3,-36.2],"zug-1":[1051,598,84,43,-42.7,-35.4],"zug-3":[1137,598,84,43,-42.6,-35.4],"boot-0":[1223,598,49,42,-15.4,-36.7],"boot-1":[1274,598,55,42,-16.3,-36.9],"her-1":[1331,598,56,37,-21.8,-33.5],"her-2":[0,647,56,37,-21.8,-33.5],"hin-4":[58,647,59,37,-24.5,-33.5],"hin-5":[119,647,59,37,-24.5,-33.5],"hin-0":[180,647,57,36,-24.5,-33.5],"her-0":[239,647,55,36,-20.9,-33.5],"hin-1":[296,647,60,36,-24.5,-33.5],"hin-2":[358,647,60,36,-24.5,-33.5],"hin-3":[420,647,57,36,-24.5,-33.5],"her-3":[479,647,55,36,-20.9,-33.5],"her-4":[536,647,58,36,-22.7,-33.5],"her-5":[596,647,58,36,-22.7,-33.5],"wurf-0":[656,647,65,36,-32.5,-33.5],"wurf-1":[723,647,63,36,-29.9,-33.5],"tonne-0":[788,647,63,32,-25.7,-26.1],"blau-13":[853,647,63,31,-24.1,-20.7],"gelb-13":[918,647,63,31,-24.1,-20.7],"blau-14":[983,647,48,31,-22.6,-21.2],"gelb-14":[1033,647,48,31,-22.6,-21.2],"blau-8":[1083,647,50,30,-21.0,-18.9],"gelb-8":[1135,647,49,30,-21.0,-18.9],"blau-11":[1186,647,53,30,-23.2,-19.9],"gelb-11":[1241,647,53,30,-23.2,-19.9],"blau-3":[1296,647,45,29,-22.6,-20.0],"gelb-3":[1343,647,45,29,-22.6,-20.0],"blau-9":[1390,647,43,29,-21.7,-18.2],"gelb-9":[0,686,43,29,-21.7,-18.2],"blau-12":[45,686,48,29,-23.8,-19.6],"gelb-12":[95,686,47,29,-23.8,-19.6],"blau-0":[144,686,46,28,-22.0,-19.5],"gelb-0":[192,686,46,28,-22.0,-19.5],"blau-1":[240,686,54,28,-22.5,-19.2],"gelb-1":[296,686,51,28,-22.5,-19.2],"blau-2":[349,686,46,28,-22.6,-19.5],"gelb-2":[397,686,46,28,-22.6,-19.5],"blau-4":[445,686,45,28,-22.8,-19.9],"gelb-4":[492,686,45,28,-22.8,-19.9],"blau-5":[539,686,47,28,-23.6,-19.3],"blau-10":[588,686,57,28,-21.8,-18.7],"gelb-10":[647,686,56,28,-21.8,-18.7],"gelb-5":[705,686,46,27,-23.6,-19.3],"blau-6":[753,686,47,27,-24.7,-18.9],"blau-7":[802,686,44,27,-22.4,-18.9],"gelb-7":[848,686,44,27,-22.4,-18.9],"gelb-6":[894,686,47,26,-24.7,-18.9]}};
+(function(){
+  const cv=document.getElementById('alb-film');if(!cv)return;
+  const cx=cv.getContext('2d'),zw=document.createElement('canvas'),zx=zw.getContext('2d');zw.width=260;zw.height=170;
+  const ruhig=matchMedia('(prefers-reduced-motion:reduce)'),bild={};let sicht=false,lauf=0,s=1,thema='';
+  const M=ALB.m,W=1440,H=983,XR=2.86;
+  const P=(x,y,z)=>{const a=M[0][0]*x+M[0][1]*y+M[0][2]*z+M[0][3],b=M[1][0]*x+M[1][1]*y+M[1][2]*z+M[1][3],w=M[3][0]*x+M[3][1]*y+M[3][2]*z+M[3][3];return[(a/w*.5+.5)*1440,(1-(b/w*.5+.5))*1044];};
+  const strasse=x=>-.30+.16*Math.sin(x-.7),gleis=x=>-.70+.05*Math.sin(x*.8),mix=(a,b,t)=>a+(b-a)*t,kl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let F,I;
+  const teil=(n,x,y,al=1)=>{const f=F[n];if(!f||al<=0)return;cx.globalAlpha=al;cx.drawImage(I,f[0],f[1],f[2],f[3],x+f[4],y+f[5],f[2],f[3]);cx.globalAlpha=1;};
+  const fahrzeug=(art,x,y,z)=>{ // weich zwischen zwei Ansichten überblenden
+    const al=kl((2.93-Math.abs(x))/.16,0,1);if(!al)return;
+    const k=kl((x+XR)/(2*XR)*14,0,13.999),i=k|0,t=k-i,p=P(x,y,z),a=F[art+'-'+i],b=F[art+'-'+(i+1)],mx=130,my=95;
+    zx.clearRect(0,0,260,170);zx.globalCompositeOperation='lighter';
+    zx.globalAlpha=1-t;zx.drawImage(I,a[0],a[1],a[2],a[3],mx+a[4],my+a[5],a[2],a[3]);zx.globalAlpha=t;zx.drawImage(I,b[0],b[1],b[2],b[3],mx+b[4],my+b[5],b[2],b[3]);
+    cx.globalAlpha=al;cx.drawImage(zw,p[0]-mx,p[1]-my);cx.globalAlpha=1;
+  };
+  const rad=(n,w)=>{
+    const c=Math.cos,q=Math.sin;cx.fillStyle=thema==='nacht'?'#A9B6C9':'#E4E8EC';cx.strokeStyle=thema==='nacht'?'rgba(20,28,44,.5)':'rgba(120,132,146,.55)';cx.lineWidth=.8;
+    for(let k=0;k<3;k++){const a=w+k*2.0944;cx.beginPath();[[-.006,0],[.022,.05],[.007,.34],[-.003,.34]].forEach(([u,v],j)=>{const p=P(n[0]+u*c(a)+v*q(a),n[1],n[2]-u*q(a)+v*c(a));j?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);});cx.closePath();cx.fill();cx.stroke();}
+    const m=P(...n);cx.beginPath();cx.arc(m[0],m[1],3.4,0,7);cx.fill();
+  };
+  const strecke=(t,dauer,pause,start)=>((t+start)%(dauer+pause))/dauer; // >1 = gerade nicht da
+  function mensch(t){
+    const T=ALB.tonne,z0=ALB.tuer,z1=ALB.person[2],A=[-.19,-.115],B=[T[0]+.115,T[1]+.012],q=t%24,weg=Math.hypot(B[0]-A[0],B[1]-A[1]);
+    const pt=P(...T);teil(q>3.5&&q<5.6?'tonne-1':'tonne-0',pt[0],pt[1]);
+    const stelle=u=>P(mix(A[0],B[0],u),mix(A[1],B[1],u),mix(z0,z1,u)),schritt=u=>(Math.floor(u*weg/.105*6)%6+6)%6;
+    if(q<4){const u=q/4,p=stelle(u);teil('hin-'+schritt(u),p[0],p[1],kl(q/.35,0,1));}
+    else if(q<5.4){const p=stelle(1);teil(q<4.7?'wurf-0':'wurf-1',p[0],p[1]);
+      if(q>4.7&&q<5.1){const k=(q-4.7)/.4,a=P(B[0]-.064,B[1],z1+.13),b=P(T[0],T[1],T[2]+.09);cx.fillStyle='#F2F2EE';cx.beginPath();cx.arc(mix(a[0],b[0],k),mix(a[1],b[1],k)-Math.sin(k*3.14)*7,4.4*(1-k*.25),0,7);cx.fill();}}
+    else if(q<9.4){const u=1-(q-5.4)/4,p=stelle(u);teil('her-'+schritt(1-u),p[0],p[1],kl((9.4-q)/.35,0,1));}
+  }
+  function male(t){
+    cx.setTransform(s,0,0,s,0,0);cx.clearRect(0,0,W,H);
+    rad(ALB.naben[0],.3+t*.75);rad(ALB.naben[1],1.1+t*.62);
+    [['boot-0',.45,-1.5,.13,.10,0],['boot-1',1.12,-1.55,-.12,.085,2]].forEach(([n,x,y,w,v,ph])=>{const p=P(x+w*Math.sin(t*v+ph),y+.018*Math.sin(t*v*1.7+ph),.052);cx.save();cx.translate(p[0],p[1]);cx.rotate(.035*Math.sin(t*1.1+ph));teil(n,0,Math.sin(t*1.5+ph)*.7);cx.restore();});
+    mensch(t+1.2);
+    let k=strecke(t,19,5,6);if(k<1){const x=mix(2.93,-2.93,k);fahrzeug('blau',x,strasse(x)+.05,.118);}
+    k=strecke(t,21,8,17.5);if(k<1){const x=mix(2.93,-2.93,k);fahrzeug('gelb',x,strasse(x)+.05,.118);}
+    k=strecke(t,24,6,9.5);if(k<1){const x=mix(-2.93,2.93,k);fahrzeug('bus',x,strasse(x)-.052,.118);}
+    teil('vorn1',0,0);
+    k=strecke(t,17,9,8.5);if(k<1)for(let i=0;i<3;i++){const x=mix(-3.1,3.9,k)-i*.40;if(Math.abs(x)<2.93){const g=kl((x+XR)/(2*XR)*14,0,13.999),j=g|0;fahrzeug('zug',x,gleis(x),mix(ALB.zug[j],ALB.zug[j+1],g-j));}}
+    teil('vorn2',0,0);
+  }
+  function lade(){
+    thema=document.documentElement.dataset.theme==='dark'?'nacht':'tag';F=ALB[thema];I=bild[thema];
+    if(!I){I=bild[thema]=new Image();I.onload=()=>{I.fertig=true;los();};I.src=ALB.quelle?ALB.quelle[thema]:`bilder/teile-${thema}.webp`;}
+  }
+  function groesse(){const b=cv.clientWidth;if(!b)return;s=Math.min(1.2,b*Math.min(devicePixelRatio||1,2)/W);cv.width=Math.round(W*s);cv.height=Math.round(H*s);if(I&&I.fertig&&!lauf)male(uhr());}
+  const t0=performance.now(),uhr=()=>ruhig.matches?0:(performance.now()-t0)/1000;
+  function takt(){lauf=0;if(!sicht||document.hidden||!I.fertig)return;male(uhr());if(!ruhig.matches)lauf=requestAnimationFrame(takt);}
+  function los(){if(!lauf&&sicht&&I&&I.fertig)lauf=requestAnimationFrame(takt);}
+  lade();new ResizeObserver(groesse).observe(cv);
+  new IntersectionObserver(e=>{sicht=e[e.length-1].isIntersecting;los();}).observe(cv);
+  document.addEventListener('visibilitychange',los);ruhig.addEventListener('change',los);
+  new MutationObserver(()=>{lade();los();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  window.albBild=t=>{cancelAnimationFrame(lauf);lauf=1;male(t);}; // für Tests: ein festes Bild
+})();
 
 // PayPal.Me-Adresse für Trinkgeld. Leer = Knopf bleibt unsichtbar.
 const TRINKGELD='https://paypal.me/vntsz';
