@@ -61,6 +61,18 @@ const ERGAENZT=[
   {k:'friseur',n:'Friseur Vanessa Melber',...AB,s:'Hauptstraße 43',lat:48.89439,lng:10.00685,p:'07366 9670175'},
   {k:'bad',n:'Hallenbad Abtsgmünd',...AB,s:'Gaildorfer Straße 4',lat:48.89604,lng:10.00056,h:'Su 08:00-12:00,14:00-18:00; PH off',p:'07366 7940',w:'https://www.abtsgmuend.de/erholung-kultur/seen-baeder/hallenbad',i:'Nur sonntags für alle geöffnet'},
   {k:'werkstatt',n:'Autohaus Vogt',...AB,s:'Hohenstadter Straße 1',lat:48.89493,lng:10.00049,p:'07366 969710',w:'https://www.citroen-haendler.de/vogt-abtsgmuend/'},
+  {k:'arzt',n:'Hausarztpraxis Christos Bomporis',g:'Waldstetten',o:'Wißgoldingen',z:'73550',s:'Herrengasse 4/1',lat:48.73022,lng:9.81057,p:'07162 27172',f:['Hausarzt']},
+  {k:'arzt',n:'Dr. Ulf Krause und Veronika Ebert',g:'Waldstetten',z:'73550',s:'Hardtstraße 27',lat:48.76664,lng:9.8143,p:'07171 42590',w:'https://www.drmedkrause.de/',f:['Hausarzt']},
+  {k:'arzt',n:'Dr. Axel Menden, Jessica Rogoll und Dr. Vanessa Helmer',g:'Waldstetten',z:'73550',s:'Straßdorfer Straße 2',lat:48.7662,lng:9.81959,p:'07171 42338',f:['Hausarzt']},
+  {k:'arzt',n:'Hausarztpraxis Dr. Stefan Schaible und Dr. Joachim Strobel',g:'Waldstetten',z:'73550',s:'Breslauer Straße 8',lat:48.76277,lng:9.81624,p:'07171 42725',w:'http://www.hausarzt-waldstetten.de',f:['Hausarzt']},
+  {k:'zahnarzt',n:'Dr. Norman Geiger',g:'Waldstetten',z:'73550',s:'Joseph-Haydn-Straße 5',lat:48.76472,lng:9.81482,p:'07171 42174',w:'https://www.geiger-zahnarzt.de'},
+  {k:'zahnarzt',n:'Zahnärzte Dres. Veitinger und Class',g:'Waldstetten',z:'73550',s:'Schorrenweiherstraße 5',lat:48.76292,lng:9.82173,p:'07171 49210',w:'https://www.veitinger-class.de'},
+  {k:'arzt',n:'Praxis Jagstzell, Dr. Claus Karle',g:'Jagstzell',z:'73489',s:'Talblick 28',lat:49.03253,lng:10.0939,h:'Mo-Tu 07:30-12:00,15:00-18:00; We-Fr 07:30-12:00; PH off',p:'07967 90290',w:'https://www.praxis-jagstzell.de/',f:['Hausarzt']},
+  {k:'arzt',n:'Hausarztpraxis Peter Gangl',g:'Kirchheim',o:'Kirchheim am Ries',z:'73467',s:'Klosterhof 22',lat:48.87686,lng:10.39694,p:'07362 9599100',f:['Hausarzt']},
+  {k:'arzt',n:'Hausarztpraxis Dr. Krubasik und Dr. Hajdarevic',g:'Eschach',z:'73569',s:'Steigäckerstraße 16',lat:48.88762,lng:9.86669,p:'07175 8088',w:'https://hausarzt-drkrubasik.de',f:['Hausarzt']},
+  {k:'zahnarzt',n:'Zahnarztpraxis Dr. Markus Eschrich',g:'Tannhausen',z:'73497',s:'Thannhäuserstraße 23',lat:48.97804,lng:10.36182,p:'07964 1220'},
+  {k:'zahnarzt',n:'Zahnarztpraxis Dr. Eschrich',g:'Unterschneidheim',z:'73485',s:'Badstraße 3',lat:48.94015,lng:10.36396,p:'07966 666'},
+  {k:'zahnarzt',n:'Zahnarzt Gregor Waldenmaier',g:'Schechingen',z:'73579',s:'Raiffeisenstraße 2',lat:48.87362,lng:9.91861,p:'07175 5447'},
 ];
 // Falsch geschrieben oder unvollständig in OpenStreetMap: Rubrik|Gemeinde|Name
 const BERICHTIGT={'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'Hauptstraße 49',z:'73453'}};
