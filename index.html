@@ -12,9 +12,9 @@
 <link rel="canonical" href="https://ostalbapp.de/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:url" content="https://ostalbapp.de/">
-<meta property="og:title" content="OstalbApp: Wann wird bei dir der Müll geholt?">
-<meta property="og:description" content="Abfuhrtermine für deine Straße im Ostalbkreis, mit Erinnerung aufs Handy. Kostenlos und ohne Anmeldung.">
-<meta property="og:image" content="https://ostalbapp.de/vorschau.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="OstalbApp: Müll, Bus, Tanken und Events auf der Ostalb">
+<meta property="og:description" content="Abfuhrtermine mit Erinnerung, Abfahrten, Spritpreise, Veranstaltungen und was gerade offen hat. Kostenlos, ohne Werbung, ohne Anmeldung.">
+<meta property="og:image" content="https://ostalbapp.de/vorschau-ostalb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json" id="mf">
 <script>
 // iPhone und iPad: Manifest ohne start_url. Dann merkt sich das Symbol genau die Adresse, die gerade offen ist, samt #app=...
@@ -287,7 +287,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=21">
+<link rel="stylesheet" href="app.css?v=22">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -472,9 +472,10 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
         <select aria-label="Haltestelle in der Nähe" id="bus-station-select" onchange="selectStation(this.value)"></select>
         <i class="ti ti-chevron-down" aria-hidden="true"></i>
       </div>
-      <button class="icon-btn" onclick="toggleFavorite()" id="fav-btn" aria-label="Als Stammhaltestelle merken" aria-pressed="false"><i class="ti ti-star" id="fav-icon"></i></button>
+      <button class="icon-btn" onclick="toggleFavorite()" id="fav-btn" aria-label="Haltestelle merken" aria-pressed="false"><i class="ti ti-star" id="fav-icon"></i></button>
       <button class="icon-btn" onclick="loadDepartures(true)" aria-label="Aktualisieren"><i class="ti ti-refresh" id="bus-refresh-icon"></i></button>
     </div>
+    <div class="chip-bar" id="halt-gemerkt" role="group" aria-label="Gemerkte Haltestellen" hidden></div>
     <div style="padding:0 16px 8px;display:flex;gap:8px;align-items:center">
       <input type="date" aria-label="Datum" id="bus-date" onchange="updateBusTime()" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 12px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
       <input type="time" aria-label="Uhrzeit" id="bus-time" onchange="updateBusTime()" style="width:90px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 10px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
@@ -607,6 +608,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
         </select>
         <i class="ti ti-chevron-down"></i>
       </div>
+      <p id="hnr-hinweis" hidden>Passt so: In deiner Straße gelten die Termine für alle Häuser.</p>
     </div>
     <button class="btn-primary" id="goa-load-btn" onclick="loadTermineFromAPI()" style="display:none">
       <i class="ti ti-calendar-down" style="margin-right:6px;vertical-align:-1px"></i>Termine laden
@@ -765,7 +767,7 @@ function storageSet(key,value){try{localStorage.setItem(key,JSON.stringify(value
 let instWeiter=false;
 function mitgabe(){
   if(!goaAddress||!goaAddress.kommune)return '';
-  const a=goaAddress,o={a:[a.kommune,a.strasse,a.hnr,a.kommuneLabel,a.strasseLabel,a.hnrLabel],r:[settings.reminderDays,settings.reminderTime],x:hiddenTypes,b:lsGet('busFav',null)};
+  const a=goaAddress,o={a:[a.kommune,a.strasse,a.hnr,a.kommuneLabel,a.strasseLabel,a.hnrLabel],r:[settings.reminderDays,settings.reminderTime],x:hiddenTypes,b:lsGet('busFav',null),m:lsGet('busFavs',[])};
   if(a.teil)o.o=[a.teil.n,a.teil.lat,a.teil.lng];
   try{o.t=localStorage.getItem('theme');}catch(e){}
   return '#app='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -781,7 +783,8 @@ function mitgabe(){
         if(!lsGet('settings',null)&&Array.isArray(o.r)&&/^\d\d:\d\d$/.test(o.r[1]))localStorage.setItem('settings',JSON.stringify({reminderDays:+o.r[0]||0,reminderTime:o.r[1],notificationsEnabled:false}));
         if(Array.isArray(o.x))localStorage.setItem('hiddenTypes',JSON.stringify(o.x.map(s)));
         if(o.t==='dark'||o.t==='light')localStorage.setItem('theme',o.t);
-        if(o.b&&/^[a-z]{2}:\d{5}:[\w:-]{1,40}$/.test(o.b.id))localStorage.setItem('busFav',JSON.stringify({id:o.b.id,name:s(o.b.name),ort:s(o.b.ort),zug:!!o.b.zug,fuer:s(o.b.fuer)}));
+        const halt=h=>h&&/^[a-z]{2}:\d{5}:[\w:-]{1,40}$/.test(h.id)?{id:h.id,name:s(h.name),ort:s(h.ort),zug:!!h.zug,fuer:s(h.fuer)}:null,hb=halt(o.b),hm=(Array.isArray(o.m)?o.m:[]).slice(0,6).map(halt).filter(Boolean);
+        if(hb)localStorage.setItem('busFav',JSON.stringify(hb));if(hm.length)localStorage.setItem('busFavs',JSON.stringify(hm));
         const t=Array.isArray(o.o)&&o.o[1]>48.5&&o.o[1]<49.3&&o.o[2]>9.4&&o.o[2]<10.7?{n:s(o.o[0]),lat:+o.o[1],lng:+o.o[2]}:null;
         sessionStorage.setItem('neueAdresse',JSON.stringify({kommune,strasse,hnr,kommuneLabel,strasseLabel,hnrLabel,...(t?{teil:t}:{})}));
       }
@@ -827,7 +830,8 @@ const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Auto',bus:'Bus & Bahn',event
 
 const HALT_MOEGGLINGEN={id:'de:08136:7101',name:'Bahnhof',ort:'Mögglingen',zug:true,dist:0};
 let busListe=[],busHalt=null,busFuerOrt=null,allDepartures=[],activeDirection='all';
-let busFav=lsGet('busFav',null);
+let busFav=lsGet('busFav',null); // steht auf der Startseite
+let busFavs=lsGet('busFavs',null)||(busFav?[busFav]:[]); // alle gemerkten, höchstens 6
 let busMode='dep';
 let autoRefreshTimer=null;
 let lastRefreshTime=null;
@@ -1121,6 +1125,7 @@ async function loadGoaHnr(kommune,strasse,preselect){
   const data=await goaJSON(`/hnr?kommune=${encodeURIComponent(kommune)}&strasse=${encodeURIComponent(strasse)}`);
   const hnr=data.hnr||[];
   if(hnr.length===1&&!preselect)preselect=hnr[0].value;
+  document.getElementById('hnr-hinweis').hidden=!(hnr.length===1&&/^alle/i.test(hnr[0].label));
   if(hnr.length){
     fillGoaSelect(hnrSel,hnr,'Hausnummer wählen…');
     hnrRow.style.display='block';
@@ -1798,7 +1803,7 @@ async function busHalteLaden(){
   }
   if(getActiveLocation().name!==l.name)return busHalteLaden();
   busListe=st;busFuerOrt=l.name;
-  const alt=lsGet('favBusStation',0);if(alt&&!busFav&&isMoegglingen()){const n=[,,'Mitte','Raiffeisenbank','Schule','Rosenstraße','Nelkenstraße','Lauterstraße Süd','Im Brühlfeld','Gollenhof'][alt],h=n&&st.find(x=>x.name.includes(n));if(h){busFav={...h,fuer:l.name};storageSet('busFav',busFav);}storageSet('favBusStation',0);}
+  const alt=lsGet('favBusStation',0);if(alt&&!busFav&&isMoegglingen()){const n=[,,'Mitte','Raiffeisenbank','Schule','Rosenstraße','Nelkenstraße','Lauterstraße Süd','Im Brühlfeld','Gollenhof'][alt],h=n&&st.find(x=>x.name.includes(n));if(h){busFav={...h,fuer:l.name};busFavs=[busFav];favSpeichern();}storageSet('favBusStation',0);}
   busHalt=busFav&&busFav.fuer===l.name?busFav:haltStandard(st);
 }
 // Bahnhof im Ort, sonst zentraler Halt, sonst der nächste
@@ -1853,15 +1858,24 @@ function resetToNow(){
   document.getElementById('bus-time').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
   loadDepartures(true);startAutoRefresh();
 }
+function favSpeichern(){storageSet('busFav',busFav);storageSet('busFavs',busFavs);busKachelTs=0;busKachelDaten=null;}
 function toggleFavorite(){
   if(!busHalt)return;
-  const weg=busFav&&busFav.id===busHalt.id;busFav=weg?null:{...busHalt,fuer:getActiveLocation().name};
-  storageSet('busFav',busFav);updateFavBtn();
+  const weg=busFavs.some(h=>h.id===busHalt.id),hier=getActiveLocation().name;
+  if(!weg&&busFavs.length>5){showToast('Mehr als 6 gehen nicht. Nimm erst eine heraus');return;}
+  if(weg){busFavs=busFavs.filter(h=>h.id!==busHalt.id);if(busFav&&busFav.id===busHalt.id)busFav=busFavs.find(h=>h.fuer===hier)||null;}
+  else{busFav={...busHalt,fuer:hier};busFavs=[...busFavs,busFav];}
+  favSpeichern();updateFavBtn();
   showToast(weg?'Nicht mehr gemerkt':'Gemerkt. Steht jetzt auch auf der Startseite');
 }
+// Tipp auf eine gemerkte Haltestelle: Abfahrten zeigen und auf die Startseite nehmen
+function favNehmen(i){const h=busFavs[i];if(!h)return;busFavs[i]=busFav={...h,fuer:getActiveLocation().name};favSpeichern();haltSetzen(busFav);}
 function updateFavBtn(){
-  const f=!!(busFav&&busHalt&&busFav.id===busHalt.id),b=document.getElementById('fav-btn');
+  const f=!!busHalt&&busFavs.some(h=>h.id===busHalt.id),b=document.getElementById('fav-btn'),el=document.getElementById('halt-gemerkt');
   document.getElementById('fav-icon').className=f?'ti ti-star-filled':'ti ti-star';b.setAttribute('aria-pressed',f);
+  el.hidden=!busFavs.length||(busFavs.length===1&&f);
+  const einOrt=new Set(busFavs.map(haltOrt)).size===1;
+  el.innerHTML=busFavs.map((h,i)=>{const an=!!busHalt&&h.id===busHalt.id;return `<button class="chip${an?' active':''}" aria-pressed="${an}" onclick="favNehmen(${i})"><i class="ti ti-star-filled" aria-hidden="true"></i>${escHtml(einOrt&&f?h.name:haltTitel(h))}</button>`;}).join('');
 }
 // Richtungen ergeben sich aus den echten Zielen dieser Haltestelle
 const zielOrt=d=>(d.dest||'').split(',')[0].replace(/\s*\(.*?\)/g,'').replace(/\s+(Hbf|Hauptbahnhof|Bahnhof|ZOB)$/i,'').trim();

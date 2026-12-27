@@ -371,3 +371,6 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 @media(max-width:799px){#vz-not.kat{display:none!important}}
 @media(hover:hover){.vz-raster button:hover{background:var(--bg3)}.vz-auf:hover .pickup-type{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}}
 @media(min-width:800px){#vz-inhalt{grid-column:2!important;grid-row:1/-1;min-width:0}#vz-not{margin:0}#vz-quelle{padding:12px 4px}.vz-hinweis{margin:0 0 16px}.vz-raster{margin:0;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}.vz-raster button{min-height:72px}.vz-gruppe{margin-bottom:28px}.vz-kopf{padding:0 4px 14px}#view-essen .vz-chips{padding:0 0 16px!important}#vz-inhalt .hoefe-kopf{padding:0 4px 12px;justify-content:space-between}}
+/* Gemerkte Haltestellen und Hinweis zur Hausnummer */
+#halt-gemerkt{display:flex;flex-wrap:wrap;padding:0 16px 12px}#halt-gemerkt[hidden],#hnr-hinweis[hidden]{display:none}#halt-gemerkt .chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;text-align:left}#halt-gemerkt .chip i{font-size:15px;flex-shrink:0}#hnr-hinweis{margin:8px 2px 0;font-size:15px;line-height:1.4;color:var(--text2)}
+@media(min-width:800px){#halt-gemerkt{padding:0 0 14px!important}}
