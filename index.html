@@ -282,7 +282,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -303,7 +303,10 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 <div class="seiten-titel" id="seiten-titel"></div>
 
 <div id="view-home" class="view active">
-  <section id="scene" class="scene" aria-live="polite"></section>
+  <section id="scene" class="start">
+    <div class="sc-text"><h1 id="st-titel">Deine Ostalb</h1><p id="st-sub">Müll, Bus, Tanken und Essen auf einen Blick</p></div>
+    <div class="alb"><img class="tag" src="bilder/alb-tag.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, Bus, Zug und See" loading="lazy"><img class="nacht" src="bilder/alb-nacht.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, Bus, Zug und See bei Nacht" loading="lazy"></div>
+  </section>
   <div class="h-karte">
   <div id="home-setup"></div>
 <button id="notif-banner" class="notif-banner hidden" onclick="requestNotifications()">
@@ -323,68 +326,22 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
 </div>
 
-  <div class="card" id="home-muell-card" style="display:none"><div id="home-erinnern"></div><div id="home-muell-body"></div></div>
+  <div class="kacheln">
+    <button class="kachel breit" id="k-muell"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
   </div>
-  <div class="h-sprit">
-  <div class="section-label" id="home-event-label">Nächstes Event</div>
-  <div id="home-event-wrap"></div>
-  <div class="section-label" id="home-sprit-label">Tanken</div>
-  <div class="card tafel" id="home-sprit-card">
-    <div class="card-header">
-      <span class="card-label" id="home-sprit-fuel-label">Super E5</span>
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="card-meta" id="home-sprit-meta"></span>
-        <button class="icon-btn" id="home-sprit-sort-btn" onclick="toggleSpritSort()" style="width:26px;height:26px;font-size:14.5px" aria-label="Sortierung wechseln" title="Nach Entfernung oder Preis sortieren">
-          <i class="ti ti-arrows-sort" id="home-sprit-sort-icon"></i>
-        </button>
-        <button class="icon-btn" id="home-sprit-gps-btn" onclick="toggleSpritLocation()" style="width:26px;height:26px;font-size:14.5px" aria-label="Standort verwenden" title="Preise an meinem Standort">
-          <i class="ti ti-current-location" id="home-sprit-gps-icon"></i>
-        </button>
-        <button onclick="refreshSpritHome()" style="width:26px;height:26px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14.5px;color:var(--text2)" aria-label="Aktualisieren">
-          <i class="ti ti-refresh" id="sprit-home-refresh-icon"></i>
-        </button>
-      </div>
-    </div>
-    <div id="home-sprit-body">
-      <div style="padding:14px 16px;font-size:14.5px;color:var(--text3)">Tippe ↻ zum Laden</div>
-    </div>
   </div>
+  <div class="h-vier kacheln">
+    <button class="kachel" id="k-tanken"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
+    <button class="kachel" id="k-laden"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
+    <button class="kachel" id="k-essen"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
+    <button class="kachel" id="k-markt"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
+    <button class="kachel breit" id="k-bus"><span class="k-titel">&nbsp;</span><span class="k-wert">&nbsp;</span><span class="k-sub">&nbsp;</span></button>
   </div>
   <div class="h-wetter">
   <div class="section-label">Wetter</div>
   <div id="weather-hero-wrap"></div>
   <div class="week-row" id="week-row-home"></div>
   </div>
-  <div class="h-rund">
-  <div class="section-label">Rund um den Müll</div>
-  <div class="quicklinks">
-    <button onclick="muellTeil('wohin')" class="ql-card">
-      <div class="ql-icon"><i class="ti ti-search" aria-hidden="true"></i></div>
-      <div><div class="ql-label">Was gehört wohin?</div><div class="ql-sub">Batterien, Bücher, Styropor und mehr</div></div>
-    </button>
-    <button onclick="nichtGeleert()" class="ql-card">
-      <div class="ql-icon"><i class="ti ti-alert-circle" aria-hidden="true"></i></div>
-      <div><div class="ql-label">Tonne nicht geleert?</div><div class="ql-sub">Fertige E-Mail an die GOA</div></div>
-    </button>
-    <a href="tel:+49717427110" class="ql-card">
-      <div class="ql-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
-      <div><div class="ql-label">GOA anrufen</div><div class="ql-sub">07174 2711-0</div></div>
-    </a>
-    <a href="https://www.ostalbkreis.de" target="_blank" class="ql-card" id="ql-gemeinde">
-      <div class="ql-icon"><i class="ti ti-building"></i></div>
-      <div><div class="ql-label">Rathaus</div><div class="ql-sub" id="ql-gemeinde-sub">Ostalbkreis</div></div>
-    </a>
-  </div>
-  <div class="card" id="wsh-card" role="button" tabindex="0" style="cursor:pointer" onclick="muellTeil('hoefe')" onkeydown="if(event.key==='Enter')this.click()">
-    <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
-      <div style="flex:1">
-        <div class="wsh-name" id="wsh-name">Wertstoffhof</div>
-        <div id="wsh-status" class="wsh-status-open" style="margin-top:2px">Wird geprüft…</div>
-      </div>
-      <i class="ti ti-chevron-right" style="color:var(--text3);font-size:16px"></i>
-    </div>
-  </div>
-</div>
 </div>
 <!-- /start -->
 <div id="view-muell" class="view">
@@ -401,10 +358,34 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
 </div>
 
+  <section id="tonnen" class="scene" aria-live="polite"></section>
+  <div class="card" id="home-muell-card" style="display:none"><div id="home-erinnern"></div></div>
   <div class="chip-bar" id="filter-bar"></div>
   <div id="muell-stats"></div>
   <div id="muell-share"></div>
   <div id="muell-upcoming"></div>
+  <div class="h-rund">
+  <div class="section-label">Hilfe</div>
+  <div class="quicklinks">
+    <button onclick="nichtGeleert()" class="ql-card">
+      <div class="ql-icon"><i class="ti ti-alert-circle" aria-hidden="true"></i></div>
+      <div><div class="ql-label">Tonne nicht geleert?</div><div class="ql-sub">Fertige E-Mail an die GOA</div></div>
+    </button>
+    <a href="tel:+49717427110" class="ql-card">
+      <div class="ql-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+      <div><div class="ql-label">GOA anrufen</div><div class="ql-sub">07174 2711-0</div></div>
+    </a>
+  </div>
+  <div class="card" id="wsh-card" role="button" tabindex="0" style="cursor:pointer" onclick="muellTeil('hoefe')" onkeydown="if(event.key==='Enter')this.click()">
+    <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
+      <div style="flex:1">
+        <div class="wsh-name" id="wsh-name">Wertstoffhof</div>
+        <div id="wsh-status" class="wsh-status-open" style="margin-top:2px">Wird geprüft…</div>
+      </div>
+      <i class="ti ti-chevron-right" style="color:var(--text3);font-size:16px"></i>
+    </div>
+  </div>
+</div>
   <div class="section-label" id="past-label" style="display:none">Vergangene Termine</div>
   <div id="muell-past"></div>
   <p class="quelle">Termine laut <a href="https://www.goa-online.de/leistungen/abfuhrkalender/abfuhrkalender-fuer-privathaushalte/" target="_blank" rel="noopener">Abfuhrkalender der GOA</a></p>
@@ -422,7 +403,12 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 </div>
 
 <div id="view-sprit" class="view">
-  <div style="display:flex;align-items:center;gap:8px;padding:12px 16px 0">
+<div class="umschalter drei" role="group" aria-label="Tanken oder laden">
+  <button id="sm-tanken" aria-pressed="true" onclick="spritTeil('tanken')">Tanken</button><button id="sm-laden" aria-pressed="false" onclick="spritTeil('laden')">Strom laden</button>
+</div>
+<div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="sprit-q" aria-label="Preise in einem anderen Ort" placeholder="Preise in einem anderen Ort" autocomplete="off" enterkeyhint="search" oninput="spritSuche()"><button id="sprit-x" hidden aria-label="Suche leeren" onclick="spritLeeren()"><i class="ti ti-x"></i></button></div>
+<div id="s-tanken">
+  <div id="sprit-kopf" style="display:flex;align-items:center;gap:8px;padding:12px 16px 0">
     <div class="fuel-bar" style="flex:1;padding:0;margin:0">
       <button class="fuel-chip active" id="fchip-e5" onclick="setFuel('e5')">Super E5</button>
       <button class="fuel-chip" id="fchip-e10" onclick="setFuel('e10')">Super E10</button>
@@ -441,6 +427,13 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
   <div id="sprit-list-wrap"></div>
   <div id="sprit-updated" style="font-size:13px;color:var(--text3);text-align:center;padding:8px 16px 0"></div>
+</div>
+<div id="s-laden" hidden>
+  <div class="chip-bar"><button class="chip active" id="lchip-alle" onclick="if(nurSchnell)schnellTippen()">Alle</button><button class="chip" id="lchip-schnell" onclick="if(!nurSchnell)schnellTippen()">Schnell, ab 50 kW</button></div>
+  <div class="hoefe-kopf"><span id="laden-wo"></span><button class="btn-sm" id="laden-gps" onclick="toggleSpritLocation()"><i class="ti ti-current-location" aria-hidden="true"></i> Mein Standort</button></div>
+  <div id="laden-liste" aria-live="polite"></div>
+  <p class="quelle">Daten: <a href="https://www.bundesnetzagentur.de/ladesaeulenregister" target="_blank" rel="noopener">Ladesäulenregister der Bundesnetzagentur</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>), zusammengefasst, abgerufen am <span id="laden-stand"></span>. Ob eine Säule frei ist und was der Strom kostet, steht dort nicht.</p>
+</div>
 </div>
 
 <div id="view-bus" class="view">
@@ -551,7 +544,11 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
      Distanzberechnung & Geolocation laufen KOMPLETT im Browser — der Standort des
      Nutzers verlässt das Gerät nie (Datenschutz-Kernversprechen dieses Features). -->
 <div id="view-essen" class="view">
-  <div style="display:flex;align-items:center;gap:8px;padding:12px 16px 0">
+<div class="umschalter drei" role="group" aria-label="Essen gehen oder einkaufen">
+  <button id="em-gastro" aria-pressed="true" onclick="essenTeil('gastro')">Essen gehen</button><button id="em-markt" aria-pressed="false" onclick="essenTeil('markt')">Einkaufen</button>
+</div>
+<div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="essen-q" aria-label="Name, Küche oder Ort" placeholder="Name, Küche oder Ort" autocomplete="off" enterkeyhint="search" oninput="essenSuche()"><button id="essen-x" hidden aria-label="Suche leeren" onclick="essenLeeren()"><i class="ti ti-x"></i></button></div>
+  <div id="essen-kopf" style="display:flex;align-items:center;gap:8px;padding:12px 16px 0">
     <div class="chip-bar" id="gastro-cat-bar" style="flex:1;padding:0;min-width:0">
       <button class="chip active" id="gchip-alle" onclick="setGastroFilter('alle')">Alle</button>
       <button class="chip" id="gchip-restaurant" onclick="setGastroFilter('restaurant')">Restaurant</button>
@@ -568,7 +565,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <i class="ti ti-refresh" id="gastro-refresh-icon"></i>
     </button>
   </div>
-  <div style="padding:10px 16px 6px">
+  <div id="essen-radius" style="padding:10px 16px 6px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
       <span style="font-size:13px;font-weight:600;color:var(--text3)">Umkreis</span>
       <span id="gastro-radius-label" style="font-size:16px;font-weight:600;color:var(--accent)">5 km</span>
@@ -588,7 +585,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 
   <div id="mehr-goa"><div class="form-section" id="goa-form">
     <h3>Deine Adresse</h3>
-    <div style="font-size:14.5px;color:var(--text3);line-height:1.5;margin:0 0 16px">Die Termine kommen direkt aus dem Kalender der GOA, für alle 42 Gemeinden im Ostalbkreis.</div>
+    <div style="font-size:14.5px;color:var(--text3);line-height:1.5;margin:0 0 16px">Die Termine kommen direkt aus dem Kalender der GOA, für alle 42 Gemeinden im Ostalbkreis. Tanken, Laden und Essen passen sich deinem Ort an.</div>
     <div class="form-row">
       <label class="form-label" for="goa-kommune">Ort / Gemeinde</label>
       <div class="select-wrap">
@@ -709,6 +706,12 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <button class="btn-sm" style="color:var(--bad);border-color:rgba(140,59,46,0.25)" onclick="clearAll()">Löschen</button>
     </div>
   </div>
+  <div class="quicklinks">
+    <a href="https://www.ostalbkreis.de" target="_blank" class="ql-card" id="ql-gemeinde">
+      <div class="ql-icon"><i class="ti ti-building"></i></div>
+      <div><div class="ql-label">Rathaus</div><div class="ql-sub" id="ql-gemeinde-sub">Ostalbkreis</div></div>
+    </a>
+  </div>
   <div class="install-hint" id="install-hint">
     <strong>iPhone/iPad:</strong> Safari → Teilen → „Zum Home-Bildschirm"<br><br>
     <strong>Android:</strong> Chrome → Menü ⋮ → „App installieren"
@@ -799,7 +802,7 @@ const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // Worker-Secret VAPID_PRIVATE passen — beide gehören zum selben Schlüsselpaar.
 const VAPID_PUBLIC = 'BKPZsH7SysrsrHTabzsGeHT6-IdGXRr4mhIhRxTzzEw1Dx6hZZeYhapRSAEAuktjLo8yktuVNl8gQC2gVdhzxL0';
 
-const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Tanken',bus:'Bus & Bahn',events:'Events',essen:'Essen & Trinken',mehr:'Mehr'};
+const TAB_TITLES={home:'Start',muell:'Müll',sprit:'Tanken und Laden',bus:'Bus & Bahn',events:'Events',essen:'Essen',mehr:'Mehr'};
 
 const BUS_STATIONS=[
   {key:'bahnhof',       name:'Mögglingen Bahnhof',     type:'train'},
@@ -857,10 +860,10 @@ function switchTab(tab){
   if(navigator.vibrate)navigator.vibrate(8);
   if(tab==='home'){renderHome();stopAutoRefresh();}
   if(tab==='muell'){renderMuell();if(muellAnsicht==='wohin')renderWohin();if(muellAnsicht==='hoefe')renderHoefe();}
-  if(tab==='sprit'){loadSprit();}
+  if(tab==='sprit'){spritZeigen();}
   if(tab==='bus'){if(!isMoegglingen()&&!busModeGewaehlt){busModeGewaehlt=true;document.getElementById('con-from').value=goaAddress.kommuneLabel;setBusMode('con');}loadFavoriteOnOpen();renderStationTabs();loadDepartures(true);startAutoRefresh();}
   if(tab==='events'){renderEventsList();}
-  if(tab==='essen'){loadGastro(false);}
+  if(tab==='essen'){essenZeigen();}
   if(tab==='mehr'){renderVisibilitySettings();}
   checkOnboarding();
 }
@@ -907,7 +910,7 @@ async function loadWeather(){
 
 function renderWeatherHero(data){
   document.getElementById('weather-hero-wrap').innerHTML='';
-  renderScene();
+  renderStart();
 }
 
 function animateTemp(target){
@@ -957,19 +960,14 @@ function wCode(code){
 
 function renderHome(){
   renderHomePickups();
-  loadSpritPreview();
-  renderHomeEventWidget();
+  renderKacheln();
   renderWSH();
   checkOnboarding();
 }
 
 function renderHomePickups(){
-  renderScene();
-  const cardEl=document.getElementById('home-muell-card'),bodyEl=document.getElementById('home-muell-body');
-  if(!cardEl)return;
-  const rest=nextPickupDays().slice(1,4);
-  cardEl.style.display=nextPickupDays().length?'block':'none';
-  bodyEl.innerHTML=rest.map(t=>`<div class="pickup-row"><span class="minis">${t.items.slice(0,2).map(p=>miniSvg(p.type)).join('')}</span><div class="pickup-info"><div class="pickup-type">${escHtml(undListe(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz)))}</div></div><div class="wann">${new Date(t.date+'T12:00:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:t.items.length>1?'numeric':'long'}).replace('.,',',')}</div></div>`).join('');
+  renderScene();kachelMuell();
+  const c=document.getElementById('home-muell-card');if(c)c.style.display=nextPickupDays().length?'block':'none';
 }
 function tagHtml(d,leer){const x=new Date(d+'T12:00:00');return `<div class="tag${leer?' leer':''}">${x.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}<b>${x.getDate()}.</b></div>`;}
 
@@ -1028,7 +1026,7 @@ function renderMuell(){
     `<div style="padding:0 12px"><button class="btn-secondary" onclick="kalenderDatei()"><i class="ti ti-calendar-plus" aria-hidden="true"></i>In meinen Kalender</button><button class="btn-secondary" onclick="shareTermine()"><i class="ti ti-send"></i>Termine an Nachbarn schicken</button></div>`:'';
   const upEl=document.getElementById('muell-upcoming');
   if(!upcoming.length){
-    upEl.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i><p>Keine Termine.<br>Wähle auf der Startseite deine Straße.</p></div>';
+    upEl.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i><p>Keine Termine.<br><button class="btn-sm" onclick="ortAendern()">Straße wählen</button></p></div>';
   } else {
     const byMonth={};upcoming.forEach(p=>{const m=getMonthKey(p.date);(byMonth[m]=byMonth[m]||[]).push(p);});
     upEl.innerHTML=Object.entries(byMonth).map(([month,items],mi)=>
@@ -1398,7 +1396,7 @@ function updateLocationUI(){
       gs.textContent=goaAddress.kommuneLabel;
     } else { g.href='https://www.ostalbkreis.de'; gs.textContent='Ostalbkreis'; }
   }
-  renderWSH();
+  renderWSH();renderStart();
   const bh=document.getElementById('bus-loc-hint');
   if(bh)bh.style.display=isMoegglingen()?'none':'block';
 }
@@ -1426,7 +1424,7 @@ async function initGoaAddress(){
 }
 
 let spritGpsCoords=null; // {lat,lng} wenn Nutzer GPS für Sprit gewählt hat — geteilt von Home-Widget UND Sprit-Reiter
-function getSpritCoords(){ return spritGpsCoords||getActiveLocation(); }
+function getSpritCoords(){ return spritOrt||spritGpsCoords||getActiveLocation(); }
 // Sortiermodus: 'dist' = nächste zuerst (Default — Melanies Kernpunkt: eine 10km
 // entfernte "günstigere" Tankstelle nützt niemandem), 'price' = günstigste zuerst.
 let spritSortMode = lsGet('spritSortMode','dist');
@@ -1446,7 +1444,8 @@ function setSpritSort(mode){
   try{localStorage.setItem('spritSortMode',JSON.stringify(mode));}catch(e){}
   applySpritSortUI();
   // Kein Refetch nötig — wir haben die Daten schon, nur neu sortieren+rendern.
-  if(spritCache){
+  if(spritOrt||spritGpsCoords){loadSprit();}
+  else if(spritCache){
     renderSpritList(spritCache.data);
     renderSpritPreviewHome(sortStations(spritCache.data.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,innerWidth>=800?5:3));
   }
@@ -1488,7 +1487,7 @@ function setSpritGpsBusy(){
   ['sprit-gps-icon','home-sprit-gps-icon'].forEach(id=>{const ic=document.getElementById(id);if(ic)ic.className='ti ti-loader-2 spin';});
 }
 // lädt beide Sprit-Ansichten neu → garantierte Synchronisierung
-function reloadSpritBoth(){ loadSprit(); loadSpritPreview(); }
+function reloadSpritBoth(){ spritZeigen(); }
 function toggleSpritLocation(){
   if(spritGpsCoords){
     spritGpsCoords=null;
@@ -1527,7 +1526,7 @@ async function loadSprit(){
   const wrap=document.getElementById('sprit-list-wrap');
   if(!wrap)return;
   const loc=getSpritCoords();
-  const useCache=!spritGpsCoords;
+  const useCache=!spritGpsCoords&&!spritOrt;
   if(useCache&&spritCache&&spritCache.fuel===activeFuel&&Date.now()-spritCache.ts<300000){renderSpritList(spritCache.data);return;}
   wrap.innerHTML='<div style="text-align:center;padding:32px;color:var(--text3)"><i class="ti ti-loader-2" style="font-size:22px;margin-bottom:8px;display:block"></i>Lade Preise…</div>';
   try{
@@ -1550,24 +1549,7 @@ async function loadSprit(){
     </div>`;
   }
 }
-async function loadSpritPreview(){
-  try{
-    const loc=getSpritCoords();
-    const useCache=!spritGpsCoords;
-    if(useCache&&spritCache&&spritCache.fuel===activeFuel&&Date.now()-spritCache.ts<300000){
-      renderSpritPreviewHome(sortStations(spritCache.data.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,innerWidth>=800?5:3));
-      return;
-    }
-    const ctrl=new AbortController();
-    const tid=setTimeout(()=>ctrl.abort(),10000);
-    const res=await fetch(`${WORKER_URL}/prices?type=${activeFuel}&lat=${loc.lat}&lng=${loc.lng}`,{signal:ctrl.signal});
-    clearTimeout(tid);
-    const data=await res.json();
-    if(!data.ok)return;
-    if(useCache)spritCache={data:data.stations,fuel:activeFuel,ts:Date.now()};
-    renderSpritPreviewHome(sortStations(data.stations.filter(s=>s[activeFuel]>0),spritSortMode,activeFuel).slice(0,innerWidth>=800?5:3));
-  }catch(e){}
-}
+async function loadSpritPreview(){return renderKacheln();}
 function renderSpritPreviewHome(stations){
   const body=document.getElementById('home-sprit-body');
   const label=document.getElementById('home-sprit-fuel-label');
@@ -1631,8 +1613,8 @@ function renderSpritList(stations){
     </div>`;
     return;
   }
-  const src=spritGpsCoords?'Dein Standort':((goaAddress&&goaAddress.kommuneLabel)?goaAddress.kommuneLabel:'Mögglingen');
-  document.getElementById('sprit-updated').textContent=`${src} · Aktualisiert ${new Date((!spritGpsCoords&&spritCache&&spritCache.ts)||Date.now()).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr · Tankerkönig`;
+  const src=spritOrt?spritOrt.name:spritGpsCoords?'Dein Standort':((goaAddress&&goaAddress.kommuneLabel)?goaAddress.kommuneLabel:'Mögglingen');
+  document.getElementById('sprit-updated').textContent=`${src} · Aktualisiert ${new Date((!spritOrt&&!spritGpsCoords&&spritCache&&spritCache.ts)||Date.now()).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr · Tankerkönig`;
   wrap.innerHTML=`<div class="card tafel">
     ${valid.slice(0,8).map((s,i)=>{
       const price=s[activeFuel],priceStr=price.toFixed(3).replace('.',',');
@@ -2167,7 +2149,7 @@ async function loadGastro(force){
     gastroUpdated=data.updated||null;
     renderGastro();
     // Öffnungsstatus nachrüsten, sobald die Lib da ist (einmaliger Re-Render)
-    loadOpeningHoursLib().then(ok=>{if(ok)renderGastro();});
+    loadOpeningHoursLib().then(ok=>{if(ok&&gastroModus==='gastro')renderGastro();});
   }catch(e){
     list.innerHTML=`<div style="margin:16px">
       <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad);margin-bottom:8px">
@@ -2180,26 +2162,30 @@ async function loadGastro(force){
 function refreshGastro(){
   const icon=document.getElementById('gastro-refresh-icon');
   if(icon){icon.style.transition='transform 0.6s';icon.style.transform='rotate(360deg)';setTimeout(()=>{icon.style.transition='';icon.style.transform='';},600);}
+  if(gastroModus==='markt'){delete datenHolung.maerkte;essenZeigen();return;}
   loadGastro(true);
 }
 function renderGastro(){
   const list=document.getElementById('gastro-list');
-  if(!list||!gastroItems)return;
+  if(!list||!gastroQuelle())return;
+  const q=document.getElementById('essen-q').value.trim(),markt=gastroModus==='markt',stand0=markt?marktDaten.updated:gastroUpdated;
   const loc=getGastroCoords();
   const cats=gastroFilter==='alle'?null:GASTRO_CATS[gastroFilter];
-  let arr=gastroItems.map(it=>({...it,dist:haversineKm(loc.lat,loc.lng,it.lat,it.lon)}));
-  if(cats)arr=arr.filter(it=>cats.includes(it.type));
-  if(gastroRadiusKm>0)arr=arr.filter(it=>it.dist<=gastroRadiusKm);
+  let arr=gastroQuelle().map(it=>({...it,dist:haversineKm(loc.lat,loc.lng,it.lat,it.lon)}));
+  if(cats&&!markt)arr=arr.filter(it=>cats.includes(it.type));
+  if(q)arr=arr.filter(it=>passt(q,it.name,it.city,it.street,cuisineText(it.cuisine),GASTRO_TYPE_LABEL[it.type]));
+  else if(gastroRadiusKm>0)arr=arr.filter(it=>it.dist<=gastroRadiusKm);
   arr.sort((a,b)=>a.dist-b.dist);
   gastroRendered=arr;
   const srcEl=document.getElementById('gastro-src');
   if(srcEl){
     const srcName=gastroGpsCoords?'Dein Standort':((goaAddress&&goaAddress.kommuneLabel)?goaAddress.kommuneLabel:'Mögglingen');
-    const stand=gastroUpdated?` · Stand ${new Date(gastroUpdated).toLocaleDateString('de-DE')}`:'';
+    const stand=stand0?` · Stand ${new Date(stand0).toLocaleDateString('de-DE')}`:'';
     srcEl.innerHTML=`<i class="ti ti-map-pin" style="font-size:13px;margin-right:3px;vertical-align:-1px"></i>${srcName} · ${arr.length} ${arr.length===1?'Eintrag':'Einträge'}${stand}`;
   }
+  if(!arr.length&&q){list.innerHTML=`<div class="card leer"><p>Nichts gefunden für „${escHtml(q)}“.</p></div>`;return;}
   if(!arr.length){
-    list.innerHTML=`<div class="empty-state"><i class="ti ti-tools-kitchen-2"></i><p>Keine Läden ${gastroRadiusKm>0?`im Umkreis von ${gastroRadiusKm} km`:'gefunden'}.${gastroRadiusKm>0?'<br>Radius vergrößern oder Filter ändern.':''}</p></div>`;
+    list.innerHTML=`<div class="empty-state"><i class="ti ti-tools-kitchen-2"></i><p>Nichts ${gastroRadiusKm>0?`im Umkreis von ${gastroRadiusKm} km`:'gefunden'}.${gastroRadiusKm>0?'<br>Radius vergrößern oder Filter ändern.':''}</p></div>`;
     return;
   }
   const shown=arr.slice(0,gastroShowLimit);
@@ -2210,7 +2196,7 @@ function renderGastro(){
 function renderGastroRow(it,i){
   const st=gastroOpenState(it);
   const distStr=it.dist<1?Math.round(it.dist*1000)+' m':it.dist.toFixed(1).replace('.',',')+' km';
-  const sub=[GASTRO_TYPE_LABEL[it.type]||'',cuisineText(it.cuisine),distStr,escHtml(it.city||'')].filter(Boolean).join(' · ');
+  const sub=[GASTRO_TYPE_LABEL[it.type]||'',cuisineText(it.cuisine),distStr,escHtml(it.type==='supermarket'&&it.street?it.street+', '+it.city:it.city||'')].filter(Boolean).join(' · ');
   const stCls=st.cls==='open'?'wsh-status-open':st.cls==='closed'?'wsh-status-closed':'gastro-status-neutral';
   const statusLine=st.text?`<div class="${stCls}" style="margin-top:2px">${escHtml(st.text)}</div>`:'';
   // Volle Öffnungszeiten, deutsche Wochentage, nicht abgeschnitten — bricht auf Mobil sauber um.
@@ -2556,7 +2542,7 @@ function platzHtml(m,pl,i,n,innen,tag,attr){
 }
 let szeneGezeigt=false;
 function renderScene(){
-  const el=document.getElementById('scene');if(!el)return;
+  const el=document.getElementById('tonnen');if(!el)return;
   const t=nextPickupDays()[0];let titel,sub,bild='',hinweis='';
   if(t){
     const it=t.items.filter(p=>(TONNE[p.type]||{}).m),namen=[...new Set(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz))];
@@ -2573,10 +2559,8 @@ function renderScene(){
     bild=['bio','rest','papier'].map((m,i)=>platzHtml(m,PLATZ[3][i],i,3,'','span','aria-hidden="true"')).join('');
   }
   el.classList.toggle('neu',!szeneGezeigt);
-  el.innerHTML=`<div class="sc-text"><h1>${titel}</h1><p>${sub}</p></div><div class="buehne">${bild}</div>${hinweis}`;
+  el.innerHTML=`<div class="sc-text"><h2>${titel}</h2><p>${sub}</p></div><div class="buehne">${bild}</div>${hinweis}`;
   if(!szeneGezeigt)setTimeout(()=>{szeneGezeigt=true;el.classList.remove('neu');},1500);
-  const w=document.getElementById('kopf-wetter');
-  if(w&&weatherData&&weatherData.current){const c=wCode(weatherData.current.weathercode);w.innerHTML=`<i class="ti ${c.icon}" aria-hidden="true"></i><span>${Math.round(weatherData.current.temperature_2m)}°<span class="nur-ton"> ${c.desc}</span></span>`;}
   renderErinnern();
 }
 function tonneTippen(btn){
@@ -2586,7 +2570,7 @@ function tonneTippen(btn){
   storageSet('checkedIds',checkedIds);storageSet('tippGesehen',true);
   if(navigator.vibrate)navigator.vibrate(on?[10,40,14]:8);
   renderMuell();
-  const t=nextPickupDays()[0],p=document.querySelector('.sc-text p');
+  const t=nextPickupDays()[0],p=document.querySelector('#tonnen .sc-text p');
   if(t&&p&&t.days<2&&t.items.every(x=>checkedIds.includes(x.id)))p.textContent='Alles steht draußen';
   else showToast(on?'Steht draußen':'Markierung entfernt');
 }
@@ -2873,8 +2857,171 @@ function nichtGeleert(){
   location.href='mailto:goa@goa-online.de?subject='+encodeURIComponent('Tonne nicht geleert'+(g.kommuneLabel?' in '+g.kommuneLabel:''))+'&body='+encodeURIComponent(t);
 }
 
+// ── STARTSEITE: ein Blick auf alle Bereiche ──
+function kachel(id,o){
+  const el=document.getElementById(id);if(!el)return;
+  el.hidden=!!o.weg;if(o.weg)return;
+  el.innerHTML=`<span class="k-titel"><i class="ti ${o.icon}" aria-hidden="true"></i>${o.titel}</span>${o.innen||`<span class="k-wert">${o.wert}</span><span class="k-sub">${o.sub||''}</span>`}${o.bild||''}`;
+  if(o.los)el.onclick=o.los;
+}
+const kmText=d=>d<1?Math.max(50,Math.round(d*20)*50)+' m':d.toFixed(1).replace('.',',')+' km';
+function renderStart(){
+  const h=document.getElementById('st-titel'),p=document.getElementById('st-sub');if(!h)return;
+  const d=new Date(),t=weatherData&&weatherData.daily,hm=x=>x&&x.slice(11,16).replace(/^0/,'');
+  if(goaAddress){
+    h.textContent=d.toLocaleDateString('de-DE',{weekday:'long'});
+    let s=d.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+    if(feiertagBW(d))s+=', Feiertag';
+    if(t&&t.sunset&&t.sunset[0]){const unter=new Date(t.sunset[0]),auf=new Date(t.sunrise[0]);s+=d<auf?`, hell ab ${hm(t.sunrise[0])} Uhr`:d<unter?`, hell bis ${hm(t.sunset[0])} Uhr`:t.sunrise[1]?`, morgen hell ab ${hm(t.sunrise[1])} Uhr`:'';}
+    p.textContent=s;
+  }else{h.textContent='Deine Ostalb';p.textContent='Müll, Bus, Tanken und Essen auf einen Blick';}
+  const w=document.getElementById('kopf-wetter');
+  if(w&&weatherData&&weatherData.current){const c=wCode(weatherData.current.weathercode);w.innerHTML=`<i class="ti ${c.icon}" aria-hidden="true"></i><span>${Math.round(weatherData.current.temperature_2m)}°<span class="nur-ton"> ${c.desc}</span></span>`;}
+}
+function kachelMuell(){
+  const t=nextPickupDays()[0],o={icon:'ti-trash',titel:'Müll',los:()=>switchTab('muell')};
+  if(!t)return kachel('k-muell',{...o,weg:!goaAddress,wert:'Nichts offen',sub:'Neue Termine kommen automatisch dazu'});
+  const alle=t.items.every(p=>checkedIds.includes(p.id)),namen=[...new Set(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz))];
+  kachel('k-muell',{...o,wert:tagWort(t.date,t.days),sub:alle&&t.days<2?'Alles steht draußen':escHtml(undListe(namen)),
+    bild:`<span class="k-bilder" aria-hidden="true">${t.items.filter(p=>(TONNE[p.type]||{}).m).slice(0,2).map(p=>`<img src="tonnen/${TONNE[p.type].m}-k.webp" alt="">`).join('')}</span>`});
+}
+let busKachelTs=0,busKachelDaten=null;
+async function kachelBus(){
+  const o={icon:'ti-bus',titel:'Bus und Bahn',los:()=>switchTab('bus')};
+  if(!goaAddress||!isMoegglingen())return kachel('k-bus',{...o,wert:'Verbindung suchen',sub:goaAddress?'ab '+escHtml(goaAddress.kommuneLabel):'von Ort zu Ort'});
+  const st=BUS_STATIONS[activeBusStation]||BUS_STATIONS[0];
+  const zeig=()=>{
+    const jetzt=Date.now(),a=(busKachelDaten||[]).map(d=>({...d,min:Math.round((new Date(d.planned).getTime()+(d.delayMin||0)*6e4-jetzt)/6e4)})).filter(d=>d.min>=0).slice(0,2);
+    const innen=a.length?`<span class="k-fahrten">${a.map(d=>`<span><b>${escHtml(d.line)}</b><span>${escHtml(d.dest)}</span><em>${d.min===0?'jetzt':d.min<60?d.min+' Min':new Date(jetzt+d.min*6e4).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</em></span>`).join('')}</span>`:'';
+    kachel('k-bus',{...o,titel:escHtml(st.name),innen,wert:busKachelDaten?'Gerade nichts':'Abfahrten ansehen',sub:busKachelDaten?'In den nächsten Stunden fährt nichts':''});
+  };
+  zeig();
+  if(jetztFrisch(busKachelTs,60))return;
+  busKachelTs=Date.now();
+  try{const n=busNowParts(),r=await fetch(`${WORKER_URL}/departures?stop=${st.key}&limit=8&date=${n.date}&time=${n.time}`);if(!r.ok)throw 0;busKachelDaten=(await r.json()).departures||[];}catch(e){busKachelTs=0;}
+  zeig();
+}
+const jetztFrisch=(ts,s)=>Date.now()-ts<s*1000;
+async function kachelTanken(){
+  const o={icon:'ti-gas-station',titel:activeFuel==='diesel'?'Diesel':activeFuel==='e10'?'Super E10':'Super E5',los:()=>{spritTeil('tanken');switchTab('sprit');}};
+  try{
+    const l=getActiveLocation();
+    if(!(spritCache&&spritCache.fuel===activeFuel&&jetztFrisch(spritCache.ts,300))){
+      const f=activeFuel,r=await fetch(`${WORKER_URL}/prices?type=${f}&lat=${l.lat}&lng=${l.lng}`),d=await r.json();if(!d.ok)throw 0;
+      if(f!==activeFuel)return;spritCache={data:d.stations||[],fuel:f,ts:Date.now()};
+    }
+    const s=sortStations(spritCache.data.filter(s=>s[activeFuel]>0&&s.isOpen),'price',activeFuel)[0];if(!s)throw 0;
+    const p=s[activeFuel].toFixed(3).replace('.',',');
+    kachel('k-tanken',{...o,wert:`${p.slice(0,-1)}<sup>${p.slice(-1)}</sup> €`,sub:[escHtml(s.brand||s.name),escHtml(s.place||s.city||'')].filter(Boolean).join(', ')});
+  }catch(e){kachel('k-tanken',{...o,wert:'Preise',sub:'Gerade nicht erreichbar'});}
+}
+async function kachelLaden(){
+  const o={icon:'ti-bolt',titel:'Schnell laden',los:()=>{spritTeil('laden');switchTab('sprit');}};
+  const d=await holeDaten('laden');if(!d)return kachel('k-laden',{...o,weg:true});
+  const l=getActiveLocation(),n=mitAbstand(d.items.filter(x=>x.kw>=50),l)[0];
+  if(n)kachel('k-laden',{...o,wert:`${Math.round(n.kw)} kW`,sub:`${escHtml(n.n)}, ${kmText(n.dist)}`});
+}
+// Nächster geöffneter Laden; ist alles zu, der, der als Erster wieder aufmacht.
+function naechsterOffen(liste){
+  let bald=null;
+  for(const it of liste){
+    if(!it.hours)continue;
+    try{
+      const oh=new opening_hours(it.hours,OH_NOMINATIM,{locale:'de'}),n=oh.getNextChange();
+      if(oh.getState())return{it,offen:true,bis:n};
+      if(n&&(!bald||n<bald.bis))bald={it,offen:false,bis:n};
+    }catch(e){}
+  }
+  return bald;
+}
+function offenKachel(id,o,r){
+  if(!r)return kachel(id,{...o,wert:'In deiner Nähe',sub:'Liste ansehen'});
+  const z=r.bis&&r.bis.toLocaleTimeString('de-DE',{hour:'numeric',minute:'2-digit'}).replace(':00',''),heute=r.bis&&r.bis.toDateString()===new Date().toDateString();
+  const tag=heute?'':r.bis?r.bis.toLocaleDateString('de-DE',{weekday:'long'})+' ':'';
+  kachel(id,{...o,wert:escHtml(r.it.name),sub:r.offen?`Offen${heute||(r.bis&&r.bis-Date.now()<864e5)?` bis ${z} Uhr`:''}, ${kmText(r.it.dist)}`:`Öffnet ${tag||'um '}${z} Uhr`});
+}
+async function kachelEssen(){
+  const l=getActiveLocation(),e={icon:'ti-tools-kitchen-2',titel:'Essen gehen',los:()=>{essenTeil('gastro');switchTab('essen');}},m={icon:'ti-shopping-cart',titel:'Einkaufen',los:()=>{essenTeil('markt');switchTab('essen');}};
+  const[ok,g,k]=await Promise.all([loadOpeningHoursLib(),holeGastro(),holeDaten('maerkte')]);
+  if(g)offenKachel('k-essen',e,ok&&naechsterOffen(mitAbstand(g.filter(x=>x.type!=='ice_cream'),l).slice(0,25)));
+  else kachel('k-essen',{...e,wert:'In deiner Nähe',sub:'Gerade nicht erreichbar'});
+  if(k)offenKachel('k-markt',m,ok&&naechsterOffen(mitAbstand(k.items,l).slice(0,8)));else kachel('k-markt',{...m,weg:true});
+}
+function mitAbstand(a,l){return a.map(x=>({...x,dist:haversineKm(l.lat,l.lng,x.lat,x.lng??x.lon)})).sort((x,y)=>x.dist-y.dist);}
+const datenHolung={};
+function holeDaten(n){return datenHolung[n]||(datenHolung[n]=fetch(`daten/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>Array.isArray(d.items)&&d.items.length?d:null).catch(()=>{delete datenHolung[n];return null;}));}
+let gastroHolung=null;
+function holeGastro(){
+  if(gastroItems)return Promise.resolve(gastroItems);
+  return gastroHolung||(gastroHolung=fetch(GASTRO_WORKER+'/gastro').then(r=>r.json()).then(d=>{if(!Array.isArray(d.items))throw 0;gastroItems=d.items;gastroUpdated=d.updated||null;return gastroItems;}).catch(()=>null).finally(()=>{gastroHolung=null;}));
+}
+function renderKacheln(){renderStart();kachelMuell();kachelBus();kachelTanken();kachelLaden();kachelEssen();}
+setInterval(()=>{if(activeTab==='home'&&!document.hidden){renderStart();kachelBus();}},30000);
+
+// ── TANKEN / LADEN ──
+let spritModus='tanken',spritOrt=null,nurSchnell=false,ladenLimit=30,ladenListe=[],spritSucheTimer=null;
+function spritTeil(m){
+  spritModus=m;
+  ['tanken','laden'].forEach(x=>{document.getElementById('sm-'+x).setAttribute('aria-pressed',x===m);document.getElementById('s-'+x).hidden=x!==m;});
+  const q=document.getElementById('sprit-q');q.value='';q.placeholder=m==='laden'?'Ort, Straße oder Anbieter':'Preise in einem anderen Ort';q.setAttribute('aria-label',q.placeholder);
+  document.getElementById('sprit-x').hidden=true;spritOrt=null;ladenLimit=30;
+  if(activeTab==='sprit')spritZeigen();
+}
+function spritZeigen(){if(spritModus==='laden')renderLaden();else loadSprit();}
+function spritSuche(){
+  const v=document.getElementById('sprit-q').value.trim();document.getElementById('sprit-x').hidden=!v;
+  clearTimeout(spritSucheTimer);
+  if(spritModus==='laden'){ladenLimit=30;renderLaden();return;}
+  if(!v){if(spritOrt){spritOrt=null;loadSprit();}return;}
+  if(v.length<3)return;
+  spritSucheTimer=setTimeout(async()=>{
+    const o=await ortImKreis(v);if(document.getElementById('sprit-q').value.trim()!==v)return;
+    if(o){spritOrt=o;loadSprit();}
+    else{spritOrt=null;document.getElementById('sprit-list-wrap').innerHTML=`<div class="card leer"><p>Kein Ort „${escHtml(v)}“ rund um die Ostalb gefunden.</p></div>`;}
+  },500);
+}
+function spritLeeren(){const q=document.getElementById('sprit-q');q.value='';spritSuche();q.focus();}
+async function ortImKreis(name){
+  try{
+    const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=10&language=de&country=DE`),d=await r.json();
+    const a=(d.results||[]).map(x=>({name:x.name||name,lat:x.latitude,lng:x.longitude,kreis:/Ostalb/.test(x.admin3||''),dist:haversineKm(48.86,10.05,x.latitude,x.longitude)})).filter(x=>x.dist<50);
+    return a.sort((x,y)=>y.kreis-x.kreis||x.dist-y.dist)[0]||null;
+  }catch(e){return null;}
+}
+const suchText=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function passt(q,...felder){const t=suchText(felder.filter(Boolean).join(' '));return suchText(q).split(/\s+/).every(w=>t.includes(w));}
+function schnellTippen(){nurSchnell=!nurSchnell;document.getElementById('lchip-alle').classList.toggle('active',!nurSchnell);document.getElementById('lchip-schnell').classList.toggle('active',nurSchnell);ladenLimit=30;renderLaden();}
+async function renderLaden(){
+  const el=document.getElementById('laden-liste'),d=await holeDaten('laden');
+  if(!d){el.innerHTML='<div class="card leer"><p>Die Ladestationen sind gerade nicht erreichbar.</p><p>Schau in ein paar Minuten noch mal rein.</p></div>';return;}
+  const q=document.getElementById('sprit-q').value.trim(),l=spritGpsCoords||getActiveLocation();
+  let a=mitAbstand(d.items,l);if(nurSchnell)a=a.filter(x=>x.kw>=50);if(q)a=a.filter(x=>passt(q,x.n,x.s,x.o));
+  ladenListe=a;
+  document.getElementById('laden-wo').textContent=`${a.length} ${a.length===1?'Station':'Stationen'}, ${spritGpsCoords?'nach Abstand zu dir':'nach Abstand zu '+(goaAddress&&goaAddress.kommuneLabel||'Mögglingen')}`;
+  document.getElementById('laden-stand').textContent=new Date(d.updated+'T12:00:00').toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+  if(!a.length){el.innerHTML=`<div class="card leer"><p>Keine Ladestation für „${escHtml(q)}“.</p></div>`;return;}
+  el.innerHTML=`<div class="card">${a.slice(0,ladenLimit).map((x,i)=>`<button class="pickup-row laden" onclick="openStationMaps(ladenListe[${i}])"><span class="pickup-info"><span class="pickup-type">${escHtml(x.n)}</span><span class="pickup-date">${escHtml(x.s)}, ${escHtml(x.o)}, ${kmText(x.dist)}</span><span class="pickup-date">${x.p} ${x.p===1?'Ladepunkt':'Ladepunkte'}, ${escHtml(x.t.join(' und '))}${x.h?', rund um die Uhr':''}</span></span><span class="kw${x.kw>=50?' schnell':''}"><b>${Math.round(x.kw)}</b> kW</span></button>`).join('')}</div>${a.length>ladenLimit?`<div class="mehr-knopf"><button class="btn-secondary" onclick="ladenLimit+=40;renderLaden()">Mehr anzeigen (${a.length-ladenLimit} weitere)</button></div>`:''}`;
+}
+
+// ── ESSEN / EINKAUFEN ──
+let gastroModus='gastro',marktDaten=null;
+function essenTeil(m){
+  gastroModus=m;gastroShowLimit=40;
+  ['gastro','markt'].forEach(x=>document.getElementById('em-'+x).setAttribute('aria-pressed',x===m));
+  document.getElementById('gastro-cat-bar').style.visibility=m==='markt'?'hidden':'';document.getElementById('view-essen').classList.toggle('markt',m==='markt');
+  const q=document.getElementById('essen-q');q.value='';document.getElementById('essen-x').hidden=true;q.placeholder=m==='markt'?'Markt oder Ort':'Name, Küche oder Ort';q.setAttribute('aria-label',q.placeholder);
+  if(activeTab==='essen')essenZeigen();
+}
+function essenZeigen(){
+  if(gastroModus==='gastro')return loadGastro(false);
+  holeDaten('maerkte').then(d=>{marktDaten=d;if(!d){document.getElementById('gastro-src').textContent='';document.getElementById('gastro-list').innerHTML='<div class="card leer"><p>Die Märkte sind gerade nicht erreichbar.</p><p>Schau in ein paar Minuten noch mal rein.</p></div>';return;}renderGastro();loadOpeningHoursLib().then(ok=>{if(ok&&gastroModus==='markt')renderGastro();});});
+}
+function essenSuche(){document.getElementById('essen-x').hidden=!document.getElementById('essen-q').value;gastroShowLimit=40;renderGastro();}
+function essenLeeren(){const q=document.getElementById('essen-q');q.value='';essenSuche();q.focus();}
+const gastroQuelle=()=>gastroModus==='markt'?marktDaten&&marktDaten.items:gastroItems;
+
 // PayPal.Me-Adresse für Trinkgeld. Leer = Knopf bleibt unsichtbar.
-const TRINKGELD='';
+const TRINKGELD='https://paypal.me/vntsz';
 if(TRINKGELD)document.getElementById('kaffee-link').href=TRINKGELD;
 else{
   document.getElementById('kaffee-geld').style.display='none';
