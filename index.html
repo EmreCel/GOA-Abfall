@@ -2,12 +2,19 @@
 <html lang="de" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ostalb">
-<meta name="theme-color" id="theme-meta" content="#F6F4EE">
-<title>Ostalb App</title>
+<meta name="apple-mobile-web-app-title" content="OstalbApp">
+<meta name="theme-color" id="theme-meta" content="#F3F4F6">
+<title>OstalbApp: Müllabfuhr im Ostalbkreis mit Erinnerung</title>
+<meta name="description" content="Abfuhrtermine für deine Straße in allen 42 Gemeinden im Ostalbkreis, mit Erinnerung aufs Handy. Dazu Spritpreise, Bus und Bahn. Kostenlos und ohne Anmeldung.">
+<link rel="canonical" href="https://ostalbapp.de/">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:url" content="https://ostalbapp.de/">
+<meta property="og:title" content="OstalbApp: Wann wird bei dir der Müll geholt?">
+<meta property="og:description" content="Abfuhrtermine für deine Straße im Ostalbkreis, mit Erinnerung aufs Handy. Kostenlos und ohne Anmeldung.">
+<meta property="og:image" content="https://ostalbapp.de/vorschau.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="tabler-icons.min.css">
@@ -64,7 +71,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{height:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:15px;line-height:1.5;min-height:100%;max-width:430px;margin:0 auto;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:16px;line-height:1.5;min-height:100%;max-width:430px;margin:0 auto;overflow-x:hidden}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 input,select{font-family:inherit}
 a{color:inherit;text-decoration:none}
@@ -91,17 +98,17 @@ a{color:inherit;text-decoration:none}
 .spin{display:inline-block;animation:spin 0.8s linear infinite}
 .app-header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);padding:52px 20px 14px}
 .header-inner{display:flex;align-items:flex-end;justify-content:space-between}
-.header-sub{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:0.09em;text-transform:uppercase;margin-bottom:4px}
+.header-sub{font-size:13px;font-weight:600;color:var(--text3);letter-spacing:0.09em;margin-bottom:4px}
 .header-title{font-family:var(--font-display);font-size:27px;font-weight:480;letter-spacing:-0.02em;line-height:1.1}
 .header-title strong{font-weight:560}
 .header-actions{display:flex;gap:8px}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:17px;transition:background 0.15s}
 .icon-btn:active{background:var(--bg3)}
 .icon-btn.active{background:var(--accent);border-color:var(--accent);color:var(--hero-text)}
-.tab-island{position:fixed;bottom:calc(14px + var(--safe-b));left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:6px;border-radius:28px;background:rgba(253,252,249,0.82);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--border);box-shadow:var(--shadow-float);z-index:100}
+.tab-island{position:fixed;bottom:calc(14px + var(--safe-b));left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:6px;border-radius:var(--r);background:rgba(253,252,249,0.82);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--border);box-shadow:var(--shadow-float);z-index:100}
 [data-theme="dark"] .tab-island{background:rgba(30,27,22,0.85)}
 /* 7 Tabs: min-width/Padding leicht verdichtet, damit die Island auch auf 375px-Displays nicht überläuft */
-.nav-item{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:34px;padding:0 6px;border-radius:999px;background:transparent;color:var(--text3);font-size:12.5px;font-weight:600;letter-spacing:0.01em;cursor:pointer;transition:background .35s cubic-bezier(.3,1.4,.4,1),color .25s ease,padding .35s cubic-bezier(.3,1.4,.4,1)}
+.nav-item{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;min-width:34px;padding:0 6px;border-radius:var(--r);background:transparent;color:var(--text3);font-size:14.5px;font-weight:600;letter-spacing:0.01em;cursor:pointer;transition:background .35s cubic-bezier(.3,1.4,.4,1),color .25s ease,padding .35s cubic-bezier(.3,1.4,.4,1)}
 .nav-item i{font-size:20px}
 .nav-label{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s cubic-bezier(.3,1.4,.4,1),opacity .25s ease .08s}
 .nav-item.active{background:var(--accent);color:var(--hero-text);padding:0 12px}
@@ -109,46 +116,46 @@ a{color:inherit;text-decoration:none}
 .nav-item:active{transform:scale(0.94)}
 .view{display:none;padding:0 0 calc(var(--nav-h) + var(--safe-b) + 16px)}
 .view.active{display:block}
-.weather-hero{background:var(--hero);border-radius:24px;padding:20px;margin:14px 16px 10px;position:relative;overflow:hidden}
+.weather-hero{background:var(--hero);border-radius:var(--r);padding:20px;margin:14px 16px 10px;position:relative;overflow:hidden}
 .weather-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.03)}
 .wh-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
 .wh-temp{font-family:var(--font-display);font-size:58px;font-weight:420;color:var(--hero-text);line-height:1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
 .wh-temp sup{font-size:26px;font-weight:400;color:var(--hero-muted);vertical-align:super}
 .wh-right{text-align:right}
 .wh-icon{font-size:34px;color:var(--hero-muted);margin-bottom:6px;display:block}
-.wh-desc{font-size:13px;color:var(--hero-muted);margin-bottom:3px}
-.wh-range{font-size:12px;color:var(--hero-dim)}
+.wh-desc{font-size:14.5px;color:var(--hero-muted);margin-bottom:3px}
+.wh-range{font-size:14.5px;color:var(--hero-dim)}
 .sun-bar{display:flex;align-items:center;gap:8px;margin-bottom:0}
-.sun-time{font-size:10px;color:var(--hero-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sun-time{font-size:13px;color:var(--hero-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sun-track{flex:1;height:4px;background:var(--hero2);border-radius:2px;position:relative;overflow:visible}
 .sun-track-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#C9A85C,#9BB39B);transition:width 1s ease}
 .sun-dot{width:8px;height:8px;background:#D9C268;border-radius:50%;position:absolute;top:-2px;transform:translateX(-50%);transition:left 1.2s ease}
 .week-row{display:flex;gap:5px;padding:0 16px;margin-bottom:12px}
-.wday{flex:1;border-radius:14px;padding:8px 3px;text-align:center;background:transparent;border:1px solid var(--border);cursor:pointer;transition:all 0.2s}
+.wday{flex:1;border-radius:var(--r);padding:8px 3px;text-align:center;background:transparent;border:1px solid var(--border);cursor:pointer;transition:all 0.2s}
 .wday.today{background:var(--hero);border-color:var(--hero)}
-.wday-name{font-size:9px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;color:var(--text3);font-weight:600}
-.wday-icon{font-size:14px;margin-bottom:3px;color:var(--text3)}
-.wday-temp{font-size:10px;font-weight:500;color:var(--text2);font-variant-numeric:tabular-nums}
+.wday-name{font-size:13px;letter-spacing:0.05em;margin-bottom:4px;color:var(--text3);font-weight:600}
+.wday-icon{font-size:16px;margin-bottom:3px;color:var(--text3)}
+.wday-temp{font-size:13px;font-weight:500;color:var(--text2);font-variant-numeric:tabular-nums}
 .wday.today .wday-name{color:rgba(232,240,233,0.65)}
 .wday.today .wday-icon{color:#DCE8DD}
 .wday.today .wday-temp{color:var(--hero-text)}
-.section-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:0.09em;text-transform:uppercase;padding:16px 20px 8px}
-.card{background:var(--bg2);border-radius:20px;border:1px solid var(--border);overflow:hidden}
+.section-label{font-size:13px;font-weight:600;color:var(--text3);letter-spacing:0.09em;padding:16px 20px 8px}
+.card{background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);overflow:hidden}
 .card-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
-.card-label{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase}
-.card-meta{font-size:12px;color:var(--text3);font-variant-numeric:tabular-nums}
+.card-label{font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase}
+.card-meta{font-size:14.5px;color:var(--text3);font-variant-numeric:tabular-nums}
 .muell-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
 .muell-row:last-child{border-bottom:none}
 .muell-row.done{opacity:0.35}
 .muell-stripe{width:3px;height:38px;border-radius:2px;flex-shrink:0}
 .muell-info{flex:1;min-width:0}
-.muell-name{font-size:14px;font-weight:500;color:var(--text)}
-.muell-sub{font-size:11px;color:var(--text3);margin-top:2px}
-.muell-countdown{font-size:12px;color:var(--text2);flex-shrink:0;font-variant-numeric:tabular-nums}
+.muell-name{font-size:16px;font-weight:500;color:var(--text)}
+.muell-sub{font-size:13px;color:var(--text3);margin-top:2px}
+.muell-countdown{font-size:14.5px;color:var(--text2);flex-shrink:0;font-variant-numeric:tabular-nums}
 .muell-countdown.urgent{color:var(--text);font-weight:600}
-.check-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all 0.2s}
+.check-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:14.5px;flex-shrink:0;transition:all 0.2s}
 .check-btn.checked{background:var(--accent);border-color:var(--accent);color:var(--hero-text);animation:checkBounce 0.3s ease}
-.delete-btn{width:26px;height:26px;border-radius:50%;background:transparent;color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;opacity:0.4;transition:opacity 0.15s}
+.delete-btn{width:26px;height:26px;border-radius:50%;background:transparent;color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:14.5px;flex-shrink:0;opacity:0.4;transition:opacity 0.15s}
 .delete-btn:active{opacity:1;color:var(--bad)}
 .pickup-accent{position:absolute;left:0;top:0;bottom:0;width:3px}
 .pickup-row{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;background:var(--bg2);border-bottom:1px solid var(--border);position:relative;overflow:hidden;transition:opacity 0.2s}
@@ -156,114 +163,114 @@ a{color:inherit;text-decoration:none}
 .pickup-row.past{opacity:0.28}
 .pickup-row.done-row{opacity:0.45}
 .pickup-info{flex:1;min-width:0}
-.pickup-type{font-size:14px;font-weight:500}
-.pickup-date{font-size:12px;color:var(--text3);margin-top:1px}
-.badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--border2);background:transparent;color:var(--text2);flex-shrink:0}
+.pickup-type{font-size:16px;font-weight:500}
+.pickup-date{font-size:14.5px;color:var(--text3);margin-top:1px}
+.badge{font-size:13px;font-weight:600;padding:3px 10px;border-radius:var(--r);border:1px solid var(--border2);background:transparent;color:var(--text2);flex-shrink:0}
 .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px}
 .stat-box{text-align:center}
 .stat-num{font-family:var(--font-display);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
-.stat-lbl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;margin-top:1px}
+.stat-lbl{font-size:13px;font-weight:600;color:var(--text3);letter-spacing:0.07em;margin-top:1px}
 .chip-bar{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
 .chip-bar::-webkit-scrollbar{display:none}
-.chip{flex-shrink:0;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s}
+.chip{flex-shrink:0;padding:6px 14px;border-radius:var(--r);font-size:14.5px;font-weight:500;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s}
 .chip.active{background:var(--accent);color:var(--hero-text);border-color:var(--accent)}
-.month-label{font-family:var(--font-display);font-size:15px;font-weight:500;color:var(--text2);letter-spacing:-0.01em;padding:16px 20px 6px}
+.month-label{font-family:var(--font-display);font-size:16px;font-weight:500;color:var(--text2);letter-spacing:-0.01em;padding:16px 20px 6px}
 .fuel-bar{display:flex;gap:6px;padding:12px 16px}
-.fuel-chip{flex:1;text-align:center;padding:8px 4px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s}
+.fuel-chip{flex:1;text-align:center;padding:8px 4px;border-radius:var(--r);font-size:14.5px;font-weight:600;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all 0.15s}
 .fuel-chip.active{background:var(--accent);color:var(--hero-text);border-color:var(--accent)}
 .sprit-price-big{font-family:var(--font-display);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}
-.rank-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
-.wsh-status-open{font-size:12px;font-weight:500;color:var(--ok)}
-.wsh-status-closed{font-size:12px;font-weight:500;color:var(--bad)}
-.wsh-hours{font-size:11px;color:var(--text3);margin-top:1px}
+.rank-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.wsh-status-open{font-size:14.5px;font-weight:500;color:var(--ok)}
+.wsh-status-closed{font-size:14.5px;font-weight:500;color:var(--bad)}
+.wsh-hours{font-size:13px;color:var(--text3);margin-top:1px}
 .wsh-detail-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
 .wsh-detail-row:last-child{border-bottom:none}
 .status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .quicklinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
-.ql-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:background 0.15s}
+.ql-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:background 0.15s}
 .ql-card:active{background:var(--bg3)}
 .ql-icon{font-size:19px;color:var(--text3);line-height:1}
-.ql-label{font-size:13px;font-weight:600;color:var(--text)}
-.ql-sub{font-size:11px;color:var(--text3);margin-top:1px}
-.onboarding-banner{margin:14px 16px;padding:14px 16px;background:var(--hero);border-radius:18px;display:flex;gap:12px;align-items:flex-start}
+.ql-label{font-size:14.5px;font-weight:600;color:var(--text)}
+.ql-sub{font-size:13px;color:var(--text3);margin-top:1px}
+.onboarding-banner{margin:14px 16px;padding:14px 16px;background:var(--hero);border-radius:var(--r);display:flex;gap:12px;align-items:flex-start}
 .onboarding-banner.hidden{display:none}
-.onboarding-title{font-family:var(--font-display);font-size:15px;font-weight:520;color:var(--hero-text);margin-bottom:3px}
-.onboarding-sub{font-size:12px;color:var(--hero-muted);line-height:1.5}
-.onboarding-btn{margin-top:10px;background:rgba(255,255,255,0.12);color:var(--hero-text);border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:7px 16px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:background 0.15s}
+.onboarding-title{font-family:var(--font-display);font-size:16px;font-weight:520;color:var(--hero-text);margin-bottom:3px}
+.onboarding-sub{font-size:14.5px;color:var(--hero-muted);line-height:1.5}
+.onboarding-btn{margin-top:10px;background:rgba(255,255,255,0.12);color:var(--hero-text);border:1px solid rgba(255,255,255,0.18);border-radius:var(--r);padding:7px 16px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:background 0.15s}
 .onboarding-btn:active{background:rgba(255,255,255,0.22)}
-.notif-banner{margin:12px 16px;padding:12px 16px;background:var(--hero);border-radius:16px;font-size:13px;color:var(--hero-text);cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:500}
+.notif-banner{margin:12px 16px;padding:12px 16px;background:var(--hero);border-radius:var(--r);font-size:14.5px;color:var(--hero-text);cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:500}
 .notif-banner.hidden{display:none}
-.coming-soon{margin:40px 20px;text-align:center;padding:40px 20px;background:var(--bg2);border-radius:20px;border:1px solid var(--border)}
-.coming-soon-icon{width:56px;height:56px;border-radius:16px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;color:var(--text3)}
-.form-section{margin:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:18px}
-.form-section h3{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:14px}
+.coming-soon{margin:40px 20px;text-align:center;padding:40px 20px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border)}
+.coming-soon-icon{width:56px;height:56px;border-radius:var(--r);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;color:var(--text3)}
+.form-section{margin:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:18px}
+.form-section h3{font-size:13px;font-weight:600;color:var(--text3);margin-bottom:14px}
 .form-row{margin-bottom:10px}
-.form-label{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px;display:block}
-select,input[type=date],input[type=text],input[type=password],input[type=time]{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);padding:10px 14px;font-size:14px;font-family:var(--font-ui);outline:none;-webkit-appearance:none;appearance:none}
+.form-label{font-size:14.5px;font-weight:500;color:var(--text2);margin-bottom:5px;display:block}
+select,input[type=date],input[type=text],input[type=password],input[type=time]{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:10px 14px;font-size:16px;font-family:var(--font-ui);outline:none;-webkit-appearance:none;appearance:none}
 select:focus,input:focus{border-color:var(--accent)}
 select:disabled{opacity:0.6}
 select option{background:var(--bg2)}
-.btn-primary{width:100%;background:var(--accent);color:var(--hero-text);border:none;border-radius:14px;padding:13px;font-size:14px;font-weight:600;font-family:var(--font-ui);cursor:pointer;transition:background 0.15s}
+.btn-primary{width:100%;background:var(--accent);color:var(--hero-text);border:none;border-radius:var(--r);padding:13px;font-size:16px;font-weight:600;font-family:var(--font-ui);cursor:pointer;transition:background 0.15s}
 .btn-primary:active{background:var(--hero-deep)}
 .btn-primary:disabled{opacity:0.6;cursor:default}
-.btn-secondary{width:100%;background:transparent;color:var(--text);border:1px solid var(--border2);border-radius:14px;padding:11px;font-size:13px;font-weight:500;font-family:var(--font-ui);cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px}
-.btn-sm{background:transparent;color:var(--text);border:1px solid var(--border2);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:500;font-family:var(--font-ui);cursor:pointer;transition:background 0.12s,transform 0.08s}
+.btn-secondary{width:100%;background:transparent;color:var(--text);border:1px solid var(--border2);border-radius:var(--r);padding:11px;font-size:14.5px;font-weight:500;font-family:var(--font-ui);cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-sm{background:transparent;color:var(--text);border:1px solid var(--border2);border-radius:var(--r);padding:6px 14px;font-size:14.5px;font-weight:500;font-family:var(--font-ui);cursor:pointer;transition:background 0.12s,transform 0.08s}
 .btn-sm:active{background:var(--bg4);transform:scale(0.95)}
 .btn-sm:disabled{opacity:0.55;cursor:default}
-.btn-sm-green{background:var(--accent-tint);color:var(--accent);border:none;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;font-family:var(--font-ui);cursor:pointer;white-space:nowrap}
+.btn-sm-green{background:var(--accent-tint);color:var(--accent);border:none;border-radius:var(--r);padding:9px 14px;font-size:14.5px;font-weight:600;font-family:var(--font-ui);cursor:pointer;white-space:nowrap}
 [data-theme="dark"] .btn-sm-green{color:var(--ok)}
 .key-row{display:flex;gap:8px}.key-row input{flex:1}
 .select-wrap{position:relative}
-.select-wrap > i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text3);pointer-events:none}
-.ics-drop{border:1.5px dashed var(--border2);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.15s;margin-top:8px}
+.select-wrap > i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3);pointer-events:none}
+.ics-drop{border:1.5px dashed var(--border2);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer;transition:all 0.15s;margin-top:8px}
 .ics-drop:hover{border-color:var(--accent);background:var(--accent-tint)}
 #ics-file-input{display:none}
-.settings-section{margin:0 16px 4px;background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.settings-section{margin:0 16px 4px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
 .settings-row{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border);gap:12px}
 .settings-row:last-child{border-bottom:none}
-.settings-icon{width:32px;height:32px;border-radius:10px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text2);flex-shrink:0}
+.settings-icon{width:32px;height:32px;border-radius:var(--r);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2);flex-shrink:0}
 .settings-info{flex:1}
-.settings-title{font-size:14px;font-weight:500}
-.settings-desc{font-size:12px;color:var(--text3);margin-top:1px}
+.settings-title{font-size:16px;font-weight:500}
+.settings-desc{font-size:14.5px;color:var(--text3);margin-top:1px}
 .toggle{position:relative;width:44px;height:26px;flex-shrink:0}
 .toggle input{opacity:0;width:0;height:0}
-.toggle-track{position:absolute;inset:0;background:var(--bg4);border-radius:13px;cursor:pointer;border:1px solid var(--border2);transition:all 0.2s}
+.toggle-track{position:absolute;inset:0;background:var(--bg4);border-radius:var(--r);cursor:pointer;border:1px solid var(--border2);transition:all 0.2s}
 .toggle input:checked+.toggle-track{background:var(--accent);border-color:var(--accent)}
 .toggle-track::after{content:'';position:absolute;left:3px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--bg2);box-shadow:0 1px 3px rgba(0,0,0,0.15);transition:all 0.2s}
 .toggle input:checked+.toggle-track::after{left:calc(100% - 21px);background:#FDFCF9}
-select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
+select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .modal-overlay{position:fixed;inset:0;background:rgba(20,18,14,0.45);z-index:300;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.25s}
 .modal-overlay.open{opacity:1;pointer-events:all}
-.modal-sheet{background:var(--bg2);border-radius:26px 26px 0 0;padding:20px 20px 32px;width:100%;max-width:430px;max-height:80vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.32,0.72,0,1);box-shadow:var(--shadow-float)}
+.modal-sheet{background:var(--bg2);border-radius:var(--r) 26px 0 0;padding:20px 20px 32px;width:100%;max-width:430px;max-height:80vh;overflow-y:auto;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.32,0.72,0,1);box-shadow:var(--shadow-float)}
 .modal-overlay.open .modal-sheet{transform:translateY(0)}
 .modal-handle{width:36px;height:4px;background:var(--bg4);border-radius:2px;margin:0 auto 16px}
 .modal-title{font-family:var(--font-display);font-size:19px;font-weight:520;letter-spacing:-0.01em;margin-bottom:4px}
-.modal-sub{font-size:13px;color:var(--text3);margin-bottom:16px}
-.toast{position:fixed;bottom:calc(var(--nav-h) + var(--safe-b) + 16px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:13px;font-weight:500;z-index:200;opacity:0;transition:opacity 0.2s;white-space:nowrap;pointer-events:none;box-shadow:var(--shadow-float)}
+.modal-sub{font-size:14.5px;color:var(--text3);margin-bottom:16px}
+.toast{position:fixed;bottom:calc(var(--nav-h) + var(--safe-b) + 16px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:var(--r);font-size:14.5px;font-weight:500;z-index:200;opacity:0;transition:opacity 0.2s;white-space:nowrap;pointer-events:none;box-shadow:var(--shadow-float)}
 .toast.show{opacity:1}
 .empty-state{text-align:center;padding:40px 24px;color:var(--text3)}
 .empty-state i{font-size:32px;margin-bottom:10px;display:block}
-.empty-state p{font-size:14px;line-height:1.6}
-.install-hint{margin:0 16px 14px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;font-size:13px;color:var(--text2);line-height:1.6;display:none}
+.empty-state p{font-size:16px;line-height:1.6}
+.install-hint{margin:0 16px 14px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);font-size:14.5px;color:var(--text2);line-height:1.6;display:none}
 .install-hint strong{color:var(--text);font-weight:600}
-.event-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin:0 16px 12px;cursor:pointer;transition:transform 0.15s}
+.event-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin:0 16px 12px;cursor:pointer;transition:transform 0.15s}
 .event-card:active{transform:scale(0.985)}
 .event-img{width:100%;height:160px;object-fit:cover;display:block;background:var(--bg3)}
 .event-img-placeholder{width:100%;height:160px;background:var(--accent-tint);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:52px;font-weight:480;color:var(--accent)}
 [data-theme="dark"] .event-img-placeholder{color:var(--hero-muted)}
 .event-body{padding:14px 16px}
 .event-badges{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-.event-badge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:999px;letter-spacing:0.04em;text-transform:uppercase;border:1px solid var(--border2);background:transparent;color:var(--text2)}
+.event-badge{font-size:13px;font-weight:600;padding:3px 9px;border-radius:var(--r);letter-spacing:0.04em;border:1px solid var(--border2);background:transparent;color:var(--text2)}
 .event-badge-free{color:var(--ok);border-color:currentColor}
 .event-badge-paid{color:var(--warn);border-color:currentColor}
 .event-badge-demo{color:var(--bad);border-color:currentColor}
 .event-badge-cat{color:var(--text3)}
 .event-title{font-family:var(--font-display);font-size:18px;font-weight:520;letter-spacing:-0.01em;color:var(--text);margin-bottom:5px;line-height:1.25}
-.event-desc{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:10px}
+.event-desc{font-size:14.5px;color:var(--text2);line-height:1.5;margin-bottom:10px}
 .event-meta-row{display:flex;flex-direction:column;gap:4px}
-.event-meta-item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text3)}
-.event-meta-item i{font-size:13px;flex-shrink:0}
-.event-home-card{background:var(--hero);border-radius:20px;margin:0 16px 12px;overflow:hidden;cursor:pointer;transition:opacity 0.15s}
+.event-meta-item{display:flex;align-items:center;gap:7px;font-size:14.5px;color:var(--text3)}
+.event-meta-item i{font-size:14.5px;flex-shrink:0}
+.event-home-card{background:var(--hero);border-radius:var(--r);margin:0 16px 12px;overflow:hidden;cursor:pointer;transition:opacity 0.15s}
 .event-home-card:active{opacity:0.85}
 .event-home-img{width:100%;height:100px;object-fit:cover;display:block}
 .event-home-img-placeholder{width:100%;height:100px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:34px;color:rgba(255,255,255,0.45);background:var(--hero2)}
@@ -271,37 +278,34 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
 .event-filter-bar{display:flex;gap:6px;padding:12px 16px 8px;overflow-x:auto;scrollbar-width:none}
 .event-filter-bar::-webkit-scrollbar{display:none}
 /* ── Essen & Trinken (Gastro) ── */
-.gastro-action{width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:15px;flex-shrink:0;transition:background 0.15s}
-.gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:12px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:999px;background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
+.gastro-action{width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:16px;flex-shrink:0;transition:background 0.15s}
+.gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body data-tab="home">
+<a class="skip" href="#view-home">Zum Inhalt</a>
 
 <header class="app-header">
   <div class="header-inner">
     <div>
-      <div class="header-sub" id="header-location">Community Ostalb</div>
-      <div class="header-title" id="header-title"><span id="greeting-text" class="greeting-text">Hallo</span></div>
+      <button class="ort" onclick="ortAendern()" title="Ort ändern"><span id="header-location">Ort wählen</span><i class="ti ti-chevron-down" aria-hidden="true"></i></button><div id="kopf-wetter"></div>
+      <div class="header-title" id="header-title"></div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleTheme()" aria-label="Theme"><i class="ti ti-sun" id="theme-icon"></i></button>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Hell oder dunkel"><i class="ti ti-sun" id="theme-icon"></i></button>
       <button class="icon-btn" onclick="refreshReminders()" aria-label="Erinnerungen"><i class="ti ti-bell"></i></button>
     </div>
   </div>
 </header>
 
-<div id="notif-banner" class="notif-banner hidden" onclick="requestNotifications()">
-  <i class="ti ti-bell-ringing"></i><span>Benachrichtigungen aktivieren</span>
-</div>
-<div id="onboarding-banner" class="onboarding-banner hidden">
-  <i class="ti ti-calendar-plus" style="font-size:22px;color:var(--hero-muted);flex-shrink:0;margin-top:1px"></i>
-  <div>
-    <div class="onboarding-title">Abfuhrtermine laden</div>
-    <div class="onboarding-sub">Wähle einmalig deinen Ort und deine Straße — die Termine kommen direkt vom GOA-Kalender.</div>
-    <button class="onboarding-btn" onclick="switchTab('mehr');setTimeout(()=>{document.getElementById('goa-kommune')?.scrollIntoView({behavior:'smooth',block:'center'})},200)">Jetzt einrichten</button>
-  </div>
-</div>
+<div id="view-home" class="view active">
+  <section id="scene" class="scene" aria-live="polite"></section>
+  <div id="home-setup"></div>
+<button id="notif-banner" class="notif-banner hidden" onclick="requestNotifications()">
+  <i class="ti ti-bell-ringing"></i><span>Erinnerung einschalten</span>
+</button>
 <!-- Nur Android/Chrome: erscheint automatisch, sobald der Browser beforeinstallprompt
      feuert. Ein Tipp installiert die App direkt — kein Menü-Suchen mehr nötig. -->
 <div id="android-install-banner" class="onboarding-banner hidden">
@@ -311,56 +315,53 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
     <div class="onboarding-sub">Einmal installieren, dann bleiben Termine gespeichert und Benachrichtigungen funktionieren zuverlässig.</div>
     <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
       <button class="onboarding-btn" style="margin-top:0" onclick="triggerAndroidInstall()">Jetzt installieren</button>
-      <button onclick="dismissAndroidInstallBanner()" style="background:transparent;border:none;color:var(--hero-muted);font-size:12px;font-weight:600;padding:7px 4px;cursor:pointer;font-family:inherit">Später</button>
+      <button onclick="dismissAndroidInstallBanner()" style="background:transparent;border:none;color:var(--hero-muted);font-size:14.5px;font-weight:600;padding:7px 4px;cursor:pointer;font-family:inherit">Später</button>
     </div>
   </div>
 </div>
 
-<div id="view-home" class="view active">
-  <div id="weather-hero-wrap"></div>
-  <div class="week-row" id="week-row-home"></div>
-  <div class="section-label" id="home-muell-label" style="display:none">Nächste Abholung</div>
-  <div class="card" id="home-muell-card" style="margin:0 16px 12px;display:none">
-    <div id="home-muell-body"></div>
-  </div>
+  <div class="card" id="home-muell-card" style="display:none"><div id="home-erinnern"></div><div id="home-muell-body"></div></div>
   <div class="section-label" id="home-event-label">Nächstes Event</div>
   <div id="home-event-wrap"></div>
-  <div class="section-label" id="home-sprit-label">Spritpreise</div>
-  <div class="card" style="margin:0 16px 12px" id="home-sprit-card">
+  <div class="section-label" id="home-sprit-label">Tanken</div>
+  <div class="card tafel" id="home-sprit-card">
     <div class="card-header">
       <span class="card-label" id="home-sprit-fuel-label">Super E5</span>
       <div style="display:flex;align-items:center;gap:8px">
         <span class="card-meta" id="home-sprit-meta"></span>
-        <button class="icon-btn" id="home-sprit-sort-btn" onclick="toggleSpritSort()" style="width:26px;height:26px;font-size:13px" aria-label="Sortierung wechseln" title="Nach Entfernung oder Preis sortieren">
+        <button class="icon-btn" id="home-sprit-sort-btn" onclick="toggleSpritSort()" style="width:26px;height:26px;font-size:14.5px" aria-label="Sortierung wechseln" title="Nach Entfernung oder Preis sortieren">
           <i class="ti ti-arrows-sort" id="home-sprit-sort-icon"></i>
         </button>
-        <button class="icon-btn" id="home-sprit-gps-btn" onclick="toggleSpritLocation()" style="width:26px;height:26px;font-size:13px" aria-label="Standort verwenden" title="Preise an meinem Standort">
+        <button class="icon-btn" id="home-sprit-gps-btn" onclick="toggleSpritLocation()" style="width:26px;height:26px;font-size:14.5px" aria-label="Standort verwenden" title="Preise an meinem Standort">
           <i class="ti ti-current-location" id="home-sprit-gps-icon"></i>
         </button>
-        <button onclick="refreshSpritHome()" style="width:26px;height:26px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text2)" aria-label="Aktualisieren">
+        <button onclick="refreshSpritHome()" style="width:26px;height:26px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14.5px;color:var(--text2)" aria-label="Aktualisieren">
           <i class="ti ti-refresh" id="sprit-home-refresh-icon"></i>
         </button>
       </div>
     </div>
     <div id="home-sprit-body">
-      <div style="padding:14px 16px;font-size:13px;color:var(--text3)">Tippe ↻ zum Laden</div>
+      <div style="padding:14px 16px;font-size:14.5px;color:var(--text3)">Tippe ↻ zum Laden</div>
     </div>
   </div>
-  <div class="section-label">Schnellzugriff</div>
+  <div class="section-label">Wetter</div>
+  <div id="weather-hero-wrap"></div>
+  <div class="week-row" id="week-row-home"></div>
+  <div class="section-label">Rund um den Müll</div>
   <div class="quicklinks" style="margin-bottom:16px">
     <a href="https://www.goa-online.de/leistungen/abfuhrkalender/abfuhrkalender-fuer-privathaushalte/" target="_blank" class="ql-card">
       <div class="ql-icon"><i class="ti ti-calendar-down"></i></div>
-      <div><div class="ql-label">GOA Kalender</div><div class="ql-sub">ICS herunterladen</div></div>
+      <div><div class="ql-label">GOA Kalender</div><div class="ql-sub">Originaltermine und PDF</div></div>
     </a>
     <a href="https://www.ostalbkreis.de" target="_blank" class="ql-card" id="ql-gemeinde">
       <div class="ql-icon"><i class="ti ti-building"></i></div>
-      <div><div class="ql-label">Gemeinde</div><div class="ql-sub" id="ql-gemeinde-sub">Ostalbkreis</div></div>
+      <div><div class="ql-label">Rathaus</div><div class="ql-sub" id="ql-gemeinde-sub">Ostalbkreis</div></div>
     </a>
     <a href="tel:+4971742711555" class="ql-card">
       <div class="ql-icon"><i class="ti ti-phone"></i></div>
-      <div><div class="ql-label">GOA Bürgertel.</div><div class="ql-sub">07174 / 2711-555</div></div>
+      <div><div class="ql-label">GOA Bürgertelefon</div><div class="ql-sub">07174 / 2711-555</div></div>
     </a>
-    <a href="https://www.goa-online.de" target="_blank" class="ql-card">
+    <a href="https://www.goa-online.de" target="_blank" rel="noopener" class="ql-card">
       <div class="ql-icon"><i class="ti ti-recycle"></i></div>
       <div><div class="ql-label">Wertstoffhöfe</div><div class="ql-sub">GOA Standorte</div></div>
     </a>
@@ -368,7 +369,7 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
   <div class="card" id="wsh-card" style="margin:0 16px 16px;cursor:pointer" onclick="openWSHModal()">
     <div style="display:flex;align-items:center;gap:12px;padding:14px 16px">
       <div style="flex:1">
-        <div style="font-size:14px;font-weight:500">Wertstoffhof Ellert</div>
+        <div class="wsh-name">Wertstoffhof Ellert</div>
         <div id="wsh-status" class="wsh-status-open" style="margin-top:2px">Wird geprüft…</div>
         <div id="wsh-hours" class="wsh-hours"></div>
       </div>
@@ -378,6 +379,15 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
 </div>
 
 <div id="view-muell" class="view">
+<div id="onboarding-banner" class="onboarding-banner hidden">
+  <i class="ti ti-calendar-plus" style="font-size:22px;color:var(--hero-muted);flex-shrink:0;margin-top:1px"></i>
+  <div>
+    <div class="onboarding-title">Abfuhrtermine laden</div>
+    <div class="onboarding-sub">Wähle einmalig deinen Ort und deine Straße — die Termine kommen direkt vom GOA-Kalender.</div>
+    <button class="onboarding-btn" onclick="ortAendern()">Jetzt einrichten</button>
+  </div>
+</div>
+
   <div class="chip-bar" id="filter-bar"></div>
   <div id="muell-stats"></div>
   <div id="muell-share"></div>
@@ -400,53 +410,53 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
       <i class="ti ti-refresh" id="sprit-tab-refresh-icon"></i>
     </button>
   </div>
-  <div style="display:flex;gap:0;margin:10px 16px 0;background:var(--bg3);border-radius:999px;padding:3px">
-    <button id="sprit-sort-dist" onclick="setSpritSort('dist')" style="flex:1;padding:7px;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;background:var(--bg2);color:var(--text);border:none;cursor:pointer;transition:all 0.2s"><i class="ti ti-map-pin" style="font-size:13px;margin-right:4px;vertical-align:-2px"></i>Nächste</button>
-    <button id="sprit-sort-price" onclick="setSpritSort('price')" style="flex:1;padding:7px;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s"><i class="ti ti-coin" style="font-size:13px;margin-right:4px;vertical-align:-2px"></i>Günstigste</button>
+  <div class="umschalter">
+    <button id="sprit-sort-dist" onclick="setSpritSort('dist')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:var(--bg2);color:var(--text);border:none;cursor:pointer;transition:all 0.2s"><i class="ti ti-map-pin" style="font-size:14.5px;margin-right:4px;vertical-align:-2px"></i>Nächste</button>
+    <button id="sprit-sort-price" onclick="setSpritSort('price')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s"><i class="ti ti-coin" style="font-size:14.5px;margin-right:4px;vertical-align:-2px"></i>Günstigste</button>
   </div>
   <div id="sprit-list-wrap"></div>
-  <div id="sprit-updated" style="font-size:11px;color:var(--text3);text-align:center;padding:8px 16px 0"></div>
+  <div id="sprit-updated" style="font-size:13px;color:var(--text3);text-align:center;padding:8px 16px 0"></div>
 </div>
 
 <div id="view-bus" class="view">
-  <div id="bus-next-banner" style="display:none;margin:12px 16px 0;padding:12px 16px;background:var(--hero);border-radius:18px">
-    <div style="font-size:10px;font-weight:600;color:var(--hero-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px">Nächste Abfahrt</div>
+  <div id="bus-next-banner" style="display:none;margin:12px 16px 0;padding:12px 16px;background:var(--hero);border-radius:var(--r)">
+    <div style="font-size:13px;font-weight:600;color:var(--hero-muted);margin-bottom:4px">Nächste Abfahrt</div>
     <div id="bus-next-content" style="display:flex;align-items:center;gap:10px">
-      <div id="bus-next-line" style="min-width:44px;height:26px;border-radius:7px;background:rgba(255,255,255,0.12);color:var(--hero-text);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">—</div>
+      <div id="bus-next-line" style="min-width:44px;height:26px;border-radius:7px;background:rgba(255,255,255,0.12);color:var(--hero-text);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">—</div>
       <div style="flex:1">
-        <div id="bus-next-dest" style="font-size:14px;font-weight:500;color:var(--hero-text)">—</div>
-        <div id="bus-next-sub" style="font-size:11px;color:var(--hero-muted);margin-top:1px">—</div>
+        <div id="bus-next-dest" style="font-size:16px;font-weight:500;color:var(--hero-text)">—</div>
+        <div id="bus-next-sub" style="font-size:13px;color:var(--hero-muted);margin-top:1px">—</div>
       </div>
       <div style="text-align:right;flex-shrink:0">
         <div id="bus-next-time" style="font-family:var(--font-display);font-size:21px;font-weight:500;color:var(--hero-text);font-variant-numeric:tabular-nums">—</div>
-        <div id="bus-next-in" style="font-size:11px;font-weight:600;color:var(--hero-muted)"></div>
+        <div id="bus-next-in" style="font-size:13px;font-weight:600;color:var(--hero-muted)"></div>
       </div>
     </div>
   </div>
-  <div style="display:flex;gap:0;margin:12px 16px 0;background:var(--bg3);border-radius:999px;padding:3px">
-    <button id="bus-mode-dep" onclick="setBusMode('dep')" style="flex:1;padding:7px;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;background:var(--bg2);color:var(--text);border:none;cursor:pointer;transition:all 0.2s">Abfahrten</button>
-    <button id="bus-mode-con" onclick="setBusMode('con')" style="flex:1;padding:7px;border-radius:999px;font-size:13px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s">Verbindung</button>
+  <div class="umschalter">
+    <button id="bus-mode-dep" onclick="setBusMode('dep')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:var(--bg2);color:var(--text);border:none;cursor:pointer;transition:all 0.2s">Abfahrten</button>
+    <button id="bus-mode-con" onclick="setBusMode('con')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s">Verbindung</button>
   </div>
   <div id="bus-dep-panel">
-    <div id="bus-loc-hint" style="display:none;margin:10px 16px 0;padding:9px 12px;background:var(--bg3);border-radius:12px;font-size:11px;color:var(--text2);line-height:1.45"><i class="ti ti-info-circle" style="font-size:12px;margin-right:5px;vertical-align:-1px"></i>Fahrpläne sind aktuell nur für Mögglingen verfügbar. Ostalb-weite Haltestellen folgen.</div>
+    <div id="bus-loc-hint" style="display:none;margin:10px 16px 0;padding:9px 12px;background:var(--bg3);border-radius:var(--r);font-size:13px;color:var(--text2);line-height:1.45"><i class="ti ti-info-circle" style="font-size:14.5px;margin-right:5px;vertical-align:-1px"></i>Fahrpläne sind aktuell nur für Mögglingen verfügbar. Ostalb-weite Haltestellen folgen.</div>
     <div style="padding:10px 16px 6px;display:flex;align-items:center;justify-content:space-between">
-      <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em" id="bus-station-name">Mögglingen Bahnhof</div>
+      <div style="font-size:13px;font-weight:600;color:var(--text3)" id="bus-station-name">Mögglingen Bahnhof</div>
       <div style="display:flex;align-items:center;gap:6px">
-        <span id="bus-autoupdate-lbl" style="font-size:10px;color:var(--text3)"></span>
-        <button class="icon-btn" onclick="toggleFavorite()" id="fav-btn" aria-label="Favorit" style="width:30px;height:30px;font-size:15px"><i class="ti ti-star" id="fav-icon"></i></button>
-        <button class="icon-btn" onclick="loadDepartures(true)" aria-label="Aktualisieren" style="width:30px;height:30px;font-size:15px"><i class="ti ti-refresh" id="bus-refresh-icon"></i></button>
+        <span id="bus-autoupdate-lbl" style="font-size:13px;color:var(--text3)"></span>
+        <button class="icon-btn" onclick="toggleFavorite()" id="fav-btn" aria-label="Favorit" style="width:30px;height:30px;font-size:16px"><i class="ti ti-star" id="fav-icon"></i></button>
+        <button class="icon-btn" onclick="loadDepartures(true)" aria-label="Aktualisieren" style="width:30px;height:30px;font-size:16px"><i class="ti ti-refresh" id="bus-refresh-icon"></i></button>
       </div>
     </div>
     <div style="padding:0 16px 8px">
       <div style="position:relative">
-        <select id="bus-station-select" onchange="selectStation(this.value)" style="width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);padding:8px 36px 8px 12px;font-size:14px;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none"></select>
-        <i class="ti ti-chevron-down" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text3);pointer-events:none"></i>
+        <select aria-label="Haltestelle" id="bus-station-select" onchange="selectStation(this.value)" style="width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 36px 8px 12px;font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none"></select>
+        <i class="ti ti-chevron-down" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3);pointer-events:none"></i>
       </div>
     </div>
     <div style="padding:0 16px 8px;display:flex;gap:8px;align-items:center">
-      <input type="date" id="bus-date" onchange="updateBusTime()" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);padding:8px 12px;font-size:13px;font-family:inherit;outline:none;-webkit-appearance:none">
-      <input type="time" id="bus-time" onchange="updateBusTime()" style="width:90px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);padding:8px 10px;font-size:13px;font-family:inherit;outline:none;-webkit-appearance:none">
-      <button onclick="resetToNow()" style="width:34px;height:34px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:14px;flex-shrink:0" title="Jetzt"><i class="ti ti-clock-hour-3"></i></button>
+      <input type="date" aria-label="Datum" id="bus-date" onchange="updateBusTime()" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 12px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
+      <input type="time" aria-label="Uhrzeit" id="bus-time" onchange="updateBusTime()" style="width:90px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 10px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
+      <button onclick="resetToNow()" style="width:34px;height:34px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:16px;flex-shrink:0" title="Jetzt"><i class="ti ti-clock-hour-3"></i></button>
     </div>
     <div style="display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none">
       <button class="chip active" id="dir-all" onclick="setDirection('all')">Alle</button>
@@ -456,29 +466,29 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
       <button class="chip" id="dir-gmuend" onclick="setDirection('gmuend')">→ Gmünd</button>
     </div>
     <div id="bus-container">
-      <div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:13px">Lade Abfahrten…</p></div>
+      <div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:14.5px">Lade Abfahrten…</p></div>
     </div>
   </div>
   <div id="bus-con-panel" style="display:none;padding:12px 16px 0">
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
       <div style="position:relative">
-        <i class="ti ti-map-pin" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text3)"></i>
-        <input type="text" id="con-from" placeholder="Von (z.B. Mögglingen Bahnhof)" value="Mögglingen Bahnhof"
-          style="width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-size:14px;font-family:inherit;outline:none;-webkit-appearance:none">
+        <i class="ti ti-map-pin" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3)"></i>
+        <input type="text" aria-label="Von" id="con-from" placeholder="Von (z.B. Mögglingen Bahnhof)" value="Mögglingen Bahnhof"
+          style="width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none">
       </div>
       <div style="display:flex;align-items:center;gap:8px">
         <div style="flex:1;height:1px;background:var(--border)"></div>
-        <button onclick="swapConStops()" style="width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text2)" title="Tauschen"><i class="ti ti-arrows-up-down"></i></button>
+        <button onclick="swapConStops()" style="width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2)" title="Tauschen"><i class="ti ti-arrows-up-down"></i></button>
         <div style="flex:1;height:1px;background:var(--border)"></div>
       </div>
       <div style="position:relative">
-        <i class="ti ti-flag" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text3)"></i>
-        <input type="text" id="con-to" placeholder="Nach (z.B. Aalen ZOB)"
-          style="width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);font-size:14px;font-family:inherit;outline:none;-webkit-appearance:none">
+        <i class="ti ti-flag" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3)"></i>
+        <input type="text" aria-label="Nach" id="con-to" placeholder="Nach (z.B. Aalen ZOB)"
+          style="width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none">
       </div>
       <div style="display:flex;gap:8px">
-        <input type="date" id="con-date" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);padding:8px 12px;font-size:13px;font-family:inherit;outline:none;-webkit-appearance:none">
-        <input type="time" id="con-time" style="width:90px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;color:var(--text);padding:8px 10px;font-size:13px;font-family:inherit;outline:none;-webkit-appearance:none">
+        <input type="date" aria-label="Datum" id="con-date" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 12px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
+        <input type="time" aria-label="Uhrzeit" id="con-time" style="width:90px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 10px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
       </div>
       <button onclick="searchConnection()" class="btn-primary" style="margin-top:2px">
         <i class="ti ti-search" style="margin-right:6px;vertical-align:-1px"></i>Verbindung suchen
@@ -499,13 +509,13 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
     <button class="chip" id="efchip-musik" onclick="setEventFilter('musik')">Musik</button>
   </div>
   <div id="events-list"></div>
-  <div style="margin:16px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:18px;display:flex;align-items:flex-start;gap:12px">
+  <div style="margin:16px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);display:flex;align-items:flex-start;gap:12px">
     <i class="ti ti-calendar-plus" style="font-size:20px;color:var(--text3);flex-shrink:0;margin-top:2px"></i>
     <div>
-      <div style="font-family:var(--font-display);font-size:15px;font-weight:520;color:var(--text);margin-bottom:3px">Event einreichen</div>
-      <div style="font-size:12px;color:var(--text3);line-height:1.5">Du möchtest ein Event in der App sehen? Schreib uns eine kurze Nachricht.</div>
-      <a href="mailto:info@ec-syncora.de?subject=Event einreichen&body=Eventname:%0ADatum:%0AOrt:%0ABeschreibung:%0AKostenlos/Eintritt:%0AWebsite:" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--accent);color:var(--hero-text);border-radius:999px;padding:8px 16px;font-size:12px;font-weight:600">
-        <i class="ti ti-send" style="font-size:13px"></i>Event vorschlagen
+      <div style="font-family:var(--font-display);font-size:16px;font-weight:520;color:var(--text);margin-bottom:3px">Event einreichen</div>
+      <div style="font-size:14.5px;color:var(--text3);line-height:1.5">Du möchtest ein Event in der App sehen? Schreib uns eine kurze Nachricht.</div>
+      <a href="mailto:info@ec-syncora.de?subject=Event einreichen&body=Eventname:%0ADatum:%0AOrt:%0ABeschreibung:%0AKostenlos/Eintritt:%0AWebsite:" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--accent);color:var(--hero-text);border-radius:var(--r);padding:8px 16px;font-size:14.5px;font-weight:600">
+        <i class="ti ti-send" style="font-size:14.5px"></i>Event vorschlagen
       </a>
     </div>
   </div>
@@ -535,27 +545,27 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
   </div>
   <div style="padding:10px 16px 6px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-      <span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em">Umkreis</span>
-      <span id="gastro-radius-label" style="font-size:14px;font-weight:600;color:var(--accent)">5 km</span>
+      <span style="font-size:13px;font-weight:600;color:var(--text3)">Umkreis</span>
+      <span id="gastro-radius-label" style="font-size:16px;font-weight:600;color:var(--accent)">5 km</span>
     </div>
     <input type="range" id="gastro-radius-slider" class="radius-slider" min="1" max="26" step="1" value="5" oninput="onGastroRadiusInput(this.value)" aria-label="Umkreis in Kilometern">
     <div style="display:flex;justify-content:space-between;margin-top:5px">
-      <span style="font-size:10px;color:var(--text3)">1 km</span>
-      <span style="font-size:10px;color:var(--text3)">Ganzer Kreis</span>
+      <span style="font-size:13px;color:var(--text3)">1 km</span>
+      <span style="font-size:13px;color:var(--text3)">Ganzer Kreis</span>
     </div>
   </div>
-  <div id="gastro-src" style="font-size:11px;color:var(--text3);padding:0 20px 8px"></div>
+  <div id="gastro-src" style="font-size:13px;color:var(--text3);padding:0 20px 8px"></div>
   <div id="gastro-list"></div>
-  <div style="font-size:11px;color:var(--text3);text-align:center;padding:14px 24px 4px;line-height:1.6">Quelle: OpenStreetMap · © OpenStreetMap-Mitwirkende (ODbL)<br>Einträge können unvollständig oder veraltet sein · Angaben ohne Gewähr</div>
+  <div style="font-size:13px;color:var(--text3);text-align:center;padding:14px 24px 4px;line-height:1.6">Quelle: OpenStreetMap · © OpenStreetMap-Mitwirkende (ODbL)<br>Einträge können unvollständig oder veraltet sein · Angaben ohne Gewähr</div>
 </div>
 
 <div id="view-mehr" class="view">
 
-  <div class="form-section" style="margin-top:16px">
-    <h3>Abfuhrtermine laden</h3>
-    <div style="font-size:12px;color:var(--text3);line-height:1.5;margin:-6px 0 14px">Wähle deinen Ort und deine Straße — die Termine kommen direkt vom GOA-Kalender. Funktioniert für alle Gemeinden im Ostalbkreis.</div>
+  <div id="mehr-goa"><div class="form-section" id="goa-form">
+    <h3>Deine Adresse</h3>
+    <div style="font-size:14.5px;color:var(--text3);line-height:1.5;margin:0 0 16px">Die Termine kommen direkt aus dem Kalender der GOA, für alle 42 Gemeinden im Ostalbkreis.</div>
     <div class="form-row">
-      <label class="form-label">Ort / Gemeinde</label>
+      <label class="form-label" for="goa-kommune">Ort / Gemeinde</label>
       <div class="select-wrap">
         <select id="goa-kommune" onchange="onGoaKommuneChange()">
           <option value="">Lädt Orte…</option>
@@ -564,7 +574,7 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
       </div>
     </div>
     <div class="form-row" id="goa-strasse-row" style="display:none">
-      <label class="form-label">Straße</label>
+      <label class="form-label" for="goa-strasse">Straße</label>
       <div class="select-wrap">
         <select id="goa-strasse" onchange="onGoaStrasseChange()">
           <option value="">Bitte wählen…</option>
@@ -573,7 +583,7 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
       </div>
     </div>
     <div class="form-row" id="goa-hnr-row" style="display:none">
-      <label class="form-label">Hausnummer</label>
+      <label class="form-label" for="goa-hnr">Hausnummer</label>
       <div class="select-wrap">
         <select id="goa-hnr" onchange="onGoaHnrChange()">
           <option value="">Bitte wählen…</option>
@@ -584,36 +594,36 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
     <button class="btn-primary" id="goa-load-btn" onclick="loadTermineFromAPI()" style="display:none">
       <i class="ti ti-calendar-down" style="margin-right:6px;vertical-align:-1px"></i>Termine laden
     </button>
-    <div id="goa-saved-hint" style="display:none;font-size:12px;color:var(--text3);margin-top:10px"></div>
-  </div>
+    <div id="goa-saved-hint" style="display:none;font-size:14.5px;color:var(--text3);margin-top:10px"></div>
+  </div></div>
 
   <div class="form-section">
-    <h3>ICS importieren</h3>
-    <div style="font-size:12px;color:var(--text3);line-height:1.5;margin:-6px 0 4px">Alternativ: ICS-Datei manuell von goa-online.de hochladen.</div>
+    <h3>Kalenderdatei einlesen</h3>
+    <div style="font-size:14.5px;color:var(--text3);line-height:1.5;margin:0 0 12px">Alternativ: ICS-Datei manuell von goa-online.de hochladen.</div>
     <div class="ics-drop" onclick="document.getElementById('ics-file-input').click()">
       <i class="ti ti-upload" style="font-size:22px;color:var(--text3);margin-bottom:6px;display:block"></i>
-      <div style="font-size:13px;color:var(--text2)">ICS-Datei von goa-online.de hochladen</div>
+      <div style="font-size:14.5px;color:var(--text2)">ICS-Datei von goa-online.de hochladen</div>
     </div>
     <input type="file" id="ics-file-input" accept=".ics">
   </div>
   <div class="form-section">
     <h3>Termin manuell hinzufügen</h3>
-    <div class="form-row"><label class="form-label">Abfallart</label>
+    <div class="form-row"><label class="form-label" for="add-type">Abfallart</label>
       <div class="select-wrap">
         <select id="add-type">
-          <option value="restmuell">Hausmüll (HM)</option>
-          <option value="bio">Bioabfälle (Bio)</option>
-          <option value="papier">Blaue Tonne (BT)</option>
-          <option value="gelb">Gelber Sack (GS)</option>
-          <option value="gartentonne">Gartentonne (GT)</option>
-          <option value="gruenabfuhr">Grünabfuhr (GA)</option>
-          <option value="altpapier_verein">AV Holsammlung (AVH)</option>
-          <option value="christbaum">Christbaumsammlung (CS)</option>
+          <option value="restmuell">Hausmüll</option>
+          <option value="bio">Bioabfälle</option>
+          <option value="papier">Blaue Tonne</option>
+          <option value="gelb">Gelber Sack</option>
+          <option value="gartentonne">Gartentonne</option>
+          <option value="gruenabfuhr">Grünabfuhr</option>
+          <option value="altpapier_verein">AV Holsammlung</option>
+          <option value="christbaum">Christbaumsammlung</option>
         </select>
         <i class="ti ti-chevron-down"></i>
       </div>
     </div>
-    <div class="form-row"><label class="form-label">Datum</label><input type="date" id="add-date"></div>
+    <div class="form-row"><label class="form-label" for="add-date">Datum</label><input type="date" aria-label="Datum" id="add-date"></div>
     <button class="btn-primary" onclick="addPickup()">Termin hinzufügen</button>
   </div>
   <div class="section-label">Erinnerungen</div>
@@ -621,19 +631,19 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
     <div class="settings-row">
       <div class="settings-icon"><i class="ti ti-bell"></i></div>
       <div class="settings-info"><div class="settings-title">Benachrichtigungen</div><div class="settings-desc" id="notif-status">Wird geprüft…</div></div>
-      <label class="toggle"><input type="checkbox" id="toggle-notifs" onchange="toggleNotifications(this.checked)"><div class="toggle-track"></div></label>
+      <label class="toggle"><input type="checkbox" aria-label="Benachrichtigungen" id="toggle-notifs" onchange="toggleNotifications(this.checked)"><div class="toggle-track"></div></label>
     </div>
     <div class="settings-row">
       <div class="settings-icon"><i class="ti ti-clock"></i></div>
       <div class="settings-info"><div class="settings-title">Wie früh erinnern?</div></div>
-      <select class="sm" id="reminder-days" onchange="saveSettings()">
+      <select class="sm" aria-label="Wie früh erinnern" id="reminder-days" onchange="saveSettings()">
         <option value="0">Selber Tag</option><option value="1">1 Tag</option><option value="2" selected>2 Tage</option><option value="3">3 Tage</option><option value="7">1 Woche</option>
       </select>
     </div>
     <div class="settings-row">
       <div class="settings-icon"><i class="ti ti-clock-hour-8"></i></div>
       <div class="settings-info"><div class="settings-title">Uhrzeit</div></div>
-      <select class="sm" id="reminder-time" onchange="saveSettings()">
+      <select class="sm" aria-label="Uhrzeit der Erinnerung" id="reminder-time" onchange="saveSettings()">
         <option value="06:00">06:00</option><option value="07:00">07:00</option><option value="08:00" selected>08:00</option>
         <option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option>
         <option value="12:00">12:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option>
@@ -649,15 +659,20 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
     </div>
     <div class="settings-row">
       <div class="settings-icon"><i class="ti ti-cloud-bolt"></i></div>
-      <div class="settings-info"><div class="settings-title">Server-Push testen</div><div class="settings-desc">Echt — auch bei geschlossener App</div></div>
+      <div class="settings-info"><div class="settings-title">Server-Push testen</div><div class="settings-desc">Kommt auch bei geschlossener App</div></div>
       <button class="btn-sm" id="btn-server-push" onclick="testServerPush()">Senden</button>
     </div>
   </div>
-  <div id="push-test-status" style="display:none;margin:8px 16px 0;padding:12px 14px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;font-size:12.5px;line-height:1.65;color:var(--text2)"></div>
+  <div id="push-test-status" style="display:none;margin:8px 16px 0;padding:12px 14px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);font-size:14.5px;line-height:1.65;color:var(--text2)"></div>
   <div class="section-label">Tonnen ein-/ausblenden</div>
   <div class="settings-section" id="visibility-settings"></div>
   <div class="section-label">App</div>
   <div class="settings-section">
+    <div class="settings-row">
+      <div class="settings-icon"><i class="ti ti-moon"></i></div>
+      <div class="settings-info"><div class="settings-title">Hell oder dunkel</div></div>
+      <button class="btn-sm" onclick="toggleTheme()">Wechseln</button>
+    </div>
     <div class="settings-row">
       <div class="settings-icon"><i class="ti ti-device-mobile"></i></div>
       <div class="settings-info"><div class="settings-title">Zum Homescreen</div><div class="settings-desc">Als PWA installieren</div></div>
@@ -673,25 +688,19 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
     <strong>iPhone/iPad:</strong> Safari → Teilen → „Zum Home-Bildschirm"<br><br>
     <strong>Android:</strong> Chrome → Menü ⋮ → „App installieren"
   </div>
-  <div style="text-align:center;padding:20px 16px 4px">
-    <a href="impressum.html" style="font-size:12px;color:var(--text2);text-decoration:underline;text-underline-offset:2px">Impressum</a>
-    <span style="color:var(--text3);margin:0 8px">·</span>
-    <a href="datenschutz.html" style="font-size:12px;color:var(--text2);text-decoration:underline;text-underline-offset:2px">Datenschutz</a>
-  </div>
-  <div style="text-align:center;padding:6px 16px 8px">
-    <a href="mailto:info@ec-syncora.de" style="font-size:12px;color:var(--text3);display:inline-flex;align-items:center;gap:5px">
-      <i class="ti ti-code" style="font-size:13px"></i>
-      Gebaut &amp; verwaltet von <strong style="font-weight:500;margin-left:3px">EC-Syncora · Emre Celik</strong>
-    </a>
+  <div class="fuss">
+    <a href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp">Veranstaltung melden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><br>
+    <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
+    <a href="https://ec-syncora.de">Gebaut in Mögglingen von EC-Syncora</a>
   </div>
 </div>
 
-<nav class="tab-island">
+<nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
-  <button class="nav-item" id="nav-muell" onclick="switchTab('muell')"><i class="ti ti-trash"></i><span class="nav-label">Abfall</span></button>
+  <button class="nav-item" id="nav-muell" onclick="switchTab('muell')"><i class="ti ti-trash"></i><span class="nav-label">Müll</span></button>
   <button class="nav-item" id="nav-sprit" onclick="switchTab('sprit')"><i class="ti ti-gas-station"></i><span class="nav-label">Tanken</span></button>
   <button class="nav-item" id="nav-bus" onclick="switchTab('bus')"><i class="ti ti-bus"></i><span class="nav-label">Bus</span></button>
-  <button class="nav-item" id="nav-events" onclick="switchTab('events')"><i class="ti ti-calendar-event"></i><span class="nav-label">Events</span></button>
+  
   <button class="nav-item" id="nav-essen" onclick="switchTab('essen')"><i class="ti ti-tools-kitchen-2"></i><span class="nav-label">Essen</span></button>
   <button class="nav-item" id="nav-mehr" onclick="switchTab('mehr')"><i class="ti ti-dots"></i><span class="nav-label">Mehr</span></button>
 </nav>
@@ -700,16 +709,16 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">Wertstoffhof Ellert</div>
-    <div class="modal-sub"><i class="ti ti-map-pin" style="font-size:13px;margin-right:4px"></i>An der B29, Ausfahrt Mögglingen-Ost</div>
-    <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px">Sommer (15. März – 31. Oktober)</div>
-    <div class="wsh-detail-row"><span style="font-size:13px;font-weight:500">Mo – Fr</span><span style="font-size:13px;color:var(--text2)">07:30 – 18:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:13px;font-weight:500">Samstag</span><span style="font-size:13px;color:var(--text2)">08:00 – 13:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:13px;font-weight:500">Sonntag</span><span style="font-size:13px;color:var(--bad)">Geschlossen</span></div>
-    <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin:14px 0 10px">Winter (1. Nov – 14. März)</div>
-    <div class="wsh-detail-row"><span style="font-size:13px;font-weight:500">Mo – Fr</span><span style="font-size:13px;color:var(--text2)">07:30 – 17:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:13px;font-weight:500">Samstag</span><span style="font-size:13px;color:var(--text2)">08:00 – 13:00 Uhr</span></div>
-    <div class="wsh-detail-row"><span style="font-size:13px;font-weight:500">Sonntag</span><span style="font-size:13px;color:var(--bad)">Geschlossen</span></div>
-    <a href="https://maps.google.com/?q=Wertstoffhof+Ellert+Mögglingen" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid var(--border2);border-radius:14px;padding:12px;font-size:14px;font-weight:500;color:var(--text);margin-top:16px">
+    <div class="modal-sub"><i class="ti ti-map-pin" style="font-size:14.5px;margin-right:4px"></i>An der B29, Ausfahrt Mögglingen-Ost</div>
+    <div style="font-size:13px;font-weight:600;color:var(--text3);margin-bottom:10px">Sommer (15. März – 31. Oktober)</div>
+    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Mo – Fr</span><span style="font-size:14.5px;color:var(--text2)">07:30 – 18:00 Uhr</span></div>
+    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Samstag</span><span style="font-size:14.5px;color:var(--text2)">08:00 – 13:00 Uhr</span></div>
+    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Sonntag</span><span style="font-size:14.5px;color:var(--bad)">Geschlossen</span></div>
+    <div style="font-size:13px;font-weight:600;color:var(--text3);margin:14px 0 10px">Winter (1. Nov – 14. März)</div>
+    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Mo – Fr</span><span style="font-size:14.5px;color:var(--text2)">07:30 – 17:00 Uhr</span></div>
+    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Samstag</span><span style="font-size:14.5px;color:var(--text2)">08:00 – 13:00 Uhr</span></div>
+    <div class="wsh-detail-row"><span style="font-size:14.5px;font-weight:500">Sonntag</span><span style="font-size:14.5px;color:var(--bad)">Geschlossen</span></div>
+    <a href="https://maps.google.com/?q=Wertstoffhof+Ellert+Mögglingen" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid var(--border2);border-radius:var(--r);padding:12px;font-size:16px;font-weight:500;color:var(--text);margin-top:16px">
       <i class="ti ti-map-2"></i>In Google Maps öffnen
     </a>
   </div>
@@ -750,13 +759,13 @@ function lsGet(key,fallback){try{const v=localStorage.getItem(key);return v!==nu
 function storageSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}dbSet(key,value);}
 
 let pickups     = lsGet('pickups',[]);
-let settings    = lsGet('settings',{reminderDays:2,reminderTime:'08:00',notificationsEnabled:false});
+let settings    = lsGet('settings',{reminderDays:1,reminderTime:'18:00',notificationsEnabled:false});
 let hiddenTypes = lsGet('hiddenTypes',[]);
 let checkedIds  = lsGet('checkedIds',[]);
 let activeFuel  = 'e5';
 let activeFilter= 'alle';
 let activeTab   = 'home';
-let isDark      = localStorage.getItem('theme')==='dark';
+let isDark      = (localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark';
 let spritCache  = null;
 let weatherData = null;
 let activeEventFilter = 'alle';
@@ -777,7 +786,7 @@ const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // Worker-Secret VAPID_PRIVATE passen — beide gehören zum selben Schlüsselpaar.
 const VAPID_PUBLIC = 'BKPZsH7SysrsrHTabzsGeHT6-IdGXRr4mhIhRxTzzEw1Dx6hZZeYhapRSAEAuktjLo8yktuVNl8gQC2gVdhzxL0';
 
-const TAB_TITLES={home:'Start',muell:'Abfall',sprit:'Spritpreise',bus:'Bus & Bahn',events:'Events',essen:'Essen & Trinken',mehr:'Mehr'};
+const TAB_TITLES={home:'Start',muell:'Müllkalender',sprit:'Tanken',bus:'Bus & Bahn',events:'Events',essen:'Essen & Trinken',mehr:'Mehr'};
 
 const BUS_STATIONS=[
   {key:'bahnhof',       name:'Mögglingen Bahnhof',     type:'train'},
@@ -817,12 +826,12 @@ async function loadFromDB(){
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',isDark?'dark':'light');
   document.getElementById('theme-icon').className=isDark?'ti ti-moon':'ti ti-sun';
-  document.querySelector('meta[name="theme-color"]').content=isDark?'#15130F':'#F6F4EE';
+  document.querySelector('meta[name="theme-color"]').content=isDark?'#0C0E10':'#F3F4F6';
 }
 function toggleTheme(){isDark=!isDark;try{localStorage.setItem('theme',isDark?'dark':'light');}catch(e){}applyTheme();renderHome();renderMuell();}
 
 function switchTab(tab){
-  activeTab=tab;
+  activeTab=tab;document.body.dataset.tab=tab;window.scrollTo(0,0);
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   const newView=document.getElementById('view-'+tab);
   newView.classList.add('active');
@@ -830,12 +839,13 @@ function switchTab(tab){
   setTimeout(()=>newView.classList.remove('anim-view'),300);
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   const ni=document.getElementById('nav-'+tab);if(ni)ni.classList.add('active');
-  document.getElementById('header-title').innerHTML=tab==='home'?`<span id="greeting-text" class="greeting-text">${GREETINGS[greetIdx]}</span>`:TAB_TITLES[tab]||'';
+  document.getElementById('header-title').textContent=tab==='home'?'':TAB_TITLES[tab]||'';
+  document.querySelectorAll('.nav-item').forEach(n=>n.id==='nav-'+tab?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
   if(navigator.vibrate)navigator.vibrate(8);
   if(tab==='home'){renderHome();stopAutoRefresh();}
   if(tab==='muell'){renderMuell();}
   if(tab==='sprit'){loadSprit();}
-  if(tab==='bus'){loadFavoriteOnOpen();renderStationTabs();loadDepartures(true);startAutoRefresh();}
+  if(tab==='bus'){if(!isMoegglingen()&&!busModeGewaehlt){busModeGewaehlt=true;document.getElementById('con-from').value=goaAddress.kommuneLabel;setBusMode('con');}loadFavoriteOnOpen();renderStationTabs();loadDepartures(true);startAutoRefresh();}
   if(tab==='events'){renderEventsList();}
   if(tab==='essen'){loadGastro(false);}
   if(tab==='mehr'){renderVisibilitySettings();}
@@ -855,6 +865,8 @@ function checkOnboarding(){
   const hasFuture=pickups.some(p=>daysUntil(p.date)>=0);
   const onAllowedTab=['home','muell'].includes(activeTab);
   banner.classList.toggle('hidden',hasFuture||!onAllowedTab);
+  placeGoaForm();
+  const nb=document.getElementById('notif-banner');if(nb)nb.style.display=hasFuture?'':'none';
 }
 async function loadWeather(){
   const wrap=document.getElementById('weather-hero-wrap');
@@ -873,57 +885,16 @@ async function loadWeather(){
     renderWeatherHero(data);
     renderWeekRow(data);
   }catch(e){
-    wrap.innerHTML=`<div style="margin:14px 16px;padding:16px;background:var(--bg2);border-radius:20px;border:1px solid var(--border);cursor:pointer" onclick="loadWeather()">
-      <div style="font-size:13px;color:var(--text3);text-align:center;margin-bottom:6px">Wetter nicht verfügbar · Antippen zum Laden</div>
-      <div style="font-size:11px;color:var(--text3);text-align:center;opacity:0.6">${e.message}</div>
+    wrap.innerHTML=`<div style="margin:14px 16px;padding:16px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);cursor:pointer" onclick="loadWeather()">
+      <div style="font-size:14.5px;color:var(--text3);text-align:center;margin-bottom:6px">Wetter nicht verfügbar · Antippen zum Laden</div>
+      <div style="font-size:13px;color:var(--text3);text-align:center;opacity:0.6">${e.message}</div>
     </div>`;
   }
 }
 
 function renderWeatherHero(data){
-  const cur=data.current,day=data.daily;
-  const temp=Math.round(cur.temperature_2m);
-  const max=Math.round(day.temperature_2m_max[0]);
-  const min=Math.round(day.temperature_2m_min[0]);
-  const code=cur.weathercode;
-  const {desc,icon,animClass}=wCode(code);
-  const wind=Math.round(cur.windspeed_10m);
-  const sunrise=new Date(day.sunrise[0]);
-  const sunset=new Date(day.sunset[0]);
-  const now=new Date();
-  const totalDayMs=sunset-sunrise;
-  const elapsedMs=Math.max(0,Math.min(now-sunrise,totalDayMs));
-  const sunPos=Math.round((elapsedMs/totalDayMs)*100);
-  const srTime=sunrise.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  const ssTime=sunset.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  const dayHours=Math.round(totalDayMs/3600000);
-  document.getElementById('weather-hero-wrap').innerHTML=`
-  <div class="weather-hero anim-card" style="animation-delay:0.05s">
-    <div class="wh-top">
-      <div><div class="wh-temp" id="anim-temp">—<sup>°</sup></div></div>
-      <div class="wh-right">
-        <span class="wh-icon ${animClass}"><i class="ti ${icon}" style="font-size:34px;color:var(--hero-muted)"></i></span>
-        <div class="wh-desc">${desc}</div>
-        <div class="wh-range">↑${max}° · ↓${min}° · ${wind} km/h</div>
-      </div>
-    </div>
-    <div class="sun-bar">
-      <div class="sun-time"><i class="ti ti-sunrise" style="font-size:10px"></i> ${srTime}</div>
-      <div class="sun-track">
-        <div class="sun-track-fill" id="sun-fill" style="width:0%"></div>
-        <div class="sun-dot" id="sun-dot" style="left:0%"></div>
-      </div>
-      <div class="sun-time">${ssTime} <i class="ti ti-sunset" style="font-size:10px"></i></div>
-    </div>
-    <div style="font-size:10px;color:var(--hero-dim);margin-top:6px;text-align:center">${dayHours}h Tageslicht heute</div>
-  </div>`;
-  animateTemp(temp);
-  setTimeout(()=>{
-    const fill=document.getElementById('sun-fill');
-    const dot=document.getElementById('sun-dot');
-    if(fill)fill.style.width=sunPos+'%';
-    if(dot)dot.style.left=sunPos+'%';
-  },300);
+  document.getElementById('weather-hero-wrap').innerHTML='';
+  renderScene();
 }
 
 function animateTemp(target){
@@ -959,7 +930,7 @@ function renderWeekRow(data){
 
 function wCode(code){
   if(code===0)return{desc:'Sonnig',icon:'ti-sun',animClass:'weather-icon-sun'};
-  if(code<=2)return{desc:'Überwiegend klar',icon:'ti-cloud-sun',animClass:'weather-icon-cloud'};
+  if(code<=2)return{desc:'Überwiegend klar',icon:'ti-sun-low',animClass:'weather-icon-cloud'};
   if(code<=3)return{desc:'Bewölkt',icon:'ti-cloud',animClass:'weather-icon-cloud'};
   if(code<=48)return{desc:'Neblig',icon:'ti-mist',animClass:''};
   if(code<=57)return{desc:'Nieselregen',icon:'ti-cloud-drizzle',animClass:'weather-icon-rain'};
@@ -998,36 +969,14 @@ function renderHome(){
 }
 
 function renderHomePickups(){
-  const upcoming=pickups.filter(p=>!hiddenTypes.includes(p.type)&&daysUntil(p.date)>=0);
-  const labelEl=document.getElementById('home-muell-label');
-  const cardEl=document.getElementById('home-muell-card');
-  const bodyEl=document.getElementById('home-muell-body');
-  if(!labelEl)return;
-  if(!upcoming.length){labelEl.style.display='none';cardEl.style.display='none';return;}
-  labelEl.style.display='block';cardEl.style.display='block';
-  const byDate={};
-  upcoming.forEach(p=>{(byDate[p.date]=byDate[p.date]||[]).push(p);});
-  const nextDates=Object.keys(byDate).sort().slice(0,2);
-  bodyEl.innerHTML=nextDates.map(date=>{
-    return byDate[date].map(p=>{
-      const t=TYPES[p.type]||TYPES.sonstiges;
-      const days=daysUntil(date);
-      const {text,urgent}=countdownText(days);
-      const isChecked=checkedIds.includes(p.id);
-      return `<div class="muell-row ${isChecked?'done':''}">
-        <div class="muell-stripe" style="background:${t.color}"></div>
-        <div class="muell-info">
-          <div class="muell-name">${escHtml(pickupLabel(p))}</div>
-          <div class="muell-sub">${fmtDateShort(date)} · ${p.note?escHtml(p.note):t.kuerzel}</div>
-        </div>
-        <div class="muell-countdown ${urgent?'urgent':''}">${text}</div>
-        <button class="check-btn ${isChecked?'checked':''}" onclick="toggleCheckHome(${p.id},event)" aria-label="Abhaken">
-          <i class="ti ti-check"></i>
-        </button>
-      </div>`;
-    }).join('');
-  }).join('');
+  renderScene();
+  const cardEl=document.getElementById('home-muell-card'),bodyEl=document.getElementById('home-muell-body');
+  if(!cardEl)return;
+  const rest=nextPickupDays().slice(1,4);
+  cardEl.style.display=nextPickupDays().length?'block':'none';
+  bodyEl.innerHTML=rest.map(t=>`<div class="pickup-row"><span class="minis">${t.items.slice(0,2).map(p=>miniSvg(p.type)).join('')}</span><div class="pickup-info"><div class="pickup-type">${escHtml(undListe(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz)))}</div></div><div class="wann">${new Date(t.date+'T12:00:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:t.items.length>1?'numeric':'long'}).replace('.,',',')}</div></div>`).join('');
 }
+function tagHtml(d,leer){const x=new Date(d+'T12:00:00');return `<div class="tag${leer?' leer':''}">${x.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}<b>${x.getDate()}.</b></div>`;}
 
 function toggleCheckHome(id,event){
   event.stopPropagation();
@@ -1075,23 +1024,22 @@ function renderMuell(){
   const types=[...new Set(pickups.map(p=>p.type))];
   document.getElementById('filter-bar').innerHTML=
     `<button class="chip ${activeFilter==='alle'?'active':''}" onclick="setFilter('alle')">Alle</button>`+
-    types.map(t=>{const d=TYPES[t]||TYPES.sonstiges;return`<button class="chip ${activeFilter===t?'active':''}" onclick="setFilter('${t}')">${d.kuerzel}</button>`;}).join('');
+    types.map(t=>{const d=TYPES[t]||TYPES.sonstiges;return`<button class="chip ${activeFilter===t?'active':''}" aria-pressed="${activeFilter===t}" onclick="setFilter('${t}')">${(TONNE[t]||TONNE.sonstiges).kurz}</button>`;}).join('');
   const soon=visible.filter(p=>daysUntil(p.date)>=0&&daysUntil(p.date)<=7).length;
   const total=visible.filter(p=>daysUntil(p.date)>=0).length;
   const done=visible.filter(p=>daysUntil(p.date)<0).length;
-  document.getElementById('muell-stats').innerHTML=pickups.length?
-    `<div class="card" style="margin:0 16px 4px"><div class="stats-row"><div class="stat-box"><div class="stat-num">${soon}</div><div class="stat-lbl">Nächste 7 Tage</div></div><div class="stat-box"><div class="stat-num">${total}</div><div class="stat-lbl">Ausstehend</div></div><div class="stat-box"><div class="stat-num">${done}</div><div class="stat-lbl">Erledigt</div></div></div></div>`:'';
+  document.getElementById('muell-stats').innerHTML=total?renderZeitleiste():'';
   document.getElementById('muell-share').innerHTML=total?
-    `<div style="margin:8px 16px 0"><button class="btn-secondary" onclick="shareTermine()"><i class="ti ti-send"></i>Termine an Nachbarn schicken</button></div>`:'';
+    `<div style="padding:0 12px"><button class="btn-secondary" onclick="shareTermine()"><i class="ti ti-send"></i>Termine an Nachbarn schicken</button></div>`:'';
   const upEl=document.getElementById('muell-upcoming');
   if(!upcoming.length){
-    upEl.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i><p>Keine Termine.<br>Unter „Mehr" hinzufügen.</p></div>';
+    upEl.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i><p>Keine Termine.<br>Wähle auf der Startseite deine Straße.</p></div>';
   } else {
     const byMonth={};upcoming.forEach(p=>{const m=getMonthKey(p.date);(byMonth[m]=byMonth[m]||[]).push(p);});
     upEl.innerHTML=Object.entries(byMonth).map(([month,items],mi)=>
       `<div class="month-label">${month}</div>
        <div class="card" style="margin:0 16px;overflow:hidden">
-         ${items.map((p,i)=>renderPickupRow(p,false,mi*20+i)).join('')}
+         ${items.map((p,i)=>renderPickupRow(p,false,mi*20+i,i>0&&items[i-1].date===p.date)).join('')}
        </div>`
     ).join('<div style="height:8px"></div>');
   }
@@ -1115,26 +1063,21 @@ async function shareTermine(){
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
 }
 
-function renderPickupRow(p,isPast,idx){
-  const t=TYPES[p.type]||TYPES.sonstiges;
-  const days=daysUntil(p.date);
-  const isChecked=checkedIds.includes(p.id);
+function renderPickupRow(p,isPast,idx,gleicherTag){
+  const days=daysUntil(p.date),isChecked=checkedIds.includes(p.id);
   let badge='';
-  if(!isPast){
-    if(days===0)badge=`<span class="badge" style="border-color:var(--accent);color:var(--accent)">Heute</span>`;
-    else if(days===1)badge=`<span class="badge" style="color:var(--text)">Morgen</span>`;
-    else if(days<=3)badge=`<span class="badge">in ${days} d</span>`;
+  if(!isPast&&!gleicherTag){
+    if(days===0)badge='<span class="badge jetzt">Heute</span>';
+    else if(days===1)badge='<span class="badge jetzt">Morgen</span>';
+    else if(days<=6)badge=`<span class="badge">in ${days} Tagen</span>`;
   }
-  const delay=isPast?0:Math.min(idx*30,200);
-  return `<div class="pickup-row ${isPast?'past':''} ${isChecked&&!isPast?'done-row':''}" style="animation:cardIn 0.35s ease ${delay}ms both">
-    <div class="pickup-accent" style="background:${t.color}"></div>
-    <div class="pickup-info">
-      <div class="pickup-type">${escHtml(pickupLabel(p))} <span style="font-size:11px;color:var(--text3);font-weight:400">${t.kuerzel}</span></div>
-      <div class="pickup-date">${fmtDate(p.date)}${p.note?' · '+escHtml(p.note):''}</div>
-    </div>
+  const name=p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz;
+  return `<div class="pickup-row ${isPast?'past':''} ${isChecked&&!isPast?'done-row':''}">
+    ${tagHtml(p.date,gleicherTag)}${miniSvg(p.type)}
+    <div class="pickup-info"><div class="pickup-type">${escHtml(name)}</div>${p.note?`<div class="pickup-date">${escHtml(p.note)}</div>`:''}${isPast?`<div class="pickup-date">${getMonthKey(p.date)}</div>`:''}</div>
     ${badge}
-    ${!isPast?`<button class="check-btn ${isChecked?'checked':''}" onclick="toggleCheck(${p.id})" aria-label="Abhaken"><i class="ti ti-check"></i></button>`:''}
-    <button class="delete-btn" onclick="deletePickup(${p.id})" aria-label="Löschen"><i class="ti ti-x"></i></button>
+    ${!isPast&&days<=6&&!(TYPES[p.type]||{}).noReminder?`<button class="check-btn ${isChecked?'checked':''}" onclick="toggleCheck(${p.id})" aria-pressed="${isChecked}" aria-label="${escHtml(name)} rausgestellt"><i class="ti ti-check"></i></button>`:''}
+    ${p.source!=='goa'?`<button class="delete-btn" onclick="deletePickup(${p.id})" aria-label="${escHtml(name)} löschen"><i class="ti ti-x"></i></button>`:''}
   </div>`;
 }
 
@@ -1176,6 +1119,7 @@ async function loadGoaHnr(kommune,strasse,preselect){
   const loadBtn=document.getElementById('goa-load-btn');
   const data=await goaJSON(`/hnr?kommune=${encodeURIComponent(kommune)}&strasse=${encodeURIComponent(strasse)}`);
   const hnr=data.hnr||[];
+  if(hnr.length===1&&!preselect)preselect=hnr[0].value;
   if(hnr.length){
     fillGoaSelect(hnrSel,hnr,'Hausnummer wählen…');
     hnrRow.style.display='block';
@@ -1259,7 +1203,7 @@ async function loadTermineFromAPI(){
     loadWeather();
     spritCache=null;loadSpritPreview();
     showToast(added===0?'Termine sind aktuell':`Termine aktualisiert (${added} neu)`);
-    switchTab('muell');
+    switchTab('home');
   }catch(e){
     showToast('Fehler: '+(e.message||'Laden fehlgeschlagen'));
   }finally{
@@ -1405,7 +1349,7 @@ function renderGoaSavedHint(){
     const adr=`${goaAddress.strasseLabel}${goaAddress.hnrLabel?' '+goaAddress.hnrLabel:''}, ${goaAddress.kommuneLabel}`;
     const sync=lsGet('goaSync',null);
     const stand=(sync&&sync.ts)?` · Stand ${new Date(sync.ts).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}, Quelle: GOA`:'';
-    el.innerHTML=`<i class="ti ti-map-pin" style="font-size:12px;margin-right:4px;vertical-align:-1px"></i>Gespeichert: ${escHtml(adr)}${stand}`;
+    el.innerHTML=`<i class="ti ti-map-pin" style="font-size:14.5px;margin-right:4px;vertical-align:-1px"></i>Gespeichert: ${escHtml(adr)}${stand}`;
     el.style.display='block';
   } else { el.style.display='none'; }
 }
@@ -1436,7 +1380,7 @@ function isMoegglingen(){
 // Aktualisiert alle ortsabhängigen UI-Elemente (Header, Schnellzugriff, WSH-Karte, Bus-Hinweis).
 function updateLocationUI(){
   const sub=document.getElementById('header-location');
-  if(sub)sub.textContent=(goaAddress&&goaAddress.kommuneLabel)?`${goaAddress.kommuneLabel} · Ostalb`:'Community Ostalb';
+  if(sub){const o=goaAddress&&goaAddress.kommuneLabel;sub.textContent=o||'Ort wählen';}
   const g=document.getElementById('ql-gemeinde'),gs=document.getElementById('ql-gemeinde-sub');
   if(g&&gs){
     if(goaAddress&&goaAddress.kommuneLabel){
@@ -1465,7 +1409,6 @@ async function initGoaAddress(){
       }
       renderGoaSavedHint();
     } else {
-      sel.value='1338';
       onGoaKommuneChange();
     }
   }catch(e){
@@ -1591,7 +1534,7 @@ async function loadSprit(){
     renderSpritList(stations);
   }catch(e){
     wrap.innerHTML=`<div style="margin:16px">
-      <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:14px;font-size:13px;color:var(--bad);margin-bottom:8px">
+      <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad);margin-bottom:8px">
         <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
       </div>
       <button class="btn-secondary" onclick="spritCache=null;loadSprit()"><i class="ti ti-refresh"></i>Nochmal versuchen</button>
@@ -1625,17 +1568,17 @@ function renderSpritPreviewHome(stations){
   if(label)label.textContent=activeFuel==='e5'?'Super E5':activeFuel==='e10'?'Super E10':'Diesel';
   if(meta){
     const src=spritGpsCoords?'Dein Standort':((goaAddress&&goaAddress.kommuneLabel)?goaAddress.kommuneLabel:'Mögglingen');
-    meta.innerHTML=`<i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;vertical-align:-1px"></i>${src}`;
+    meta.innerHTML=`<i class="ti ti-map-pin" style="font-size:13px;margin-right:3px;vertical-align:-1px"></i>${src}`;
   }
   if(!stations.length){
-    body.innerHTML='<div style="padding:14px 16px;font-size:13px;color:var(--text3)">Keine Preise verfügbar</div>';
+    body.innerHTML='<div style="padding:14px 16px;font-size:14.5px;color:var(--text3)">Keine Preise verfügbar</div>';
     return;
   }
   body.innerHTML=stations.map((s,i)=>{
     const price=s[activeFuel];
     if(!price)return'';
-    const priceStr=price.toFixed(3);
-    const dist=s.dist<1?Math.round(s.dist*1000)+'m':s.dist.toFixed(1)+'km';
+    const priceStr=price.toFixed(3).replace('.',',');
+    const dist=s.dist<1?Math.round(s.dist*1000)+' m':s.dist.toFixed(1).replace('.',',')+' km';
     const ort=s.place||s.ort||s.city||'';
     const rankBg=i===0?'var(--accent)':'var(--bg3)';
     const rankC=i===0?'var(--hero-text)':'var(--text3)';
@@ -1646,8 +1589,8 @@ function renderSpritPreviewHome(stations){
         <div class="pickup-date">${ort?escHtml(ort)+' · ':''}${dist}${!s.isOpen?' · geschlossen':''}</div>
       </div>
       <div style="text-align:right;flex-shrink:0;display:flex;align-items:center;gap:6px">
-        <div class="sprit-price-big" style="color:${i===0?'var(--accent)':'var(--text)'}">${priceStr.slice(0,-1)}<sup style="font-size:11px">${priceStr.slice(-1)}</sup></div>
-        <i class="ti ti-navigation" style="font-size:14px;color:var(--text3)"></i>
+        <div class="sprit-price-big" style="color:${i===0?'var(--accent)':'var(--text)'}">${priceStr.slice(0,-1)}<sup style="font-size:13px">${priceStr.slice(-1)}</sup></div>
+        <i class="ti ti-navigation" style="font-size:16px;color:var(--text3)"></i>
       </div>
     </div>`;
   }).join('');
@@ -1668,10 +1611,10 @@ function renderSpritList(stations){
   spritTabStations=valid;
   if(!valid.length){
     wrap.innerHTML=`<div style="padding:20px 16px">
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:20px;text-align:center">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-align:center">
         <i class="ti ti-gas-station" style="font-size:28px;color:var(--text3);display:block;margin-bottom:10px"></i>
-        <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px">Keine Preise verfügbar</div>
-        <div style="font-size:13px;color:var(--text3);line-height:1.6">Tankerkönig liefert aktuell keine Daten.</div>
+        <div style="font-size:16px;font-weight:500;color:var(--text);margin-bottom:4px">Keine Preise verfügbar</div>
+        <div style="font-size:14.5px;color:var(--text3);line-height:1.6">Tankerkönig liefert aktuell keine Daten.</div>
         <button class="btn-secondary" onclick="spritCache=null;loadSprit()" style="margin-top:12px;width:auto;padding:8px 16px">
           <i class="ti ti-refresh"></i> Nochmal versuchen
         </button>
@@ -1681,10 +1624,10 @@ function renderSpritList(stations){
   }
   const src=spritGpsCoords?'Dein Standort':((goaAddress&&goaAddress.kommuneLabel)?goaAddress.kommuneLabel:'Mögglingen');
   document.getElementById('sprit-updated').textContent=`${src} · Aktualisiert ${new Date((!spritGpsCoords&&spritCache&&spritCache.ts)||Date.now()).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr · Tankerkönig`;
-  wrap.innerHTML=`<div class="card" style="margin:0 16px;overflow:hidden">
+  wrap.innerHTML=`<div class="card tafel">
     ${valid.slice(0,8).map((s,i)=>{
-      const price=s[activeFuel],priceStr=price.toFixed(3);
-      const dist=s.dist<1?Math.round(s.dist*1000)+'m':s.dist.toFixed(1)+'km';
+      const price=s[activeFuel],priceStr=price.toFixed(3).replace('.',',');
+      const dist=s.dist<1?Math.round(s.dist*1000)+' m':s.dist.toFixed(1).replace('.',',')+' km';
       const ort=s.place||s.ort||s.city||'';
       const rankBg=i===0?'var(--accent)':'var(--bg3)',rankC=i===0?'var(--hero-text)':'var(--text3)';
       return `<div class="pickup-row ${!s.isOpen?'past':''}" style="animation:cardIn 0.35s ease ${i*40}ms both;padding-left:16px;cursor:pointer" onclick="openStationMaps(spritTabStations[${i}])">
@@ -1694,8 +1637,8 @@ function renderSpritList(stations){
           <div class="pickup-date">${ort?escHtml(ort)+' · ':''}${dist}${!s.isOpen?' · geschlossen':''}</div>
         </div>
         <div style="text-align:right;flex-shrink:0;display:flex;align-items:center;gap:6px">
-          <div class="sprit-price-big" style="color:${i===0?'var(--accent)':'var(--text)'}">${priceStr.slice(0,-1)}<sup style="font-size:11px">${priceStr.slice(-1)}</sup></div>
-          <i class="ti ti-navigation" style="font-size:14px;color:var(--text3)"></i>
+          <div class="sprit-price-big" style="color:${i===0?'var(--accent)':'var(--text)'}">${priceStr.slice(0,-1)}<sup style="font-size:13px">${priceStr.slice(-1)}</sup></div>
+          <i class="ti ti-navigation" style="font-size:16px;color:var(--text3)"></i>
         </div>
       </div>`;
     }).join('')}
@@ -1708,13 +1651,13 @@ function parseICS(text){
   const added=mergeTermineArray(events,{replace:false});
   showToast(`${added} Termine importiert`);switchTab('muell');
 }
-function saveSettings(){settings.reminderDays=parseInt(document.getElementById('reminder-days').value);settings.reminderTime=document.getElementById('reminder-time').value;storageSet('settings',settings);scheduleAllReminders();syncPushData();}
+function saveSettings(){setTimeout(renderErinnern,0);settings.reminderDays=parseInt(document.getElementById('reminder-days').value);settings.reminderTime=document.getElementById('reminder-time').value;storageSet('settings',settings);scheduleAllReminders();syncPushData();}
 function renderVisibilitySettings(){
   document.getElementById('visibility-settings').innerHTML=Object.entries(TYPES).map(([key,t])=>`
     <div class="settings-row">
-      <div class="settings-icon" style="color:${t.color}"><i class="ti ${t.icon}"></i></div>
-      <div class="settings-info"><div class="settings-title">${t.label}</div><div class="settings-desc">${t.kuerzel}</div></div>
-      <label class="toggle"><input type="checkbox" ${!hiddenTypes.includes(key)?'checked':''} onchange="toggleType('${key}',this.checked)"><div class="toggle-track"></div></label>
+      ${miniSvg(key)}
+      <div class="settings-info"><div class="settings-title">${t.label}</div></div>
+      <label class="toggle"><input type="checkbox" aria-label="${t.label} anzeigen" ${!hiddenTypes.includes(key)?'checked':''} onchange="toggleType('${key}',this.checked)"><div class="toggle-track"></div></label>
     </div>`).join('');
 }
 function toggleType(key,visible){if(visible)hiddenTypes=hiddenTypes.filter(t=>t!==key);else if(!hiddenTypes.includes(key))hiddenTypes.push(key);storageSet('hiddenTypes',hiddenTypes);renderMuell();renderHomePickups();}
@@ -1865,7 +1808,7 @@ function applyDirectionFilter(){
     filtered=allDepartures.filter(d=>kw.some(k=>(d.dest||'').toLowerCase().includes(k)));
   }
   if(!filtered.length){
-    document.getElementById('bus-container').innerHTML='<div class="empty-state"><i class="ti ti-map-pin-off"></i><p style="font-size:13px">Keine Abfahrten in diese Richtung</p></div>';
+    document.getElementById('bus-container').innerHTML='<div class="empty-state"><i class="ti ti-map-pin-off"></i><p style="font-size:14.5px">Keine Abfahrten in diese Richtung</p></div>';
     return;
   }
   renderDepartureList(filtered,new Date());
@@ -1894,7 +1837,7 @@ async function loadDepartures(showLoader=true){
     icon.style.transition='transform 0.6s';icon.style.transform='rotate(360deg)';
     setTimeout(()=>{icon.style.transition='';icon.style.transform='';},600);
   }
-  if(showLoader)container.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:13px">Lade Abfahrten…</p></div>';
+  if(showLoader)container.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:14.5px">Lade Abfahrten…</p></div>';
   const stop=BUS_STATIONS[activeBusStation];
   try{
     const dateEl=document.getElementById('bus-date'),timeEl=document.getElementById('bus-time');
@@ -1922,7 +1865,7 @@ async function loadDepartures(showLoader=true){
   }catch(e){
     allDepartures=[];
     if(showLoader)container.innerHTML=`<div style="margin:16px">
-      <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:14px;font-size:13px;color:var(--bad);margin-bottom:12px">
+      <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad);margin-bottom:12px">
         <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
       </div>
       <button class="btn-secondary" onclick="loadDepartures(true)"><i class="ti ti-refresh"></i>Nochmal versuchen</button>
@@ -1960,7 +1903,7 @@ function renderDepartureList(deps,now){
   if(!lines.length){container.innerHTML='<div class="empty-state"><i class="ti ti-bus-off"></i><p>Keine Abfahrten gefunden</p></div>';return;}
   const ts=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   container.innerHTML=`
-    <div style="font-size:11px;color:var(--text3);padding:0 20px 8px">Stand: ${ts} Uhr · EFA-BW · Auto-Refresh alle 60s</div>
+    <div style="font-size:13px;color:var(--text3);padding:0 20px 8px">Stand: ${ts} Uhr · EFA-BW, aktualisiert sich jede Minute</div>
     <div class="card" style="margin:0 16px;overflow:hidden">
       ${lines.map((d,i)=>{
         const dc=d.delayMin>1?'var(--bad)':'var(--ok)';
@@ -1968,14 +1911,14 @@ function renderDepartureList(deps,now){
         const difc=d.diffMin<=0?'var(--ok)':d.diffMin<=5?'var(--warn)':'var(--text2)';
         const dift=d.diffMin<=0?'jetzt':d.diffMin===1?'1 Min':`${d.diffMin} Min`;
         const lc=getBusLineColor(d.line);
-        const plat=d.platform?`<div style="font-size:11px;color:var(--text3)">Gleis ${d.platform}</div>`:'';
+        const plat=d.platform?`<div style="font-size:13px;color:var(--text3)">Gleis ${d.platform}</div>`:'';
         return `<div class="pickup-row" style="animation:cardIn 0.3s ease ${i*30}ms both;padding-left:16px">
-          <div style="width:44px;height:28px;border-radius:8px;background:${lc.bg};color:${lc.text};display:flex;align-items:center;justify-content:center;font-size:${d.line.length>5?'10':'12'}px;font-weight:700;flex-shrink:0">${d.line}</div>
+          <div class="linie" style="background:${lc.bg}">${d.line}</div>
           <div class="pickup-info"><div class="pickup-type">${d.dest}</div>${plat}</div>
           <div style="text-align:right;flex-shrink:0;min-width:58px">
             <div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">${d.hhmm}</div>
-            <div style="font-size:11px;color:${dc}">${dt}</div>
-            <div style="font-size:11px;color:${difc};font-weight:500">in ${dift}</div>
+            <div style="font-size:13px;color:${dc}">${dt}</div>
+            <div style="font-size:13px;color:${difc};font-weight:500">in ${dift}</div>
           </div>
         </div>`;
       }).join('')}
@@ -1983,14 +1926,10 @@ function renderDepartureList(deps,now){
 }
 function getBusLineColor(name){
   const n=(name||'').toUpperCase();
-  if(n.startsWith('RE')||n.startsWith('RB')||n.startsWith('MEX'))return{bg:'rgba(154,100,47,0.14)',text:'#9A642F'};
-  if(n.startsWith('IC')||n.startsWith('EC'))return{bg:'rgba(140,59,46,0.14)',text:'#8C3B2E'};
-  if(n.startsWith('SEV'))return{bg:'rgba(154,107,47,0.16)',text:'#9A6B2F'};
-  if(n.startsWith('S'))return{bg:'rgba(74,107,79,0.16)',text:'#4A6B4F'};
-  const num=parseInt((name||'').replace(/\D/g,''))||0;
-  if(num>=7900&&num<=7999)return{bg:'rgba(154,107,47,0.16)',text:'#9A6B2F'};
-  if(num>=260&&num<=270)return{bg:'rgba(62,90,119,0.14)',text:'#3E5A77'};
-  return{bg:'rgba(107,103,94,0.12)',text:'#6B675E'};
+  if(/^(RE|RB|MEX|IC|EC)/.test(n))return{bg:'#A3281B',text:'#FFFFFF'};
+  if(/^S\d/.test(n))return{bg:'#1F6B3F',text:'#FFFFFF'};
+  if(n.startsWith('SEV'))return{bg:'#7A3F78',text:'#FFFFFF'};
+  return{bg:'#1F5FA8',text:'#FFFFFF'};
 }
 function swapConStops(){
   const from=document.getElementById('con-from');
@@ -2004,7 +1943,7 @@ async function searchConnection(){
   const timeVal=document.getElementById('con-time').value;
   if(!from||!to){showToast('Bitte Start und Ziel eingeben');return;}
   const container=document.getElementById('con-container');
-  container.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:13px">Suche Verbindungen…</p></div>';
+  container.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:14.5px">Suche Verbindungen…</p></div>';
   try{
     let fetchUrl=`${WORKER_URL}/trip?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
     const conNow=busNowParts();
@@ -2016,7 +1955,7 @@ async function searchConnection(){
     if(data.error)throw new Error(data.error);
     renderConnections(data.trips||[],from,to);
   }catch(e){
-    container.innerHTML=`<div style="margin-top:12px;padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:14px;font-size:13px;color:var(--bad)">
+    container.innerHTML=`<div style="margin-top:12px;padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad)">
       <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
     </div>`;
   }
@@ -2039,24 +1978,24 @@ function renderConnections(trips,from,to){
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
             <span style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">${depStr}</span>
-            <i class="ti ti-arrow-right" style="font-size:14px;color:var(--text3)"></i>
+            <i class="ti ti-arrow-right" style="font-size:16px;color:var(--text3)"></i>
             <span style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">${arrStr}</span>
-            <span style="font-size:12px;color:var(--text3);margin-left:4px">${durStr}</span>
+            <span style="font-size:14.5px;color:var(--text3);margin-left:4px">${durStr}</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            ${linesUsed.map(l=>{const lc=getBusLineColor(l);return`<span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:${lc.bg};color:${lc.text}">${l}</span>`;}).join('<i class="ti ti-arrow-right" style="font-size:10px;color:var(--text3)"></i>')}
-            ${changes>0?`<span style="font-size:11px;color:var(--text3)">${changes} Umstieg${changes>1?'e':''}</span>`:'<span style="font-size:11px;color:var(--ok)">Direkt</span>'}
+            ${linesUsed.map(l=>{const lc=getBusLineColor(l);return`<span style="font-size:13px;font-weight:700;padding:2px 7px;border-radius:6px;background:${lc.bg};color:${lc.text}">${l}</span>`;}).join('<i class="ti ti-arrow-right" style="font-size:13px;color:var(--text3)"></i>')}
+            ${changes>0?`<span style="font-size:13px;color:var(--text3)">${changes} Umstieg${changes>1?'e':''}</span>`:'<span style="font-size:13px;color:var(--ok)">Direkt</span>'}
           </div>
           <div id="trip-detail-${i}" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
             ${legs.map(leg=>{
               const ldep=new Date(leg.departure);
               const larr=new Date(leg.arrival);
               const lc=getBusLineColor(leg.line||'');
-              return `<div style="display:flex;gap:8px;margin-bottom:6px;font-size:12px">
-                <div style="width:3px;background:${lc.text||'var(--text3)'};border-radius:2px;flex-shrink:0;margin:2px 0"></div>
+              return `<div style="display:flex;gap:8px;margin-bottom:6px;font-size:14.5px">
+                <div style="width:3px;background:${lc.bg};border-radius:2px;flex-shrink:0;margin:2px 0"></div>
                 <div>
                   <div style="font-weight:500;color:var(--text)">${leg.origin||'—'} <span style="color:var(--text3)">${ldep.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</span></div>
-                  <div style="color:var(--text3);margin:2px 0">${leg.line?`<span style="font-weight:600;color:${lc.text}">${leg.line}</span> Richtung ${leg.direction||'—'}`:'Fußweg'}</div>
+                  <div style="color:var(--text3);margin:2px 0">${leg.line?`<span style="font-weight:600;color:var(--text)">${leg.line}</span> Richtung ${leg.direction||'—'}`:'Fußweg'}</div>
                   <div style="font-weight:500;color:var(--text)">${leg.destination||'—'} <span style="color:var(--text3)">${larr.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</span></div>
                 </div>
               </div>`;
@@ -2104,11 +2043,11 @@ function renderEventsList(){
   const list=document.getElementById('events-list');
   if(!list)return;
   list.innerHTML=`<div style="margin:8px 16px 0">
-    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:30px 22px;text-align:center">
-      <div style="width:54px;height:54px;border-radius:16px;background:var(--accent-tint);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);margin:0 auto 16px"><i class="ti ti-calendar-star"></i></div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:30px 22px;text-align:center">
+      <div style="width:54px;height:54px;border-radius:var(--r);background:var(--accent-tint);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);margin:0 auto 16px"><i class="ti ti-calendar-star"></i></div>
       <div style="font-family:var(--font-display);font-size:20px;font-weight:520;color:var(--text);margin-bottom:6px">Events – in Arbeit</div>
-      <div style="font-size:13px;color:var(--text3);line-height:1.6;max-width:280px;margin:0 auto">Hier entsteht ein kuratierter Veranstaltungskalender für die Region. Wir füllen ihn gerade mit den ersten echten Events.</div>
-      <div style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:7px 14px;border-radius:999px;border:1px solid var(--border2);font-size:12px;font-weight:600;color:var(--text2)"><i class="ti ti-tools" style="font-size:13px"></i>Bald verfügbar</div>
+      <div style="font-size:14.5px;color:var(--text3);line-height:1.6;max-width:280px;margin:0 auto">Hier entsteht ein kuratierter Veranstaltungskalender für die Region. Wir füllen ihn gerade mit den ersten echten Events.</div>
+      <div style="display:inline-flex;align-items:center;gap:6px;margin-top:18px;padding:7px 14px;border-radius:var(--r);border:1px solid var(--border2);font-size:14.5px;font-weight:600;color:var(--text2)"><i class="ti ti-tools" style="font-size:14.5px"></i>Bald verfügbar</div>
     </div>
   </div>`;
 }
@@ -2205,7 +2144,7 @@ async function loadGastro(force){
   const list=document.getElementById('gastro-list');
   if(!list)return;
   if(gastroItems&&!force){renderGastro();return;}
-  list.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:13px">Lade Läden…</p></div>';
+  list.innerHTML='<div class="empty-state"><i class="ti ti-loader-2" style="font-size:28px"></i><p style="font-size:14.5px">Lade Läden…</p></div>';
   try{
     const ctrl=new AbortController();
     const tid=setTimeout(()=>ctrl.abort(),12000);
@@ -2222,7 +2161,7 @@ async function loadGastro(force){
     loadOpeningHoursLib().then(ok=>{if(ok)renderGastro();});
   }catch(e){
     list.innerHTML=`<div style="margin:16px">
-      <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:14px;font-size:13px;color:var(--bad);margin-bottom:8px">
+      <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad);margin-bottom:8px">
         <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
       </div>
       <button class="btn-secondary" onclick="loadGastro(true)"><i class="ti ti-refresh"></i>Nochmal versuchen</button>
@@ -2248,7 +2187,7 @@ function renderGastro(){
   if(srcEl){
     const srcName=gastroGpsCoords?'Dein Standort':((goaAddress&&goaAddress.kommuneLabel)?goaAddress.kommuneLabel:'Mögglingen');
     const stand=gastroUpdated?` · Stand ${new Date(gastroUpdated).toLocaleDateString('de-DE')}`:'';
-    srcEl.innerHTML=`<i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;vertical-align:-1px"></i>${srcName} · ${arr.length} ${arr.length===1?'Eintrag':'Einträge'}${stand}`;
+    srcEl.innerHTML=`<i class="ti ti-map-pin" style="font-size:13px;margin-right:3px;vertical-align:-1px"></i>${srcName} · ${arr.length} ${arr.length===1?'Eintrag':'Einträge'}${stand}`;
   }
   if(!arr.length){
     list.innerHTML=`<div class="empty-state"><i class="ti ti-tools-kitchen-2"></i><p>Keine Läden ${gastroRadiusKm>0?`im Umkreis von ${gastroRadiusKm} km`:'gefunden'}.${gastroRadiusKm>0?'<br>Radius vergrößern oder Filter ändern.':''}</p></div>`;
@@ -2518,7 +2457,7 @@ async function testServerPush(){
   }
 }
 
-async function checkNotifStatus(){
+async function checkNotifStatus(){setTimeout(renderErinnern,0);
   const banner=document.getElementById('notif-banner'),toggle=document.getElementById('toggle-notifs'),status=document.getElementById('notif-status');
   const isIOS=isIOSDevice();
   const standalone=isStandalone();
@@ -2562,22 +2501,120 @@ async function showLocalNotification(title,opts){
 }
 async function testNotification(){
   if(!('Notification' in window)||Notification.permission!=='granted'){showToast('Erst Benachrichtigungen aktivieren');return;}
-  const ok=await showLocalNotification('Hausmüll – Tonne rausstellen',{body:'Test-Erinnerung der Ostalb App.',icon:'icon-192.png'});
+  const ok=await showLocalNotification('Hausmüll – Tonne rausstellen',{body:'Test-Erinnerung der OstalbApp.',icon:'icon-192.png'});
   showToast(ok?'Test gesendet':'Test konnte nicht angezeigt werden');
 }
 
+let busModeGewaehlt=false;
+function ortAendern(){const z=goaAddress?'mehr':'home';switchTab(z);setTimeout(()=>{document.getElementById('goa-form').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('goa-kommune').focus({preventScroll:true});},60);}
 function startGreeting(){
-  setInterval(()=>{
-    if(activeTab!=='home')return;
-    greetIdx=(greetIdx+1)%GREETINGS.length;
-    const el=document.getElementById('greeting-text');
-    if(!el)return;
-    el.style.opacity='0';el.style.transform='translateY(-5px)';el.style.transition='opacity 0.35s ease,transform 0.35s ease';
-    setTimeout(()=>{el.textContent=GREETINGS[greetIdx];el.style.opacity='1';el.style.transform='translateY(0)';},350);
-  },5000);
 }
 
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+
+// Startbild: die Tonnen, die als Nächstes rausmüssen, als 3D-Modelle.
+const MODELL={"rest":{"b":[0.279,0.214,0.753,0.797],"s":1},"bio":{"b":[0.279,0.214,0.753,0.797],"s":1},"papier":{"b":[0.279,0.214,0.753,0.797],"s":1},"garten":{"b":[0.279,0.214,0.753,0.797],"s":1},"gelb":{"b":[0.285,0.297,0.707,0.744],"s":0.98},"baum":{"b":[0.283,0.226,0.732,0.809],"s":1.0},"gruen":{"b":[0.094,0.322,0.828,0.654],"s":0.88},"verein":{"b":[0.19,0.256,0.814,0.723],"s":0.92},"schad":{"b":[0.146,0.277,0.796,0.672],"s":1.0}};
+const TONNE={
+  restmuell:{m:'rest',f:'--t-restmuell',kurz:'Hausmüll'},
+  bio:{m:'bio',f:'--t-bio',kurz:'Bio'},
+  papier:{m:'papier',f:'--t-papier',kurz:'Blaue Tonne'},
+  gelb:{m:'gelb',f:'--t-gelb',kurz:'Gelber Sack'},
+  gartentonne:{m:'garten',f:'--t-gartentonne',kurz:'Gartentonne'},
+  gruenabfuhr:{m:'gruen',f:'--t-gruen',kurz:'Grüngut'},
+  altpapier_verein:{m:'verein',f:'--t-verein',kurz:'Altpapier (Verein)'},
+  christbaum:{m:'baum',f:'--t-christbaum',kurz:'Christbaum'},
+  schadstoff:{m:'schad',f:'--t-schad',kurz:'Schadstoffmobil'},
+  sonstiges:{m:null,f:'--text3',kurz:'Sonstiges'}
+};
+function miniSvg(type){const m=(TONNE[type]||TONNE.sonstiges).m;return `<span class="mini">${m?`<img src="tonnen/${m}-k.webp" alt="" loading="lazy">`:'<i class="ti ti-calendar"></i>'}</span>`;}
+function nextPickupDays(){
+  const by={};
+  pickups.filter(p=>!hiddenTypes.includes(p.type)&&!(TYPES[p.type]||{}).noReminder&&daysUntil(p.date)>=0).forEach(p=>(by[p.date]=by[p.date]||[]).push(p));
+  return Object.keys(by).sort().map(d=>({date:d,days:daysUntil(d),items:by[d]}));
+}
+function undListe(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];}
+function tagWort(d,days){
+  if(days===0)return'Heute';if(days===1)return'Morgen';
+  const x=new Date(d+'T12:00:00');
+  return days<7?x.toLocaleDateString('de-DE',{weekday:'long'}):x.toLocaleDateString('de-DE',{day:'numeric',month:'long'});
+}
+// Plätze auf der Bühne: x in %, y und Bildbreite in 390er-Einheiten
+const PLATZ={1:[[50,34,356]],2:[[31.5,26,362],[71,44,338]],3:[[24,24,300],[78,34,286],[52,62,272]],4:[[21,26,250],[71,26,240],[44,50,240],[87,62,226]]};
+function platzHtml(m,pl,i,n,innen,tag,attr){
+  const d=MODELL[m];if(!d)return'';
+  const f=pl[2]*d.s,H=f*1.25;
+  return `<${tag} class="tonne" ${attr} style="--x:${pl[0]}%;--y:calc(var(--u)*${pl[1]});--f:${f.toFixed(1)};--w:${(f*(d.b[2]-d.b[0])).toFixed(1)};--h:${(H*(d.b[3]-d.b[1])).toFixed(1)};--l:${(-f*d.b[0]).toFixed(1)};--t:${(-H*d.b[1]).toFixed(1)};--z:${20-pl[1]/10|0};--i:${i}"><span class="bild"><img src="tonnen/${m}.webp" alt="" width="720" height="900" draggable="false">${innen}</span></${tag}>`;
+}
+let szeneGezeigt=false;
+function renderScene(){
+  const el=document.getElementById('scene');if(!el)return;
+  const t=nextPickupDays()[0];let titel,sub,bild='',hinweis='';
+  if(t){
+    const it=t.items.filter(p=>(TONNE[p.type]||{}).m),namen=[...new Set(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz))];
+    const alle=t.items.every(p=>checkedIds.includes(p.id));
+    titel=tagWort(t.date,t.days);
+    sub=alle&&t.days<2?'Alles steht draußen':escHtml(undListe(namen))+(t.days===0?', bis 7 Uhr rausstellen':t.days===1?', heute Abend rausstellen':`, in ${t.days} Tagen`);
+    const n=Math.min(it.length,4);
+    bild=it.slice(0,4).map((p,i)=>{const x=TONNE[p.type],on=checkedIds.includes(p.id);
+      return platzHtml(x.m,PLATZ[n][i],i,n,'<span class="hk" aria-hidden="true"><i class="ti ti-check"></i></span>','button',`data-id="${p.id}" aria-pressed="${on}" aria-label="${x.kurz} steht draußen" onclick="tonneTippen(this)"`);}).join('');
+    if(!lsGet('tippGesehen',false))hinweis='<p class="sc-hinweis">Antippen, sobald es draußen steht</p>';
+  }else{
+    titel=goaAddress?'Nichts offen':'Müllabfuhr';
+    sub=goaAddress?'Neue Termine kommen automatisch dazu':'Wähle deine Straße, dann siehst du hier deine Termine';
+    bild=['bio','rest','papier'].map((m,i)=>platzHtml(m,PLATZ[3][i],i,3,'','span','aria-hidden="true"')).join('');
+  }
+  el.classList.toggle('neu',!szeneGezeigt);
+  el.innerHTML=`<div class="sc-text"><h1>${titel}</h1><p>${sub}</p></div><div class="buehne">${bild}</div>${hinweis}`;
+  if(!szeneGezeigt)setTimeout(()=>{szeneGezeigt=true;el.classList.remove('neu');},1500);
+  const w=document.getElementById('kopf-wetter');
+  if(w&&weatherData&&weatherData.current){const c=wCode(weatherData.current.weathercode);w.innerHTML=`<i class="ti ${c.icon}" aria-hidden="true"></i><span>${Math.round(weatherData.current.temperature_2m)}°<span class="nur-ton"> ${c.desc}</span></span>`;}
+  renderErinnern();
+}
+function tonneTippen(btn){
+  const id=+btn.dataset.id,on=btn.getAttribute('aria-pressed')!=='true';
+  btn.setAttribute('aria-pressed',on);
+  checkedIds=on?[...new Set([...checkedIds,id])]:checkedIds.filter(c=>c!==id);
+  storageSet('checkedIds',checkedIds);storageSet('tippGesehen',true);
+  if(navigator.vibrate)navigator.vibrate(on?[10,40,14]:8);
+  renderMuell();
+  const t=nextPickupDays()[0],p=document.querySelector('.sc-text p');
+  if(t&&p&&t.days<2&&t.items.every(x=>checkedIds.includes(x.id)))p.textContent='Alles steht draußen';
+  else showToast(on?'Steht draußen':'Markierung entfernt');
+}
+// Erinnerung direkt auf der Startseite ein- und ausschalten
+function renderErinnern(){
+  const el=document.getElementById('home-erinnern');if(!el)return;
+  const t=nextPickupDays()[0];if(!t){el.innerHTML='';return;}
+  const n=settings.reminderDays,an=('Notification' in window)&&Notification.permission==='granted'&&settings.notificationsEnabled;
+  const d=new Date(t.date+'T12:00:00');d.setDate(d.getDate()-n);
+  const wann=n===0?'Am Abfuhrtag':n===1?'Am Vorabend':n===7?'Eine Woche vorher':`${n} Tage vorher`;
+  const ios=isIOSDevice()&&!isStandalone();
+  const sub=ios?'Dafür zuerst zum Home-Bildschirm hinzufügen':`${d.toLocaleDateString('de-DE',{weekday:'long'})}, ${settings.reminderTime} Uhr`;
+  el.innerHTML=`<button class="pickup-row erinnern" role="switch" aria-checked="${an}" onclick="erinnernTippen()"><span><span class="pickup-type" style="display:block">${n===1&&+settings.reminderTime.slice(0,2)<15?'Am Vortag':wann} erinnern</span><span class="pickup-date" style="display:block">${sub}</span></span><span class="schalter"></span></button>`;
+}
+async function erinnernTippen(){
+  if(isIOSDevice()&&!isStandalone()){switchTab('mehr');const h=document.getElementById('install-hint');h.style.display='block';h.scrollIntoView({block:'center'});return;}
+  if(!('Notification' in window)){showToast('Dieser Browser kann nicht erinnern');return;}
+  if(Notification.permission==='denied'){showToast('Benachrichtigungen sind im Browser gesperrt');return;}
+  const an=Notification.permission==='granted'&&settings.notificationsEnabled;
+  document.getElementById('toggle-notifs').checked=!an;
+  await toggleNotifications(!an);
+  renderErinnern();setTimeout(renderErinnern,600);
+}
+function renderZeitleiste(){
+  const by={};pickups.filter(p=>!hiddenTypes.includes(p.type)&&(activeFilter==='alle'||p.type===activeFilter)).forEach(p=>(by[p.date]=by[p.date]||[]).push(p));
+  const W=['S','M','D','M','D','F','S'];let h='';
+  for(let i=0;i<42;i++){const x=new Date();x.setHours(12,0,0,0);x.setDate(x.getDate()+i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+    h+=`<div${i?'':' class="heute"'}><div class="ka">${(by[k]||[]).slice(0,4).map(p=>`<u style="background:var(${(TONNE[p.type]||TONNE.sonstiges).f})"></u>`).join('')}</div><small>${W[x.getDay()]}</small><b>${x.getDate()}</b></div>`;}
+  return `<div class="card"><div class="zeit" tabindex="0" role="img" aria-label="Übersicht der nächsten sechs Wochen, die Termine stehen einzeln darunter">${h}</div></div>`;
+}
+// Adressauswahl: wer noch keine Termine hat, bekommt sie direkt auf der Startseite.
+function placeGoaForm(){
+  const f=document.getElementById('goa-form'),h=document.getElementById('home-setup'),m=document.getElementById('mehr-goa');
+  if(!f||!h||!m)return;
+  const ziel=(!goaAddress&&!pickups.some(p=>daysUntil(p.date)>=0))?h:m;
+  if(f.parentNode!==ziel)ziel.appendChild(f);
+}
 
 // ── INIT — bleibt IMMER ganz am Ende. Erst hier sind alle const/let initialisiert. ──
 function init(){

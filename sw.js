@@ -1,5 +1,5 @@
-const CACHE_NAME = 'muelltonne-v13';
-const SW_VERSION = 'v13';
+const CACHE_NAME = 'muelltonne-v14';
+const SW_VERSION = 'v14';
 // Worker, der Push-Nachrichten verschickt und die "pending"-Texte vorhält.
 const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // App-Shell: wird beim Install vorgeladen → App startet offline
@@ -14,11 +14,26 @@ const PRECACHE = [
   './fonts.css',
   './tabler-icons.min.css',
   './fonts/tabler-icons.woff2?v3.19.0',
-  './fonts/fraunces-var.woff2',
-  './fonts/instrument-sans-v4-latin_latin-ext-regular.woff2',
-  './fonts/instrument-sans-v4-latin_latin-ext-500.woff2',
-  './fonts/instrument-sans-v4-latin_latin-ext-600.woff2',
-  './fonts/instrument-sans-v4-latin_latin-ext-700.woff2'
+  './app.css',
+  './fonts/host-grotesk.woff2',
+  './tonnen/rest.webp',
+  './tonnen/rest-k.webp',
+  './tonnen/bio.webp',
+  './tonnen/bio-k.webp',
+  './tonnen/papier.webp',
+  './tonnen/papier-k.webp',
+  './tonnen/gelb.webp',
+  './tonnen/gelb-k.webp',
+  './tonnen/garten.webp',
+  './tonnen/garten-k.webp',
+  './tonnen/gruen.webp',
+  './tonnen/gruen-k.webp',
+  './tonnen/verein.webp',
+  './tonnen/verein-k.webp',
+  './tonnen/baum.webp',
+  './tonnen/baum-k.webp',
+  './tonnen/schad.webp',
+  './tonnen/schad-k.webp'
 ];
 // Live-Daten NIEMALS aus dem Cache servieren — veraltete
 // Abfahrtszeiten oder Spritpreise sind schlimmer als eine
@@ -89,7 +104,7 @@ self.addEventListener('fetch', e => {
 // (iOS verlangt zwingend eine sichtbare Notification pro Push).
 self.addEventListener('push', e => {
   e.waitUntil((async () => {
-    let title = 'Ostalb App';
+    let title = 'OstalbApp';
     let body  = 'Erinnerung';
     // 1) Falls doch eine Payload mitkam (Zukunft): direkt nutzen.
     if (e.data) {
@@ -97,7 +112,7 @@ self.addEventListener('push', e => {
       catch (_) {}
     }
     // 2) Sonst: den vorgemerkten Text beim Worker abholen.
-    if (title === 'Ostalb App') {
+    if (title === 'OstalbApp') {
       try {
         const sub = await self.registration.pushManager.getSubscription();
         if (sub) {
