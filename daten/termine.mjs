@@ -29,12 +29,21 @@ const ZM=[
 const KOPF={'User-Agent':'OstalbApp (https://ostalbapp.de, info@ec-syncora.de)','Accept-Language':'de'};
 const warte=s=>new Promise(r=>setTimeout(r,s*1000)),tag=n=>new Date(Date.now()+n*864e5).toLocaleDateString('sv',{timeZone:'Europe/Berlin'});
 const heute=tag(0),ende=tag(100),bald=tag(16);
-async function hole(u){const r=await fetch(u,{headers:KOPF,signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error(r.status+' '+u);return r;}
+async function hole(u,mehr={}){const r=await fetch(u,{headers:{...KOPF,...mehr},signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error(r.status+' '+u);return r;}
 async function seite(u){return parseHTML(await(await hole(u)).text()).document;}
 async function blaettern(u,lies,weiter,pause,max){
-  const o=[];let n=1;
-  while(u&&n<=max){const D=await seite(u),a=lies(D,u);o.push(...a);n++;if(!a.length||a[a.length-1].von>ende)break;const w=weiter(D,u,n);if(!w||w===u)break;u=w;await warte(pause);}
-  if(!o.length)throw new Error('keine Einträge gefunden: '+u);return o;
+  const o=[],kekse={};let n=1,gesehen='',nochmal=0,vorher='';
+  while(u&&n<=max){
+    // Sitzung beibehalten, sonst zeigen manche Kalender beim Blättern wieder Seite 1
+    const r=await hole(u,Object.keys(kekse).length?{Cookie:Object.entries(kekse).map(k=>k.join('=')).join('; '),Referer:vorher}:{});
+    for(const c of r.headers.getSetCookie?.()||[]){const m=c.match(/^([^=;]+)=([^;]*)/);if(m)kekse[m[1]]=m[2];}
+    const D=parseHTML(await r.text()).document,a=lies(D,u),s=JSON.stringify(a.map(x=>[x.t,x.von]));
+    if(s===gesehen){if(nochmal++)break;await warte(pause);continue;}
+    gesehen=s;o.push(...a);n++;if(!a.length||a[a.length-1].von>ende)break;
+    const w=weiter(D,u,n);if(!w||w===u)break;vorher=u;u=w;await warte(pause);
+  }
+  if(!o.length)throw new Error('keine Einträge gefunden: '+u);
+  console.log('  ',new URL(u).hostname,n-1,'Seiten bis',o[o.length-1].von);return o;
 }
 async function aalen(){
   const b='https://www.aalen.de/assets/mandator/aalen/js/events.json',d=Object.values(await(await hole(b)).json()),o=[];
