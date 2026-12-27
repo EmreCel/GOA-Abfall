@@ -17,7 +17,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 a{color:var(--hero);text-decoration:underline;text-underline-offset:2px}
 .back{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--text2);text-decoration:none;margin:32px 0 8px}
 .back:hover{color:var(--text)}
-h1{font-family:var(--font-display);font-size:42px;font-weight:560;letter-spacing:-.035em;line-height:1.05;margin:14px 0 6px}
+h1{font-family:var(--font-display);font-size:clamp(33px,9.6vw,42px);font-weight:560;letter-spacing:-.035em;line-height:1.05;margin:14px 0 6px}
 .sub{font-size:14.5px;color:var(--text3);margin-bottom:32px}
 h2{font-family:var(--font-display);font-size:22px;font-weight:560;letter-spacing:-0.01em;margin:34px 0 10px}
 h3{font-size:14px;font-weight:600;margin:18px 0 6px;color:var(--text)}
@@ -39,6 +39,7 @@ strong{color:var(--text);font-weight:600}
 <div class="box">
   <p style="margin-bottom:4px"><strong>Emre Celik · EC-Syncora</strong></p>
   <p style="margin-bottom:4px">Bahnhofstraße 21/1, 73563 Mögglingen</p>
+  <p style="margin-bottom:4px">Telefon: <a href="tel:+4917682343462">0176 82343462</a></p>
   <p style="margin-bottom:0">E-Mail: <a href="mailto:info@ec-syncora.de">info@ec-syncora.de</a></p>
 </div>
 
@@ -60,7 +61,8 @@ strong{color:var(--text);font-weight:600}
   Browsertyp. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer
   sicheren, funktionsfähigen Bereitstellung). Dabei kann eine Übermittlung in die USA erfolgen.
   GitHub nimmt nach eigenen Angaben am EU-US Data Privacy Framework teil (Art. 45 DSGVO).
-  Auch Ladestationen, Supermärkte und Veranstaltungen lädt die App von dort.
+  Wie lange GitHub diese Protokolle speichert, legt GitHub fest; wir haben darauf keinen Zugriff.
+  Auch Ladestationen, Supermärkte, Veranstaltungen, Baustellen und die Liste der Teilorte lädt die App von dort.
 </p>
 
 <h2>4. Eigene Server-Schnittstellen (Cloudflare Workers)</h2>
@@ -77,6 +79,10 @@ strong{color:var(--text);font-weight:600}
   <strong>Bus &amp; Bahn:</strong> Für Haltestellen und Abfahrten werden die ungefähre Lage der gewählten
   Gemeinde, Ihre Sucheingabe, die gewählte Haltestelle sowie Start, Ziel und Zeit einer Verbindung an
   die Schnittstelle gesendet und ohne Ihre IP-Adresse an die EFA-BW weitergegeben.
+</p>
+<p>
+  <strong>Kraftstoffpreise:</strong> Hierfür wird die ungefähre Lage Ihres gewählten oder gesuchten Ortes
+  an die Schnittstelle gesendet und ohne Ihre IP-Adresse an Tankerkönig weitergegeben.
 </p>
 <p>
   <strong>Reichweitenmessung:</strong> Zur Ermittlung der Nutzung kommt Cloudflare Web Analytics zum
@@ -176,6 +182,16 @@ strong{color:var(--text);font-weight:600}
   <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3)</li>
 </ul>
 <p>Zur Ausübung genügt eine formlose Nachricht an <a href="mailto:info@ec-syncora.de">info@ec-syncora.de</a>.</p>
+
+<div class="box">
+  <p style="margin-bottom:0"><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit wir Daten auf Grundlage
+  eines berechtigten Interesses verarbeiten (Art. 6 Abs. 1 lit. f DSGVO), können Sie dem aus Gründen, die sich
+  aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.</p>
+</div>
+<p>
+  Sie sind nicht verpflichtet, Daten anzugeben. Ohne Ort und Straße kann die App aber keine Abfuhrtermine
+  anzeigen. Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.
+</p>
 
 <h2>10. Beschwerderecht</h2>
 <p>

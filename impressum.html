@@ -17,7 +17,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 a{color:var(--hero);text-decoration:underline;text-underline-offset:2px}
 .back{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--text2);text-decoration:none;margin:32px 0 8px}
 .back:hover{color:var(--text)}
-h1{font-family:var(--font-display);font-size:42px;font-weight:560;letter-spacing:-.035em;line-height:1.05;margin:14px 0 6px}
+h1{font-family:var(--font-display);font-size:clamp(33px,9.6vw,42px);font-weight:560;letter-spacing:-.035em;line-height:1.05;margin:14px 0 6px}
 .sub{font-size:14.5px;color:var(--text3);margin-bottom:32px}
 h2{font-family:var(--font-display);font-size:22px;font-weight:560;letter-spacing:-0.01em;margin:32px 0 10px}
 p{margin-bottom:12px;color:var(--text2)}
@@ -25,6 +25,7 @@ strong{color:var(--text);font-weight:600}
 .box{background:var(--bg2);border:1px solid var(--border);border-radius:22px;padding:20px 22px;margin:14px 0}
 .placeholder{background:rgba(154,107,47,0.10);border:1px solid rgba(154,107,47,0.35);border-radius:8px;padding:2px 8px;font-weight:600;color:#8a5a1f;font-size:14.5px}
 .foot{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);font-size:14.5px;color:var(--text3)}
+ul{margin:0 0 12px 20px;color:var(--text2)}li{margin-bottom:7px}
 </style>
 </head>
 <body>
@@ -41,6 +42,7 @@ strong{color:var(--text);font-weight:600}
 
 <h2>Kontakt</h2>
 <p>
+  Telefon: <a href="tel:+4917682343462">0176 82343462</a><br>
   E-Mail: <a href="mailto:info@ec-syncora.de">info@ec-syncora.de</a>
 </p>
 
@@ -55,18 +57,24 @@ strong{color:var(--text);font-weight:600}
   Emre Celik, Anschrift wie oben.
 </p>
 
-<h2>Hinweis zu Daten Dritter</h2>
+<h2>Kein offizielles Angebot</h2>
 <p>
-  Die in dieser Anwendung angezeigten Abfuhrtermine basieren auf den öffentlich
-  bereitgestellten Kalenderdaten der für den Ostalbkreis zuständigen Abfallwirtschaft (GOA). Wetterdaten stammen von Open-Meteo, Verkehrsdaten von der
-  EFA-BW, Kraftstoffpreise von Tankerkönig (MTS-K), Ladestationen aus dem Ladesäulenregister der
-  Bundesnetzagentur (CC BY 4.0), Baustellen aus dem System BEMaS
-  des Landes Baden-Württemberg und von der Autobahn GmbH über MobiData BW (Datenlizenz Deutschland
-  Namensnennung 2.0), Restaurants, Supermärkte und Teilorte von OpenStreetMap
-  (© OpenStreetMap-Mitwirkende, ODbL). Veranstaltungen stammen aus den öffentlichen Kalendern der
-  Städte und Gemeinden und verlinken jeweils auf die Originalseite. Diese Anwendung ist kein
-  offizielles Angebot der GOA, einer Stadt oder Gemeinde oder einer anderen Behörde.
+  Die OstalbApp ist ein eigenes Angebot von Emre Celik. Sie gehört nicht zur GOA, zum Ostalbkreis,
+  zu OstalbMobil, zu einer Stadt oder Gemeinde oder zu einer anderen Behörde. Verbindlich sind immer
+  die Angaben der jeweiligen Stelle.
 </p>
+
+<h2>Woher die Daten kommen</h2>
+<ul>
+  <li><strong>Abfuhrtermine, Wertstoffhöfe, Abfall-ABC:</strong> öffentliche Angaben der <a href="https://www.goa-online.de" target="_blank" rel="noopener">GOA</a></li>
+  <li><strong>Bus und Bahn:</strong> <a href="https://www.efa-bw.de" target="_blank" rel="noopener">EFA-BW</a></li>
+  <li><strong>Spritpreise:</strong> <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Daten der Markttransparenzstelle für Kraftstoffe, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li>
+  <li><strong>Ladestationen:</strong> <a href="https://www.bundesnetzagentur.de/ladesaeulenregister" target="_blank" rel="noopener">Ladesäulenregister der Bundesnetzagentur</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, zusammengefasst</li>
+  <li><strong>Baustellen:</strong> Land Baden-Württemberg (BEMaS) und Autobahn GmbH über <a href="https://www.mobidata-bw.de/dataset/50231695-8270-4973-ab4d-0699844db6ae" target="_blank" rel="noopener">MobiData BW</a>, <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">Datenlizenz Deutschland Namensnennung 2.0</a>, zusammengefasst</li>
+  <li><strong>Restaurants, Supermärkte, Teilorte:</strong> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a></li>
+  <li><strong>Wetter:</strong> <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></li>
+  <li><strong>Veranstaltungen:</strong> öffentliche Kalender der Städte und Gemeinden, jeder Termin verlinkt auf die Originalseite</li>
+</ul>
 
 <h2>Verbraucherstreitbeilegung</h2>
 <p>
@@ -79,7 +87,8 @@ strong{color:var(--text);font-weight:600}
   Die Inhalte dieser Anwendung wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
   und Aktualität der angezeigten Termine, Preise, Öffnungszeiten und Fahrpläne wird jedoch keine Gewähr übernommen,
   da diese aus externen Quellen stammen. Für Inhalte verlinkter externer Seiten sind ausschließlich
-  deren Betreiber verantwortlich.
+  deren Betreiber verantwortlich. Stimmt etwas nicht oder fehlt eine Quelle, genügt eine kurze Nachricht.
+  Wir prüfen und korrigieren das umgehend.
 </p>
 
 <div class="foot">
