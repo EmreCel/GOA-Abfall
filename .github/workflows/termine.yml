@@ -1,0 +1,24 @@
+name: Veranstaltungen aktualisieren
+on:
+  schedule:
+    - cron: '47 3 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts linkedom@0.18.12 rrule@2.8.1
+      - run: node daten/termine.mjs
+      - name: Speichern, falls sich etwas geändert hat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daten/termine.json
+          git diff --cached --quiet || (git commit -m "Veranstaltungen aktualisiert" && git pull --rebase && git push)
