@@ -61,11 +61,14 @@ export function teilorte(elemente){
   }
   return o.sort((a,b)=>a[0].localeCompare(b[0],'de')||b[4]-a[4]||a[1].localeCompare(b[1],'de'));
 }
+const START=Date.now();
 async function overpass(q,fertig){
   let letzter;
+  // Die Server sind nachts oft kurz überlastet (504): bis zu drei Runden, solange der Lauf unter 8 Minuten ist
+  for(const pause of[0,30,90]){if(pause){if(Date.now()-START>48e4)break;await new Promise(r=>setTimeout(r,pause*1e3));}
   for(const h of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
-    try{const r=await fetch(h,{method:'POST',headers:{...KOPF,'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw new Error(h+' '+r.status);return fertig((await r.json()).elements);}catch(e){letzter=e;}
-  }
+    try{const r=await fetch(h,{method:'POST',signal:AbortSignal.timeout(9e4),headers:{...KOPF,'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw new Error(h+' '+r.status);return fertig((await r.json()).elements);}catch(e){letzter=e;}
+  }}
   throw letzter;
 }
 const KREIS='[out:json][timeout:120];area["name"="Ostalbkreis"]["admin_level"="6"]->.a;rel(area.a)["boundary"="administrative"]["admin_level"="8"];foreach->.g(.g out tags;.g map_to_area->.x;';
@@ -74,6 +77,19 @@ const orteVerzeichnis=()=>overpass(KREIS+ABFRAGE+');',e=>schreiben('daten/verzei
 async function maerkte(){
   return overpass(KREIS+'nwr["shop"="supermarket"](area.a)(area.x);out center tags;);',e=>schreiben('daten/maerkte.json',supermaerkte(e),60));
 }
+// Restaurants, Cafés, Imbisse und Kneipen. Feldnamen wie früher beim Worker ostalb-gastro.
+export function gastro(elemente){
+  const o=[],da=new Set();
+  for(const e of elemente){
+    const t=e.tags||{},c=e.center||e,id=e.type+'/'+e.id;if(!t.name||typeof c.lat!=='number'||da.has(id))continue;da.add(id);
+    const x={id,name:t.name,type:t.amenity,lat:+c.lat.toFixed(6),lon:+c.lon.toFixed(6)};
+    const f={cuisine:t.cuisine,hours:t.opening_hours,phone:t.phone||t['contact:phone'],website:t.website||t['contact:website'],addr:[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' '),city:t['addr:city'],zip:t['addr:postcode']};
+    for(const k in f)if(f[k])x[k]=f[k];
+    o.push(x);
+  }
+  return o;
+}
+const essen=()=>overpass('[out:json][timeout:120];area["name"="Ostalbkreis"]["admin_level"="6"]->.a;nwr["amenity"~"^(restaurant|cafe|fast_food|biergarten|pub|bar|ice_cream)$"](area.a);out center;',e=>schreiben('daten/gastro.json',gastro(e),400));
 async function laden(){
   const s='https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.html';
   const h=await(await fetch(s,{headers:KOPF})).text(),m=h.match(/href="([^"]*Ladesaeulenregister[^"]*\.csv[^"]*)"/);if(!m)throw new Error('CSV-Link nicht gefunden');
@@ -81,5 +97,5 @@ async function laden(){
   schreiben('daten/laden.json',ladestationen(await r.text()),100);
 }
 if(typeof process!=='undefined'&&process.argv[1]&&process.argv[1].endsWith('holen.mjs')){
-  const e=(await Promise.allSettled([maerkte().finally(()=>orte()).finally(()=>orteVerzeichnis()),laden()])).filter(x=>x.status==='rejected');e.forEach(x=>console.error(x.reason));if(e.length)process.exitCode=1;
+  const e=(await Promise.allSettled([maerkte().finally(()=>orte()).finally(()=>orteVerzeichnis()).finally(()=>essen()),laden()])).filter(x=>x.status==='rejected');e.forEach(x=>console.error(x.reason));if(e.length)process.exitCode=1;
 }
