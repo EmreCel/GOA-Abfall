@@ -331,3 +331,12 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 #halt-treffer[hidden],#halt-wahl[hidden],#bus-richtung[hidden]{display:none}
 @media(hover:hover){#halt-treffer button:hover{background:var(--bg3)}}
 @media(min-width:800px){#halt-kopf{padding:0 0 12px}#halt-treffer{margin:-12px 0 18px;max-width:720px}#view-bus .suchfeld{margin:0 0 16px}#view-bus .suchfeld input{height:60px;font-size:18px}}
+/* App installieren */
+.view #android-install-banner,#android-install-banner{display:grid;grid-template-columns:60px 1fr;gap:4px 16px;align-items:center;padding:18px}#android-install-banner.hidden{display:none}#android-install-banner img{border-radius:15px;display:block}
+.inst-tun{grid-column:1/-1;display:flex;gap:6px;margin-top:12px}.inst-tun .onboarding-btn{flex:1;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:17px}.inst-tun .onboarding-btn i{font-size:21px}#android-install-banner .inst-spaeter{min-height:52px;padding:0 18px!important;background:none;border:0;font:500 16px var(--font-ui)!important;color:var(--text2)!important;cursor:pointer}
+#inst-kopf[hidden]{display:none}
+#inst-blatt{width:100%;max-width:480px;margin:auto auto 0;padding:0;border:0;border-radius:28px 28px 0 0;background:var(--bg2);color:var(--text);max-height:92dvh;overflow:auto}#inst-blatt::backdrop{background:rgba(8,10,12,.55)}
+.inst-innen{position:relative;padding:28px 24px calc(28px + env(safe-area-inset-bottom))}.inst-innen>img{border-radius:16px;display:block;margin-bottom:18px}.inst-innen h2{font-size:28px;font-weight:560;letter-spacing:-.03em;line-height:1.1;margin:0 0 8px;text-wrap:balance}.inst-innen p{color:var(--text2);font-size:16.5px;line-height:1.45;margin:0 0 18px}.inst-innen .btn-primary{margin:0 0 18px;text-decoration:none}
+.inst-zu{position:absolute;right:16px;top:16px;width:44px;height:44px;font-size:22px}
+.inst-innen ol{list-style:none;margin:0;padding:0}.inst-innen li{display:flex;align-items:center;gap:16px;min-height:64px;padding:10px 0;border-top:1px solid var(--border);font-size:17px;line-height:1.35}.inst-innen li>i{flex:none;width:44px;height:44px;border-radius:13px;background:var(--bg3);display:grid;place-items:center;font-size:23px}.inst-innen .inst-klein{font-size:15px;color:var(--text3);margin:14px 0 0}
+@media(min-width:800px){#inst-blatt{margin:auto;border-radius:28px}}

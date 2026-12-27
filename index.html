@@ -15,7 +15,12 @@
 <meta property="og:title" content="OstalbApp: Wann wird bei dir der Müll geholt?">
 <meta property="og:description" content="Abfuhrtermine für deine Straße im Ostalbkreis, mit Erinnerung aufs Handy. Kostenlos und ohne Anmeldung.">
 <meta property="og:image" content="https://ostalbapp.de/vorschau.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json" id="mf">
+<script>
+// iPhone und iPad: Manifest ohne start_url. Dann merkt sich das Symbol genau die Adresse, die gerade offen ist, samt #app=...
+if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('mf').href='manifest-ios.json';
+if(location.hash.indexOf('#app=')===0){var c=document.querySelector('link[rel=canonical]');if(c)c.remove();}
+</script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="tabler-icons.min.css">
 <link rel="stylesheet" href="fonts.css">
@@ -282,7 +287,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=18">
+<link rel="stylesheet" href="app.css?v=19">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -295,7 +300,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <div class="header-title" id="header-title"></div>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Dunkles Design einschalten"><i class="ti ti-moon" id="theme-icon"></i></button>
+      <button class="icon-btn" id="inst-kopf" hidden aria-label="App installieren" onclick="handleInstallClick()"><i class="ti ti-download"></i></button><button class="icon-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Dunkles Design einschalten"><i class="ti ti-moon" id="theme-icon"></i></button>
     </div>
   </div>
 </header>
@@ -312,18 +317,14 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 <button id="notif-banner" class="notif-banner hidden" onclick="requestNotifications()">
   <i class="ti ti-bell-ringing"></i><span>Erinnerung einschalten</span>
 </button>
-<!-- Nur Android/Chrome: erscheint automatisch, sobald der Browser beforeinstallprompt
-     feuert. Ein Tipp installiert die App direkt — kein Menü-Suchen mehr nötig. -->
+<!-- Erscheint auf jedem Handy, solange die App nicht installiert ist. -->
 <div id="android-install-banner" class="onboarding-banner hidden">
-  <i class="ti ti-download" style="font-size:22px;color:var(--hero-muted);flex-shrink:0;margin-top:1px"></i>
-  <div style="flex:1">
-    <div class="onboarding-title">App installieren</div>
-    <div class="onboarding-sub">Einmal installieren, dann bleiben Termine gespeichert und Benachrichtigungen funktionieren zuverlässig.</div>
-    <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
-      <button class="onboarding-btn" style="margin-top:0" onclick="triggerAndroidInstall()">Jetzt installieren</button>
-      <button onclick="dismissAndroidInstallBanner()" style="background:transparent;border:none;color:var(--hero-muted);font-size:14.5px;font-weight:600;padding:7px 4px;cursor:pointer;font-family:inherit">Später</button>
-    </div>
+  <img src="icon-192.png" alt="" width="60" height="60">
+  <div>
+    <div class="onboarding-title">Als App aufs Handy</div>
+    <div class="onboarding-sub">Kostenlos, ohne App-Store. Mit Erinnerung an die Tonne.</div>
   </div>
+  <div class="inst-tun"><button class="onboarding-btn" onclick="handleInstallClick()"><i class="ti ti-download" aria-hidden="true"></i>Installieren</button><button class="inst-spaeter" onclick="dismissAndroidInstallBanner()">Später</button></div>
 </div>
 
   <div class="kacheln">
@@ -674,9 +675,9 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <div class="settings-info"><div class="settings-title">Hell oder dunkel</div></div>
       <button class="btn-sm" onclick="toggleTheme()">Wechseln</button>
     </div>
-    <div class="settings-row">
+    <div class="settings-row" id="inst-zeile">
       <div class="settings-icon"><i class="ti ti-device-mobile"></i></div>
-      <div class="settings-info"><div class="settings-title">Zum Homescreen</div><div class="settings-desc">Als PWA installieren</div></div>
+      <div class="settings-info"><div class="settings-title">App installieren</div><div class="settings-desc">Liegt dann auf deinem Startbildschirm</div></div>
       <button class="btn-sm" onclick="handleInstallClick()">Installieren</button>
     </div>
     <div class="settings-row">
@@ -690,10 +691,6 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <div class="ql-icon"><i class="ti ti-building"></i></div>
       <div><div class="ql-label">Rathaus</div><div class="ql-sub" id="ql-gemeinde-sub">Ostalbkreis</div></div>
     </a>
-  </div>
-  <div class="install-hint" id="install-hint">
-    <strong>iPhone/iPad:</strong> Safari → Teilen → „Zum Home-Bildschirm"<br><br>
-    <strong>Android:</strong> Chrome → Menü ⋮ → „App installieren"
   </div>
   <div class="form-section" id="kaffee">
     <h3>Gefällt dir die App?</h3>
@@ -709,6 +706,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 </div>
 
 <footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
+<dialog id="inst-blatt" aria-labelledby="inst-titel"></dialog>
 <nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
   <button class="nav-item" id="nav-muell" onclick="switchTab('muell')"><i class="ti ti-trash"></i><span class="nav-label">Müll</span></button>
@@ -753,6 +751,33 @@ async function dbSet(key,value){try{const db=await openDB();return new Promise((
 async function dbGet(key,fallback){try{const db=await openDB();return new Promise(res=>{const tx=db.transaction(DB_STORE,'readonly');const r=tx.objectStore(DB_STORE).get(key);r.onsuccess=()=>{if(r.result!==undefined)res(JSON.parse(r.result));else{try{const v=localStorage.getItem(key);if(v!==null){dbSet(key,JSON.parse(v));res(JSON.parse(v));return;}}catch(e){}res(fallback);}};r.onerror=()=>res(fallback);});}catch(e){try{const v=localStorage.getItem(key);return v!==null?JSON.parse(v):fallback;}catch(e2){return fallback;}}}
 function lsGet(key,fallback){try{const v=localStorage.getItem(key);return v!==null?JSON.parse(v):fallback;}catch(e){return fallback;}}
 function storageSet(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}dbSet(key,value);}
+
+// Übergabe an die installierte App: steht nur hinter dem # und wird deshalb nie an einen Server geschickt.
+let instWeiter=false;
+function mitgabe(){
+  if(!goaAddress||!goaAddress.kommune)return '';
+  const a=goaAddress,o={a:[a.kommune,a.strasse,a.hnr,a.kommuneLabel,a.strasseLabel,a.hnrLabel],r:[settings.reminderDays,settings.reminderTime],x:hiddenTypes,b:lsGet('busFav',null)};
+  try{o.t=localStorage.getItem('theme');}catch(e){}
+  return '#app='+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+(function mitgabeAnnehmen(){
+  if(location.hash.indexOf('#app=')!==0)return;
+  try{instWeiter=sessionStorage.getItem('instWeiter')==='1';sessionStorage.removeItem('instWeiter');}catch(e){}
+  if(instWeiter)return; // gleich wird installiert: Adresse stehen lassen
+  try{
+    if(!lsGet('goaAddress',null)){
+      const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(5).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),s=v=>v==null?'':String(v).slice(0,80),[kommune,strasse,hnr,kommuneLabel,strasseLabel,hnrLabel]=o.a.map(s);
+      if(/^\d+$/.test(kommune)&&strasse){
+        if(!lsGet('settings',null)&&Array.isArray(o.r)&&/^\d\d:\d\d$/.test(o.r[1]))localStorage.setItem('settings',JSON.stringify({reminderDays:+o.r[0]||0,reminderTime:o.r[1],notificationsEnabled:false}));
+        if(Array.isArray(o.x))localStorage.setItem('hiddenTypes',JSON.stringify(o.x.map(s)));
+        if(o.t==='dark'||o.t==='light')localStorage.setItem('theme',o.t);
+        if(o.b&&/^[a-z]{2}:\d{5}:[\w:-]{1,40}$/.test(o.b.id))localStorage.setItem('busFav',JSON.stringify({id:o.b.id,name:s(o.b.name),ort:s(o.b.ort),zug:!!o.b.zug,fuer:s(o.b.fuer)}));
+        sessionStorage.setItem('neueAdresse',JSON.stringify({kommune,strasse,hnr,kommuneLabel,strasseLabel,hnrLabel}));
+      }
+    }
+  }catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+})();
 
 let pickups     = lsGet('pickups',[]);
 let settings    = lsGet('settings',{reminderDays:1,reminderTime:'18:00',notificationsEnabled:false});
@@ -1621,7 +1646,6 @@ function renderVisibilitySettings(){
 }
 function toggleType(key,visible){if(visible)hiddenTypes=hiddenTypes.filter(t=>t!==key);else if(!hiddenTypes.includes(key))hiddenTypes.push(key);storageSet('hiddenTypes',hiddenTypes);renderMuell();renderHomePickups();}
 function clearAll(){if(!confirm('Wirklich alle Termine löschen?'))return;pickups=[];checkedIds=[];storageSet('goaSync',{ts:Date.now(),v:GOA_DATA_VERSION,paused:true});storageSet('goaDeleted',[]);save();renderMuell();renderHomePickups();checkOnboarding();showToast('Alle Termine gelöscht');}
-function showInstallHint(){const el=document.getElementById('install-hint');el.style.display=el.style.display==='block'?'none':'block';}
 
 // ── PWA: läuft die App installiert (Homescreen) oder im Browser-Tab? ──
 // Plattformübergreifend: matchMedia ist die verlässliche Primärquelle,
@@ -1632,58 +1656,68 @@ function isStandalone(){
       || window.navigator.standalone === true; // iOS-Fallback
 }
 function isIOSDevice(){
-  return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1); // iPad meldet sich als Mac
 }
 
-// ── ANDROID: Ein-Tipp-Installation via beforeinstallprompt ──
-// Chrome/Edge/Samsung Internet feuern dieses Event, WENN der Browser die Seite
-// für installierbar hält (Manifest + SW + HTTPS erfüllt). Wir fangen es ab,
-// unterdrücken den Standard-Mini-Infobalken und zeigen stattdessen unseren
-// eigenen Banner + Button — das eliminiert das "Menü ⋮ suchen"-Problem.
-let deferredInstallPrompt = null;
-const DISMISS_KEY = 'androidInstallDismissedAt';
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const dismissedAt = parseInt(localStorage.getItem(DISMISS_KEY) || '0', 10);
-  const cooldownOver = (Date.now() - dismissedAt) > 7 * 24 * 60 * 60 * 1000; // 7 Tage nicht nerven
-  if (!isStandalone() && cooldownOver) showAndroidInstallBanner();
-});
-window.addEventListener('appinstalled', () => {
-  deferredInstallPrompt = null;
-  hideAndroidInstallBanner();
-  showToast('App installiert ✓');
-});
-function showAndroidInstallBanner(){
-  const b = document.getElementById('android-install-banner');
-  if (b) b.classList.remove('hidden');
+// ── INSTALLIEREN ──
+// Android (Chrome, Edge, Samsung): Der Browser meldet sich mit beforeinstallprompt, dann genügt
+// ein Tipp plus Bestätigung. Apple bietet Websites keine solche Möglichkeit: dort führt eine
+// kurze Anleitung zum Ziel. In Facebook, Instagram & Co. geht beides nicht, deshalb erst raus
+// in den richtigen Browser.
+let deferredInstallPrompt=null,installWarten=null;
+const DISMISS_KEY='androidInstallDismissedAt';
+const istAndroid=()=>/Android/i.test(navigator.userAgent);
+const imAppBrowser=()=>/FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Pinterest|LinkedInApp|GSA\/|; wv\)/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;if(installWarten)installWarten();zeigInstall();});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;try{localStorage.setItem('installiert','1');}catch(e){}zeigInstall();instZu();showToast('Installiert. Du findest die App auf deinem Startbildschirm');});
+function zeigInstall(){
+  const da=isStandalone(),handy=isIOSDevice()||istAndroid(),frei=Date.now()-(+lsGet(DISMISS_KEY,0)||0)>7*864e5;
+  const geht=!da&&(handy||!!deferredInstallPrompt)&&!(lsGet('installiert',0)&&!deferredInstallPrompt);
+  document.getElementById('android-install-banner').classList.toggle('hidden',!geht||!frei);
+  document.getElementById('inst-kopf').hidden=!geht||frei;
+  document.getElementById('inst-zeile').style.display=da?'none':'';
 }
-function hideAndroidInstallBanner(){
-  const b = document.getElementById('android-install-banner');
-  if (b) b.classList.add('hidden');
+function dismissAndroidInstallBanner(){try{localStorage.setItem(DISMISS_KEY,String(Date.now()));}catch(e){}zeigInstall();}
+async function handleInstallClick(){
+  if(!deferredInstallPrompt&&istAndroid()&&!imAppBrowser()){ // Chrome braucht nach dem Laden manchmal einen Moment
+    await new Promise(r=>{installWarten=r;setTimeout(r,1500);});installWarten=null;
+  }
+  if(!deferredInstallPrompt)return instAnleitung();
+  const p=deferredInstallPrompt;deferredInstallPrompt=null; // jedes Ereignis gilt nur einmal
+  try{await p.prompt();const w=await p.userChoice;if(w&&w.outcome==='accepted')showToast('Wird installiert');}catch(e){instAnleitung();}
+  zeigInstall();
 }
-function dismissAndroidInstallBanner(){
-  try{ localStorage.setItem(DISMISS_KEY, String(Date.now())); }catch(e){}
-  hideAndroidInstallBanner();
+function instAnleitung(){
+  // iPhone: Seite einmal mit den Angaben hinter dem # neu laden, damit das Symbol sie mitbekommt
+  if(isIOSDevice()&&!imAppBrowser()&&!instWeiter&&mitgabe()){try{sessionStorage.setItem('instWeiter','1');history.replaceState(null,'',location.pathname+mitgabe());location.reload();return;}catch(e){}}
+  const ua=navigator.userAgent,ios=isIOSDevice(),an=istAndroid(),app=imAppBrowser();
+  const teilen='<i class="ti ti-share-2" aria-hidden="true"></i>',plus='<i class="ti ti-square-plus" aria-hidden="true"></i>',punkte='<i class="ti ti-dots" aria-hidden="true"></i>',hoch='<i class="ti ti-dots-vertical" aria-hidden="true"></i>',ok='<i class="ti ti-check" aria-hidden="true"></i>';
+  let t,vor='',l=[],knopf='';
+  if(app&&(ios||an)){
+    t=ios?'Erst in Safari öffnen':'Erst in Chrome öffnen';
+    vor='Du bist gerade in einer anderen App, zum Beispiel Facebook oder Instagram. Von dort lässt sich nichts installieren.';
+    knopf=`<a class="btn-primary" href="${ios?'x-safari-https://ostalbapp.de/'+mitgabe():'intent://ostalbapp.de/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fostalbapp.de%2F;end'}">${ios?'In Safari öffnen':'In Chrome öffnen'}</a>`;
+    l=[[punkte,`Klappt das nicht: Tippe oben rechts auf die drei Punkte`],[ok,ios?'Wähle „Im externen Browser öffnen“':'Wähle „In Chrome öffnen“ oder „Im externen Browser öffnen“']];
+  }else if(ios){
+    t='So kommt die App auf dein '+(/iPhone/.test(ua)?'iPhone':'iPad');
+    const v=+((ua.match(/Version\/(\d+)/)||[])[1]||0),saf=!/CriOS|FxiOS|EdgiOS|OPT\//.test(ua);
+    vor='Apple erlaubt keine Installation per Knopf. Mit diesen Schritten geht es trotzdem schnell:';
+    l=saf&&v>=26?[[punkte,'Tippe neben der Adresse auf die drei Punkte'],[teilen,'Tippe auf „Teilen“']]:saf?[[teilen,'Tippe in der Leiste von Safari auf „Teilen“']]:[[teilen,'Tippe neben der Adresse auf „Teilen“']];
+    l.push([plus,'Wähle „Zum Home-Bildschirm“. Du siehst es nicht? Nach unten wischen oder „Mehr anzeigen“'],[ok,'Tippe auf „Hinzufügen“']);
+  }else if(an){
+    t='So kommt die App auf dein Handy';vor='Dein Browser bietet die Installation gerade nicht von selbst an. Vielleicht ist die App schon installiert. Sonst so:';
+    l=[[hoch,'Öffne das Menü deines Browsers'],[plus,'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“'],[ok,'Bestätige mit „Installieren“']];
+  }else{
+    t='So installierst du die App';vor='Am besten öffnest du ostalbapp.de auf dem Handy. Am Rechner geht es so:';
+    l=[[plus,'Chrome und Edge: Symbol rechts in der Adresszeile'],[teilen,'Safari am Mac: Menü „Ablage“, dann „Zum Dock hinzufügen“']];
+  }
+  const d=document.getElementById('inst-blatt');
+  d.innerHTML=`<div class="inst-innen"><button class="icon-btn inst-zu" aria-label="Schließen" onclick="instZu()"><i class="ti ti-x"></i></button><img src="icon-192.png" alt="" width="64" height="64"><h2 id="inst-titel">${t}</h2><p>${vor}</p>${knopf}<ol>${l.map(([i,x])=>`<li>${i}<span>${x}</span></li>`).join('')}</ol>${ios&&!app&&goaAddress?'<p class="inst-klein">Dein Ort, deine Straße und deine Einstellungen kommen automatisch mit. Lass dieses Fenster dafür offen, bis du auf „Hinzufügen“ getippt hast.</p>':''}</div>`;
+  if(!d.open)d.showModal();
 }
-async function triggerAndroidInstall(){
-  if (!deferredInstallPrompt){ hideAndroidInstallBanner(); return; }
-  const promptEvent = deferredInstallPrompt;
-  deferredInstallPrompt = null; // jedes Prompt-Event ist nur einmal verwendbar
-  hideAndroidInstallBanner();
-  try{
-    await promptEvent.prompt();
-    const choice = await promptEvent.userChoice;
-    if (choice && choice.outcome === 'accepted') showToast('Wird installiert…');
-  }catch(e){}
-}
-// Verhält sich je nach Plattform anders: Android mit verfügbarem Prompt →
-// installiert direkt mit einem Tipp; sonst (iOS, bereits installiert, oder
-// Browser ohne beforeinstallprompt-Unterstützung) → zeigt die Text-Anleitung.
-function handleInstallClick(){
-  if (deferredInstallPrompt) triggerAndroidInstall();
-  else showInstallHint();
-}
+function instZu(){const d=document.getElementById('inst-blatt');if(d.open)d.close();}
+document.getElementById('inst-blatt').addEventListener('close',()=>{if(instWeiter){instWeiter=false;history.replaceState(null,'',location.pathname);}});
+document.getElementById('inst-blatt').addEventListener('click',e=>{if(e.target.id==='inst-blatt')instZu();});
 
 function setBusMode(mode){
   busMode=mode;
@@ -2533,7 +2567,7 @@ function renderErinnern(){
   el.innerHTML=`<button class="pickup-row erinnern" role="switch" aria-checked="${an}" onclick="erinnernTippen()"><span><span class="pickup-type" style="display:block">${n===1&&+settings.reminderTime.slice(0,2)<15?'Am Vortag':wann} erinnern</span><span class="pickup-date" style="display:block">${sub}</span></span><span class="schalter"></span></button>`;
 }
 async function erinnernTippen(){
-  if(isIOSDevice()&&!isStandalone()){switchTab('mehr');const h=document.getElementById('install-hint');h.style.display='block';h.scrollIntoView({block:'center'});return;}
+  if(isIOSDevice()&&!isStandalone()){instAnleitung();return;}
   if(!('Notification' in window)){showToast('Dieser Browser kann nicht erinnern');return;}
   if(Notification.permission==='denied'){showToast('Benachrichtigungen sind im Browser gesperrt');return;}
   const an=Notification.permission==='granted'&&settings.notificationsEnabled;
@@ -3092,7 +3126,7 @@ function init(){
   updateLocationUI();
   applySpritSortUI();
   updateRadiusSliderFill(5);
-  if(isStandalone())hideAndroidInstallBanner(); // bereits installiert → Banner kann nie zutreffen
+  zeigInstall();if(instWeiter)instAnleitung();
   checkNotifStatus();
   renderHome();
   loadWeather();
