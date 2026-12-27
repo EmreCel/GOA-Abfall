@@ -28,6 +28,8 @@ export function ladestationen(text){
   return orte.sort((a,b)=>a.o.localeCompare(b.o,'de')||a.s.localeCompare(b.s,'de'));
 }
 const NAMEN={'aldi süd':'ALDI Süd','aldi':'ALDI Süd','edeka':'EDEKA','lidl':'Lidl','norma':'NORMA','penny':'PENNY','rewe':'REWE','netto marken-discount':'Netto','nah und gut':'nah & gut'};
+// Von Nutzern gemeldet: gibt es nicht mehr, steht aber noch in OpenStreetMap (Gemeinde|Name)
+const GESCHLOSSEN=new Set(['Abtsgmünd|nah & gut']);
 // Overpass liefert je Gemeinde erst die Gemeinde, danach ihre Märkte.
 export function supermaerkte(elemente){
   let ort='';const da=new Set(),o=[];
@@ -35,6 +37,7 @@ export function supermaerkte(elemente){
     const t=e.tags||{};if(t.boundary){ort=t.name;continue;}
     const c=e.center||e,id=e.type+e.id,n=(t.name||t.brand||'').trim();
     if(!n||!c.lat||da.has(id)||/^(Bertie Goods|Bäckerei|Reformhaus)/.test(n))continue;da.add(id);
+    if(GESCHLOSSEN.has(ort+'|'+(NAMEN[n.toLowerCase()]||n)))continue;
     // Supermärkte haben in Baden-Württemberg an Feiertagen zu, auch wenn das im Eintrag fehlt
     let h=t.opening_hours||'';if(h&&!/PH|24\/7/.test(h))h=h.replace(/;\s*$/,'')+'; PH off';
     o.push({name:NAMEN[n.toLowerCase()]||n,type:'supermarket',city:ort,street:((t['addr:street']||'')+' '+(t['addr:housenumber']||'')).trim(),lat:+c.lat.toFixed(5),lon:+c.lon.toFixed(5),hours:h,phone:t.phone||t['contact:phone']||''});
