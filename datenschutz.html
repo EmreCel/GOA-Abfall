@@ -69,11 +69,17 @@ strong{color:var(--text);font-weight:600}
 <p>
   Abfuhrtermine, Kraftstoffpreise, Fahrplandaten und das Verzeichnis der Restaurants werden nicht direkt vom Endgerät, sondern über
   eigene Vermittlungs-Schnittstellen („Worker") bei Cloudflare (Cloudflare, Inc., USA) abgerufen.
-  Dabei wird Ihre IP-Adresse kurzzeitig verarbeitet, ausschließlich zur Begrenzung der Anfragerate
+  Dabei wird Ihre IP-Adresse kurzzeitig verarbeitet, um die Anfragerate zu begrenzen
   (Schutz vor Missbrauch). Ein dauerhaftes Speichern oder Zusammenführen findet nicht statt.
   Vorteil dieses Aufbaus: Ihre IP-Adresse wird <strong>nicht</strong> direkt an die nachgelagerten
   Datenquellen (GOA/abfall.io, Tankerkönig, EFA-BW) übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
   Cloudflare nimmt nach eigenen Angaben am EU-US Data Privacy Framework teil (Art. 45 DSGVO).
+</p>
+<p>
+  <strong>Protokolle zur Fehlersuche:</strong> Cloudflare protokolliert in unserem Auftrag die Aufrufe der Schnittstelle für
+  Abfuhrtermine und Erinnerungen (Zeitpunkt, aufgerufene Adresse, technische Angaben einschließlich IP-Adresse).
+  Diese Protokolle werden nach sieben Tagen automatisch gelöscht und nicht mit anderen Daten zusammengeführt.
+  Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Betrieb und Fehlerbehebung).
 </p>
 <p>
   <strong>Bus &amp; Bahn:</strong> Für Haltestellen und Abfahrten werden die ungefähre Lage der gewählten
