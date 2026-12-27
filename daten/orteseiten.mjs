@@ -66,7 +66,7 @@ const kopf=(titel,text,p,weg=[],mager)=>`<!DOCTYPE html>
 <title>${e(titel)}</title>
 <meta name="description" content="${e(text)}">
 ${mager?'<meta name="robots" content="noindex,follow">':`<link rel="canonical" href="${X+p}">`}
-<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="OstalbApp"><meta property="og:title" content="${e(titel)}"><meta property="og:description" content="${e(text)}"><meta property="og:url" content="${X+p}"><meta property="og:image" content="${X}/vorschau.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="OstalbApp"><meta property="og:title" content="${e(titel)}"><meta property="og:description" content="${e(text)}"><meta property="og:url" content="${X+p}"><meta property="og:image" content="${X}/vorschau-ostalb.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#F3F4F6">
 <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/muellabfuhr/seite.css?v=1"><link rel="stylesheet" href="/orte/orte.css?v=1">
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script>
