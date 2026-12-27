@@ -1,5 +1,5 @@
-const CACHE_NAME = 'muelltonne-v30';
-const SW_VERSION = 'v30';
+const CACHE_NAME = 'muelltonne-v31';
+const SW_VERSION = 'v31';
 // Worker, der Push-Nachrichten verschickt und die "pending"-Texte vorhält.
 const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // App-Shell: wird beim Install vorgeladen → App startet offline
@@ -16,7 +16,7 @@ const PRECACHE = [
   './fonts.css',
   './tabler-icons.min.css',
   './fonts/tabler-icons.woff2?v3.19.0',
-  './app.css?v=24',
+  './app.css?v=25',
   './fonts/host-grotesk.woff2',
   './bilder/szene-tag.webp',
   './bilder/becher-tag.webp',

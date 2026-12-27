@@ -287,7 +287,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=24">
+<link rel="stylesheet" href="app.css?v=25">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -573,8 +573,11 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 </div>
 
 <div id="view-mehr" class="view">
-
-  <div id="mehr-goa"><div class="form-section" id="goa-form">
+  <div class="klapp-liste">
+    <details class="klapp" name="mehr" id="kl-ort">
+      <summary><i class="ti ti-map-pin" aria-hidden="true"></i><span><b id="kl-ort-t">Adresse einrichten</b><small id="kl-ort-s">Ort und Straße wählen</small></span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+      <div class="klapp-inhalt">
+<div id="mehr-goa"><div class="form-section" id="goa-form">
     <h3>Deine Adresse</h3>
     <div style="font-size:14.5px;color:var(--text3);line-height:1.5;margin:0 0 16px">Die Termine kommen direkt aus dem Kalender der GOA, für alle 42 Gemeinden im Ostalbkreis. Tanken, Laden und Essen passen sich deinem Ort an.</div>
     <div class="form-row teil-zeile">
@@ -616,38 +619,12 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     </button>
     <div id="goa-saved-hint" style="display:none;font-size:14.5px;color:var(--text3);margin-top:10px"></div>
   </div></div>
-
-  <div class="form-section">
-    <h3>Kalenderdatei einlesen</h3>
-    <div style="font-size:14.5px;color:var(--text3);line-height:1.5;margin:0 0 12px">Alternativ: ICS-Datei manuell von goa-online.de hochladen.</div>
-    <div class="ics-drop" onclick="document.getElementById('ics-file-input').click()">
-      <i class="ti ti-upload" style="font-size:22px;color:var(--text3);margin-bottom:6px;display:block"></i>
-      <div style="font-size:14.5px;color:var(--text2)">ICS-Datei von goa-online.de hochladen</div>
-    </div>
-    <input type="file" id="ics-file-input" accept=".ics">
-  </div>
-  <div class="form-section">
-    <h3>Termin manuell hinzufügen</h3>
-    <div class="form-row"><label class="form-label" for="add-type">Abfallart</label>
-      <div class="select-wrap">
-        <select id="add-type">
-          <option value="restmuell">Hausmüll</option>
-          <option value="bio">Bioabfälle</option>
-          <option value="papier">Blaue Tonne</option>
-          <option value="gelb">Gelber Sack</option>
-          <option value="gartentonne">Gartentonne</option>
-          <option value="gruenabfuhr">Grünabfuhr</option>
-          <option value="altpapier_verein">AV Holsammlung</option>
-          <option value="christbaum">Christbaumsammlung</option>
-        </select>
-        <i class="ti ti-chevron-down"></i>
       </div>
-    </div>
-    <div class="form-row"><label class="form-label" for="add-date">Datum</label><input type="date" aria-label="Datum" id="add-date"></div>
-    <button class="btn-primary" onclick="addPickup()">Termin hinzufügen</button>
-  </div>
-  <div class="section-label">Erinnerungen</div>
-  <div class="settings-section">
+    </details>
+    <details class="klapp" name="mehr" id="kl-eri">
+      <summary><i class="ti ti-bell" aria-hidden="true"></i><span><b id="kl-eri-t">Erinnerungen</b><small id="kl-eri-s">Aus</small></span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+      <div class="klapp-inhalt">
+<div class="settings-section">
     <div class="settings-row">
       <div class="settings-icon"><i class="ti ti-bell"></i></div>
       <div class="settings-info"><div class="settings-title">Benachrichtigungen</div><div class="settings-desc" id="notif-status">Wird geprüft…</div></div>
@@ -678,10 +655,51 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <button class="btn-sm" id="btn-server-push" onclick="testServerPush()">Testen</button>
     </div>
   </div>
-  <div class="section-label">Tonnen ein-/ausblenden</div>
-  <div class="settings-section" id="visibility-settings"></div>
-  <div class="section-label">App</div>
-  <div class="settings-section">
+      </div>
+    </details>
+    <details class="klapp" name="mehr" id="kl-ton">
+      <summary><i class="ti ti-trash" aria-hidden="true"></i><span><b id="kl-ton-t">Tonnen auswählen</b><small id="kl-ton-s">Alle werden angezeigt</small></span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+      <div class="klapp-inhalt">
+<div class="settings-section" id="visibility-settings"></div>
+      </div>
+    </details>
+    <details class="klapp" name="mehr" id="kl-ein">
+      <summary><i class="ti ti-calendar-plus" aria-hidden="true"></i><span><b id="kl-ein-t">Termine selbst eintragen</b><small id="kl-ein-s">Von Hand oder aus einer Datei</small></span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+      <div class="klapp-inhalt">
+  <div class="form-section">
+    <h3>Termin von Hand eintragen</h3>
+    <div class="form-row"><label class="form-label" for="add-type">Abfallart</label>
+      <div class="select-wrap">
+        <select id="add-type">
+          <option value="restmuell">Hausmüll</option>
+          <option value="bio">Bioabfälle</option>
+          <option value="papier">Blaue Tonne</option>
+          <option value="gelb">Gelber Sack</option>
+          <option value="gartentonne">Gartentonne</option>
+          <option value="gruenabfuhr">Grünabfuhr</option>
+          <option value="altpapier_verein">AV Holsammlung</option>
+          <option value="christbaum">Christbaumsammlung</option>
+        </select>
+        <i class="ti ti-chevron-down"></i>
+      </div>
+    </div>
+    <div class="form-row"><label class="form-label" for="add-date">Datum</label><input type="date" aria-label="Datum" id="add-date"></div>
+    <button class="btn-primary" onclick="addPickup()">Termin hinzufügen</button>
+  </div>
+  <div class="form-section">
+    <h3>Kalenderdatei einlesen</h3>
+    <div class="ics-drop" onclick="document.getElementById('ics-file-input').click()">
+      <i class="ti ti-upload" style="font-size:22px;color:var(--text3);margin-bottom:6px;display:block"></i>
+      <div style="font-size:14.5px;color:var(--text2)">Datei von goa-online.de auswählen (.ics)</div>
+    </div>
+    <input type="file" id="ics-file-input" accept=".ics">
+  </div>
+      </div>
+    </details>
+    <details class="klapp" name="mehr" id="kl-app">
+      <summary><i class="ti ti-settings" aria-hidden="true"></i><span><b id="kl-app-t">App-Einstellungen</b><small id="kl-app-s">Hell oder dunkel, installieren, löschen</small></span><i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
+      <div class="klapp-inhalt">
+<div class="settings-section">
     <div class="settings-row">
       <div class="settings-icon"><i class="ti ti-moon"></i></div>
       <div class="settings-info"><div class="settings-title">Hell oder dunkel</div></div>
@@ -698,27 +716,36 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <button class="btn-sm" style="color:var(--bad);border-color:rgba(140,59,46,0.25)" onclick="clearAll()">Löschen</button>
     </div>
   </div>
+      </div>
+    </details>
+  </div>
+  <div class="mehr-rechts">
+  <div class="form-section" id="kontakt">
+    <h3>Klappt etwas nicht?</h3>
+    <div class="zwei"><a class="btn-primary" data-mail="problem"><i class="ti ti-bug" aria-hidden="true"></i>Problem melden</a><a class="btn-secondary" data-mail="idee"><i class="ti ti-bulb" aria-hidden="true"></i>Idee schicken</a></div>
+    <p class="klein">Per E-Mail an <button type="button" onclick="mailKopieren()">info@ec-syncora.de</button></p>
+  </div>
+  <div class="form-section" id="kaffee">
+    <h3>Gefällt dir die App?</h3>
+    <p>Sie bleibt kostenlos und ohne Werbebanner.</p>
+    <a class="btn-primary" id="kaffee-link" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a>
+  </div>
   <div class="quicklinks">
     <a href="https://www.ostalbkreis.de" target="_blank" class="ql-card" id="ql-gemeinde">
       <div class="ql-icon"><i class="ti ti-building"></i></div>
       <div><div class="ql-label">Rathaus</div><div class="ql-sub" id="ql-gemeinde-sub">Ostalbkreis</div></div>
     </a>
   </div>
-  <div class="form-section" id="kaffee">
-    <h3>Gefällt dir die App?</h3>
-    <div id="kaffee-geld"><p>Sie ist kostenlos und hat keine Werbung. Wenn sie dir hilft, gib mir einen Kaffee aus.</p>
-    <a class="btn-primary" id="kaffee-link" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a></div>
   </div>
   <div class="fuss">
-    <a href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp">Veranstaltung melden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><br>
-    <a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
+    <a data-mail="termin">Veranstaltung melden</a><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
   </div>
 </div>
 <!-- Steht unter jedem Bereich, auch unter neuen. Am Rechner übernimmt das die breite Fußzeile. -->
-<footer class="app-fuss"><p>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></p><p><a href="https://ec-syncora.de" target="_blank" rel="noopener">Gebaut in Mögglingen von EC-Syncora</a></p></footer>
+<footer class="app-fuss"><p>Klappt etwas nicht? <a data-mail="problem">Problem melden</a></p><p>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></p><p><a href="https://ec-syncora.de" target="_blank" rel="noopener">Gebaut in Mögglingen von EC-Syncora</a></p></footer>
 
-<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a><br>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
-<dialog id="kaffee-blatt" class="blatt" aria-labelledby="kaffee-titel"><div class="inst-innen"><button class="icon-btn inst-zu" aria-label="Schließen" onclick="kaffeeZu()"><i class="ti ti-x"></i></button><img class="b-tag" src="bilder/becher-tag.webp" width="336" height="240" alt="" loading="lazy"><img class="b-nacht" src="bilder/becher-nacht.webp" width="336" height="240" alt="" loading="lazy"><h2 id="kaffee-titel">Gib mir einen Kaffee aus</h2><p>Ich bin Emre aus Mögglingen und baue die OstalbApp in meiner Freizeit. Sie bleibt kostenlos und ohne Werbung. Wenn sie dir hilft, freue ich mich über ein Trinkgeld.</p><a class="btn-primary" id="kaffee-paypal" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a></div></dialog>
+<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a><br>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a data-mail="problem">Problem melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
+<dialog id="kaffee-blatt" class="blatt" aria-labelledby="kaffee-titel"><div class="inst-innen"><button class="icon-btn inst-zu" aria-label="Schließen" onclick="kaffeeZu()"><i class="ti ti-x"></i></button><img class="b-tag" src="bilder/becher-tag.webp" width="336" height="240" alt="" loading="lazy"><img class="b-nacht" src="bilder/becher-nacht.webp" width="336" height="240" alt="" loading="lazy"><h2 id="kaffee-titel">Gib mir einen Kaffee aus</h2><p>Ich bin Emre aus Mögglingen und baue die OstalbApp in meiner Freizeit. Sie bleibt kostenlos und ohne Werbebanner. Wenn sie dir hilft, freue ich mich über ein Trinkgeld.</p><a class="btn-primary" id="kaffee-paypal" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a></div></dialog>
 <dialog id="inst-blatt" aria-labelledby="inst-titel"></dialog>
 <nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
@@ -878,7 +905,7 @@ function switchTab(tab){
   if(tab==='bus')busOeffnen();
   if(tab==='events'){renderEventsList();}
   if(tab==='essen'){essenZeigen();}
-  if(tab==='mehr'){renderVisibilitySettings();}
+  if(tab==='mehr'){renderVisibilitySettings();document.querySelectorAll('.klapp[open]').forEach(d=>d.open=false);mehrStand();}
   checkOnboarding();
 }
 
@@ -2479,7 +2506,7 @@ async function showLocalNotification(title,opts){
   try{new Notification(title,opts);return true;}catch(e){return false;}
 }
 
-function ortAendern(){const z=goaAddress?'mehr':'home';switchTab(z);setTimeout(()=>{document.getElementById('goa-form').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('goa-kommune').focus({preventScroll:true});},60);}
+function ortAendern(){const z=goaAddress?'mehr':'home';switchTab(z);if(z==='mehr')document.getElementById('kl-ort').open=true;setTimeout(()=>{document.getElementById('goa-form').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.getElementById('goa-kommune').focus({preventScroll:true});},60);}
 function startGreeting(){
 }
 
@@ -2579,11 +2606,34 @@ function renderZeitleiste(){
     h+=`<div${i?'':' class="heute"'}><div class="ka">${(by[k]||[]).slice(0,4).map(p=>`<u style="background:var(${(TONNE[p.type]||TONNE.sonstiges).f})"></u>`).join('')}</div><small>${W[x.getDay()]}</small><b>${x.getDate()}</b></div>`;}
   return `<div class="card"><div class="zeit" tabindex="0" role="img" aria-label="Übersicht der nächsten sechs Wochen, die Termine stehen einzeln darunter">${h}</div></div>`;
 }
+// Bereich „Mehr“: zugeklappt steht unter jedem Punkt, was gerade eingestellt ist
+function mehrStand(){
+  const t=(id,x)=>{document.getElementById(id).textContent=x;},a=goaAddress,n=hiddenTypes.length,d=+settings.reminderDays;
+  t('kl-ort-t',a?'Adresse ändern':'Adresse einrichten');t('kl-ort-s',a?[a.strasseLabel,a.teil?a.teil.n:a.kommuneLabel].filter(Boolean).join(', '):'Ort und Straße wählen');
+  const an=settings.notificationsEnabled&&'Notification' in window&&Notification.permission==='granted';
+  t('kl-eri-s',an?(d===0?'Am selben Tag':d===1?'Am Tag vorher':d===7?'Eine Woche vorher':d+' Tage vorher')+' um '+settings.reminderTime+' Uhr':'Ausgeschaltet');
+  t('kl-ton-s',n?n+(n===1?' ist ausgeblendet':' sind ausgeblendet'):'Alle werden angezeigt');
+}
+document.getElementById('view-mehr').addEventListener('change',()=>setTimeout(mehrStand,30));
+new MutationObserver(mehrStand).observe(document.getElementById('notif-status'),{childList:true,characterData:true,subtree:true});
+// Ohne Adresse steht die Auswahl auf der Startseite, erst beim Aufklappen kommt sie hierher
+document.getElementById('kl-ort').addEventListener('toggle',e=>{if(e.target.open)document.getElementById('mehr-goa').appendChild(document.getElementById('goa-form'));});
+// Klappt ein Punkt darüber zu, bleibt der gerade geöffnete im Bild
+document.querySelectorAll('.klapp').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&d.getBoundingClientRect().top<70)scrollTo({top:scrollY+d.getBoundingClientRect().top-84});}));
+// Kontakt über das eigene E-Mail-Programm: So speichern wir weder Adresse noch Nachricht
+const MAIL='info@ec-syncora.de',MAILS={
+  problem:['Problem in der OstalbApp',()=>'Was klappt nicht?\n\n\nWo in der App (zum Beispiel Bus oder Müll)?\n\n\n---\nHilft bei der Suche, du kannst es löschen:\n'+geraet()],
+  idee:['Idee für die OstalbApp',()=>'Das wünsche ich mir:\n\n'],
+  termin:['Veranstaltung für die OstalbApp',()=>'Titel:\nDatum und Uhrzeit:\nOrt:\nLink:']};
+const geraet=()=>(/iPhone/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':isIOSDevice()?'iPad':'Computer')+(isStandalone()?', App installiert':', im Browser')+', Fenster '+innerWidth+' x '+innerHeight+', Bereich '+(TAB_TITLES[activeTab]||'Start');
+document.querySelectorAll('[data-mail]').forEach(a=>{const setz=()=>{const[t,b]=MAILS[a.dataset.mail];a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent(b());};a.href='mailto:'+MAIL;a.addEventListener('pointerdown',setz);a.addEventListener('focus',setz);a.addEventListener('click',setz);});
+async function mailKopieren(){try{await navigator.clipboard.writeText(MAIL);showToast('E-Mail-Adresse kopiert');}catch(e){location.href='mailto:'+MAIL;}}
+
 // Adressauswahl: wer noch keine Termine hat, bekommt sie direkt auf der Startseite.
 function placeGoaForm(){
   const f=document.getElementById('goa-form'),h=document.getElementById('home-setup'),m=document.getElementById('mehr-goa');
   if(!f||!h||!m)return;
-  const ziel=(!goaAddress&&!pickups.some(p=>daysUntil(p.date)>=0))?h:m;
+  const ziel=activeTab!=='mehr'&&!goaAddress&&!pickups.some(p=>daysUntil(p.date)>=0)?h:m;
   if(f.parentNode!==ziel)ziel.appendChild(f);
 }
 
