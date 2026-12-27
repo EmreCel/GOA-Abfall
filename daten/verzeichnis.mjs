@@ -1,0 +1,99 @@
+// Ortsverzeichnis aus OpenStreetMap (ODbL): zuordnen, aussortieren, Dubletten zusammenlegen.
+export const ABFRAGE='(nwr["amenity"~"^(doctors|dentist|pharmacy|clinic|hospital|veterinary|bank|atm|post_office|parcel_locker|townhall|police|library|toilets|public_bath)$"](area.x);nwr["healthcare"](area.x);nwr["shop"~"^(bakery|butcher|chemist|hairdresser|optician|hearing_aids|florist|doityourself|hardware|garden_centre|beverages|farm|bicycle|car_repair)$"](area.x);nwr["leisure"~"^(playground|water_park)$"](area.x);nwr["leisure"="sports_centre"]["sport"~"swimming"](area.x);nwr["leisure"="swimming_pool"]["name"](area.x);nwr["amenity"="vending_machine"]["vending"~"food|milk|eggs|meat|cheese|honey"](area.x);nwr["emergency"="defibrillator"](area.x););out center tags;';
+// Fachrichtungen: aus dem Eintrag oder, wenn sie fehlt, aus dem Namen der Praxis
+const FACH=[['Hausarzt',/^(general|internal|internal_medicine|family)$/,/allgemein(medizin|arzt)|hausarzt|innere medizin/i],['Kinderarzt',/^pa?ediatrics$/,/kinder- und jugend(med|arzt)|kinder(arzt|ärzt)/i],['Frauenarzt',/^gyna?ecology$/,/frauen(arzt|ärzt|heilk)|gynäk|geburtshilfe/i],['Augenarzt',/^ophthalmology$/,/augen(arzt|ärzt|zentrum|praxis|klinik)/i],['HNO',/^otolaryngology$/,/\bhno\b|hals-nasen/i],['Hautarzt',/^dermatology$/,/haut(arzt|ärzt|zentrum|praxis)|dermat/i],['Orthopädie',/^orthopaedics$/,/orthop(ä|ae)d(?!isch.*schuh)/i],['Chirurgie',/^(surgery|vascular_surgery|abdominal_surgery|trauma|plastic_surgery)$/,/chirurg/i],['Urologie',/^urology$/,/urolog/i],['Kardiologie',/^cardiology$/,/kardiolog/i],['Neurologie',/^neurology$/,/neurolog/i],['Psychiatrie',/^(psychiatry|child_psychiatry)$/,/psychiat/i],['Radiologie',/^(radiology|diagnostic_radiology|radiotherapy|nuclear)$/,/radiolog|radioonko/i],['Lungenarzt',/^pulmonology$/,/pneumolog|lungen/i],['Magen und Darm',/^(gastroenterology|proctology)$/,/gastroent|proktolog/i],['Diabetes',/^diabetology$/,/diabet/i],['Nieren, Dialyse',/^(nephrology|dialysis)$/,/nephrolog|dialyse/i],['Krebs',/^oncology$/,/onkolog/i]];
+const THERAPIE=[['Physiotherapie',/physio|krankengym|massage|osteopath|therapiezentrum|atlaslog|myoreflex|\breha/i],['Psychotherapie',/psychoth|dipl\.? ?psych/i],['Logopädie',/logop|sprechtherap|stimm-/i],['Ergotherapie',/ergoth/i],['Fußpflege',/podolog|fu(ß|ss)pflege|fuß- und/i]];
+const HC={physiotherapist:'Physiotherapie',psychotherapist:'Psychotherapie',speech_therapist:'Logopädie',occupational_therapist:'Ergotherapie',podiatrist:'Fußpflege',rehabilitation:'Physiotherapie'};
+const km=(a,b,c,d)=>Math.hypot((a-c)*111.2,(b-d)*73.2),sauber=s=>String(s||'').replace(/\s+/g,' ').trim();
+const platt=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9]/g,'');
+function telefon(t){
+  let p=sauber(t.phone||t['contact:phone']||t['contact:mobile']).split(/[;,]/)[0].replace(/\(0\)/,'').replace(/^\+49[\s/-]*0?|^0049[\s/-]*0?/,'0').replace(/[^\d\s/-]/g,'').replace(/[\s/-]+/g,' ').trim();
+  return /^0\d[\d ]{5,}$/.test(p)?p:'';
+}
+// „Mo-Sa 8-12; Mo-Tu 14-18“ heißt streng gelesen: Mo und Di nur nachmittags. Gemeint ist fast immer beides,
+// also spätere Zeiten am selben Tag anhängen statt ersetzen.
+const TAGE=['Mo','Tu','We','Th','Fr','Sa','Su'];
+function tageVon(r){
+  const m=r.match(/^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))*) (\d\d:\d\d)-(\d\d:\d\d)((?:\s*,\s*\d\d:\d\d-\d\d:\d\d)*)$/);if(!m)return null;
+  const d=new Set();for(const t of m[1].split(',')){const[a,b]=t.trim().split(/\s*-\s*/).map(x=>TAGE.indexOf(x));for(let i=a;;i=(i+1)%7){d.add(i);if(b===undefined||i===b)break;}}
+  return{d,von:m[2],bis:(m[4].match(/\d\d:\d\d/g)||[m[3]]).pop()};
+}
+export function zeiten(h){
+  const r=h.replace(/\bPH (?=(Mo|Tu|We|Th|Fr|Sa|Su)\b)/g,'PH,').split(/\s*;\s*/).filter(Boolean);let o='';const vor=[];
+  for(const x of r){const t=tageVon(x),dazu=t&&vor.some(v=>[...t.d].some(i=>v.d.has(i)))&&vor.every(v=>![...t.d].some(i=>v.d.has(i))||v.bis<=t.von);
+    o+=o?(dazu?', ':'; ')+x:x;if(t)vor.push(t);}
+  return o;
+}
+function seite(t){const w=sauber(t.website||t['contact:website']||t.url).split(';')[0];return /^https?:\/\/[^\s"'<>]+$/.test(w)?w:'';}
+function einordnen(t){
+  const a=t.amenity,h=t.healthcare,s=t.shop,l=t.leisure,n=sauber(t.name);
+  if(Object.keys(t).some(k=>/^(disused|abandoned|demolished):(amenity|shop|healthcare)/.test(k)))return null;
+  if(/\bEUTB\b/.test(n))return null; // Beratungsstelle, keine Praxis
+  if(t.emergency==='defibrillator')return'aed';
+  if(a==='hospital'||(a==='clinic'&&t.emergency==='yes'))return'klinik';
+  if(a==='doctors'||a==='clinic'||a==='dentist'||h){
+    if(/amplifon|hörger|hörakust/i.test(n)||/optometrist|audiologist/.test(h||''))return'optik';
+    if(a==='dentist'||h==='dentist'||/zahn|kieferortho|dental|\bdent\b/i.test(n)||/zahnmedizin|orthodontics/.test(t['healthcare:speciality']||''))return'zahnarzt';
+    if((HC[h]&&a!=='doctors')||((a==='doctors'||h)&&THERAPIE.some(x=>x[1].test(n))&&!/\bdr\.|\bärzt|\barzt/i.test(n)))return'therapie';
+    if(a==='doctors'||a==='clinic'||h==='doctor'||h==='clinic')return/sanitätsstation|margaritenheim|selbstentfaltung/i.test(n)?null:'arzt';
+    if(h==='pharmacy'||a==='pharmacy')return'apotheke';
+    if(a==='veterinary')return'tierarzt';
+    if(!s)return null;
+  }
+  if(a)return({pharmacy:'apotheke',veterinary:'tierarzt',bank:'geld',atm:'geld',post_office:'post',parcel_locker:'post',townhall:/jobcenter/i.test(n)?null:'rathaus',police:'polizei',library:/esperanto|^gebäude/i.test(n)?null:'buecherei',toilets:'wc',public_bath:'bad',vending_machine:'hofladen'})[a]||null;
+  if(s)return({bakery:'baecker',butcher:'metzger',chemist:'drogerie',hairdresser:'friseur',optician:'optik',hearing_aids:'optik',florist:'blumen',doityourself:'baumarkt',hardware:'baumarkt',garden_centre:/christbaum/i.test(n)?null:'baumarkt',beverages:'getraenke',farm:'hofladen',bicycle:'fahrrad',car_repair:'werkstatt'})[s]||null;
+  if(l==='playground')return'spielplatz';
+  if(l)return/becken|^schwimmbad$/i.test(n)&&!/lehrschwimm/i.test(n)?null:'bad';
+  return null;
+}
+const OHNE={polizei:'Polizei',rathaus:'Rathaus',spielplatz:'Spielplatz',wc:'Öffentliche Toilette',aed:'Defibrillator',apotheke:'Apotheke',hofladen:'Hofladen',getraenke:'Getränkemarkt'};
+// Diese Läden, Praxen und Ämter haben an Feiertagen zu, auch wenn das im Eintrag fehlt
+const FEIERTAG_ZU=/^(arzt|zahnarzt|therapie|tierarzt|apotheke|metzger|drogerie|getraenke|baumarkt|geld|friseur|werkstatt|fahrrad|rathaus|buecherei|optik)$/;
+const VERKAUF={milk:'Milch',eggs:'Eier',meat:'Fleisch',sausage:'Wurst',sausages:'Wurst',cheese:'Käse',honey:'Honig',potatoes:'Kartoffeln',potato:'Kartoffeln',noodles:'Nudeln',nudeln:'Nudeln',ice:'Eis',ice_cream:'Eis',icecream:'Eis',apple_juice:'Apfelsaft'};
+export function verzeichnis(elemente,orte){
+  let g='';const roh=[];
+  for(const e of elemente){
+    const t=e.tags||{};if(t.boundary){g=t.name.replace(/ \(.*| an der .*| am .*/,'');continue;}
+    const c=e.center||e;if(!g||!c.lat)continue;
+    const k=einordnen(t);if(!k)continue;
+    if(/^(private|no|permit)$/.test(t.access||'')||(k==='wc'&&t.access==='customers')||(k==='spielplatz'&&t.access==='customers'))continue;
+    let n=sauber(t.name).replace(/\s*(GmbH.*|e\.? ?K\.?)$/,'').trim(),f=[],i='';const marke=sauber(t.operator||t.brand);
+    if(k==='arzt'){const sp=(t['healthcare:speciality']||'').split(';').map(sauber);f=FACH.filter(x=>sp.some(y=>x[1].test(y))||x[2].test(n)).map(x=>x[0]);if(f.length>5)f=['Mehrere Fachärzte'];if(/notfallpraxis|bereitschaftspraxis/i.test(n)){f=['Notfallpraxis'];i='Bitte vorher 116117 anrufen';}}
+    if(k==='therapie')f=[...new Set([HC[t.healthcare],...THERAPIE.filter(x=>x[1].test(n)).map(x=>x[0])].filter(Boolean))];
+    if(k==='zahnarzt'&&(/orthodontics/.test(t['healthcare:speciality']||'')||/kieferortho/i.test(n)))f=['Kieferorthopädie'];
+    if(/^(arzt|zahnarzt|therapie)$/.test(k)){const z=n.match(/^(.+?)\s*\(([^)]{3,})\)?$/);if(z){n=z[1];if(!i&&!/^(hno|praxis)$/i.test(z[2]))i=z[2];}n=n.replace(/\s*\/\s*/g,', ');}
+    if(k==='optik')f=[t.shop==='hearing_aids'||/hör|amplifon/i.test(n)?'Hörgeräte':'Optiker'];
+    if(k==='geld'){const auto=t.amenity==='atm';f=auto?['Geldautomat']:['Bank',...(t.atm==='yes'?['Geldautomat']:[])];if(auto||!n)n=marke.split(';')[0]||n||(auto?'Geldautomat':'Bank');n=n.replace(/^Kreissparkasse( Aalen)?$/,'Kreissparkasse Ostalb');}
+    if(k==='post'){
+      const b=(marke+' '+n),dhl=/dhl|deutsche post|postfiliale/i.test(b);
+      if(t.amenity==='parcel_locker'){n=/amazon/i.test(b)?'Amazon Abholstation':/poststation/i.test(b)?'DHL Poststation':'DHL Packstation'+(/^\d+$/.test(t.ref||'')?' '+t.ref:'');f=['Paketstation'];}
+      else if(/hermes/i.test(b)){n='Hermes PaketShop';f=['Paketshop'];}else if(/\bgls\b/i.test(b)){n='GLS PaketShop';f=['Paketshop'];}
+      else if(dhl||/schreibwaren/i.test(n)){const rest=n.replace(/(deutsche )?post(filiale)?( ag)?\.?|filiale|im einzelhandel|^im |\bdhl\b|\d+|[()]/gi,' ').replace(/^[\s\-–,]+|[\s\-–,]+$/g,'').replace(/\s+/g,' ').trim();n='Post'+(rest.length>3&&!/^und /.test(rest)?' bei '+rest:'filiale');f=['Post'];}
+      else if(n)f=['Paketshop'];else continue;
+    }
+    if(k==='hofladen'&&t.amenity==='vending_machine'){f=['Automat'];i=[...new Set((t.vending||'').split(';').map(x=>VERKAUF[sauber(x)]).filter(Boolean))].join(', ');if(!n)n=marke||(/milk/.test(t.vending)?'Milchautomat':/^eggs/.test(t.vending)?'Eierautomat':'Lebensmittelautomat');}
+    if(k==='wc')i=[t.fee==='no'?'kostenlos':t.fee==='yes'?'kostet etwas':'',t.wheelchair==='yes'||t.wheelchair==='designated'?'mit dem Rollstuhl nutzbar':''].filter(Boolean).join(', ');
+    if(k==='aed'){i=[t.indoor==='no'?'draußen':t.indoor==='yes'?'im Gebäude':'',sauber(t['defibrillator:location:de']||t['defibrillator:location']).replace(/^(.{100}\S*).*$/,'$1 …')].filter(Boolean).join(', ');n='';}
+    if(k==='spielplatz'&&!/platz|park/i.test(n))n=n?'Spielplatz '+n:'';
+    if(!n)n=OHNE[k]||'';if(!n)continue;
+    const stadt=sauber(t['addr:city']).replace(/ \(.*| an der .*| am .*/,''),G=stadt!==g&&orte.some(o=>o[0]===stadt)?stadt:g; // Anschrift gewinnt an der Gemeindegrenze
+    const hier=orte.filter(o=>o[0]===G&&o[4]).map(o=>[km(c.lat,c.lon,o[2],o[3]),o[1]]).sort((a,b)=>a[0]-b[0])[0];
+    let o=hier&&hier[0]<4?hier[1]:G;if(o.startsWith(G))o=G;if(k==='rathaus'&&n==='Rathaus')n='Rathaus '+o;
+    let h=zeiten(sauber(t.opening_hours));if(f[0]==='Notfallpraxis')h='';if(/^temporar(il)?y closed/i.test(h)){h='';i='Zurzeit geschlossen';}if(h&&FEIERTAG_ZU.test(k)&&f[0]!=='Geldautomat'&&!/PH|24\/7/.test(h))h=h.replace(/;\s*$/,'')+'; PH off';
+    const x={k,n,g:G};if(o!==G)x.o=o;
+    const s=sauber((t['addr:street']||t['addr:place']||'')+' '+(t['addr:housenumber']||''));if(s)x.s=s;if(/^\d{5}$/.test(t['addr:postcode']||''))x.z=t['addr:postcode'];
+    x.lat=+c.lat.toFixed(5);x.lng=+c.lon.toFixed(5);
+    const p=telefon(t),w=seite(t);if(h)x.h=h;if(p)x.p=p;if(w)x.w=w;if(f.length)x.f=f;if(i)x.i=i;
+    roh.push(x);
+  }
+  // Dubletten: gleiche Rubrik, gleicher Name und nah beieinander; Automat an der eigenen Bank
+  const o=[];
+  for(const x of roh.sort((a,b)=>Object.keys(b).length-Object.keys(a).length)){
+    const nah=x.k==='spielplatz'||x.k==='wc'?.03:x.k==='aed'?.02:.15;
+    const y=o.find(y=>y.k===x.k&&km(x.lat,x.lng,y.lat,y.lng)<nah&&(platt(y.n)===platt(x.n)||(x.k==='geld'&&platt(y.n).slice(0,6)===platt(x.n).slice(0,6))||(x.k!=='geld'&&x.p&&x.p===y.p)));
+    if(!y){o.push(x);continue;}
+    for(const f of['s','z','h','p','w','i'])if(!y[f]&&x[f]&&!(x.k==='geld'&&f==='h'))y[f]=x[f];
+    if(x.f)y.f=[...new Set([...(y.f||[]),...x.f])];
+  }
+  return o.sort((a,b)=>a.k.localeCompare(b.k)||a.g.localeCompare(b.g,'de')||a.n.localeCompare(b.n,'de'));
+}

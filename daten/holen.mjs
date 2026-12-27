@@ -1,7 +1,8 @@
-// Holt einmal pro Woche Supermärkte und Teilorte (OpenStreetMap, ODbL) und Ladestationen
+// Holt einmal pro Woche Supermärkte, Teilorte und das Ortsverzeichnis (OpenStreetMap, ODbL) und Ladestationen
 // (Ladesäulenregister der Bundesnetzagentur, CC BY 4.0) für den Ostalbkreis.
 // Läuft als GitHub Action. Kommt zu wenig an, bleibt die alte Datei stehen.
 import fs from 'node:fs';
+import {verzeichnis,ABFRAGE} from './verzeichnis.mjs';
 
 export function csvZeile(l){
   const o=[];let s='',q=false;
@@ -66,6 +67,7 @@ async function overpass(q,fertig){
 }
 const KREIS='[out:json][timeout:120];area["name"="Ostalbkreis"]["admin_level"="6"]->.a;rel(area.a)["boundary"="administrative"]["admin_level"="8"];foreach->.g(.g out tags;.g map_to_area->.x;';
 const orte=()=>overpass(KREIS+'node["place"~"^(town|suburb|quarter|village|hamlet|neighbourhood)$"](area.x);out;);',e=>schreiben('daten/orte.json',teilorte(e),500));
+const orteVerzeichnis=()=>overpass(KREIS+ABFRAGE+');',e=>schreiben('daten/verzeichnis.json',verzeichnis(e,JSON.parse(fs.readFileSync('daten/orte.json','utf8')).items),1200));
 async function maerkte(){
   return overpass(KREIS+'nwr["shop"="supermarket"](area.a)(area.x);out center tags;);',e=>schreiben('daten/maerkte.json',supermaerkte(e),60));
 }
@@ -76,5 +78,5 @@ async function laden(){
   schreiben('daten/laden.json',ladestationen(await r.text()),100);
 }
 if(typeof process!=='undefined'&&process.argv[1]&&process.argv[1].endsWith('holen.mjs')){
-  const e=(await Promise.allSettled([maerkte().finally(()=>orte()),laden()])).filter(x=>x.status==='rejected');e.forEach(x=>console.error(x.reason));if(e.length)process.exitCode=1;
+  const e=(await Promise.allSettled([maerkte().finally(()=>orte()).finally(()=>orteVerzeichnis()),laden()])).filter(x=>x.status==='rejected');e.forEach(x=>console.error(x.reason));if(e.length)process.exitCode=1;
 }
