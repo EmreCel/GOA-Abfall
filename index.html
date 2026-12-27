@@ -703,12 +703,12 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
   <div class="fuss">
     <a href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp">Veranstaltung melden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><br>
-    <a href="muellabfuhr/">Alle Gemeinden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
+    <a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
     <a href="https://ec-syncora.de">Gebaut in Mögglingen von EC-Syncora</a>
   </div>
 </div>
 
-<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="muellabfuhr/">Alle Gemeinden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
+<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
 <nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
   <button class="nav-item" id="nav-muell" onclick="switchTab('muell')"><i class="ti ti-trash"></i><span class="nav-label">Müll</span></button>
@@ -1852,7 +1852,7 @@ async function loadDepartures(showLoader=true){
     container.innerHTML='<div class="card leer"><p>Abfahrten gerade nicht erreichbar.</p><button class="btn-secondary" onclick="loadDepartures(true)"><i class="ti ti-refresh"></i>Nochmal versuchen</button></div>';
   }
 }
-const gleis=d=>d.platform?(/^(RE|RB|MEX|IC|EC|S\d|\d{3,4}$)/i.test(d.line)&&busHalt&&busHalt.zug?', Gleis ':', Steig ')+d.platform:'';
+const gleis=d=>d.platform?(/^(RE|RB|RS|MEX|IC|EC|S\d|\d{3,4}$)/i.test(d.line)&&busHalt&&busHalt.zug?', Gleis ':', Steig ')+d.platform:'';
 const inZeit=m=>m<=0?'jetzt':m<60?`in ${m} Min`:`in ${Math.floor(m/60)} Std${m%60?' '+m%60+' Min':''}`;
 function updateNextBanner(){
   const banner=document.getElementById('bus-next-banner');
@@ -1908,7 +1908,7 @@ function renderDepartureList(deps,now){
 }
 function getBusLineColor(name){
   const n=(name||'').toUpperCase();
-  if(/^(RE|RB|MEX|IC|EC)/.test(n))return{bg:'#A3281B',text:'#FFFFFF'};
+  if(/^(RE|RB|RS|MEX|IC|EC)/.test(n))return{bg:'#A3281B',text:'#FFFFFF'};
   if(/^S\d/.test(n))return{bg:'#1F6B3F',text:'#FFFFFF'};
   if(n.startsWith('SEV'))return{bg:'#7A3F78',text:'#FFFFFF'};
   return{bg:'#1F5FA8',text:'#FFFFFF'};
