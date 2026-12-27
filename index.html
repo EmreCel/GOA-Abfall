@@ -715,12 +715,12 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
   <div class="fuss">
     <a href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp">Veranstaltung melden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><br>
-    <a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
+    <a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
     <a href="https://ec-syncora.de">Gebaut in Mögglingen von EC-Syncora</a>
   </div>
 </div>
 
-<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
+<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
 <dialog id="inst-blatt" aria-labelledby="inst-titel"></dialog>
 <nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
@@ -3197,6 +3197,8 @@ async function kachelOrte(){
     return r?`<span><b>${t}</b><span>${escHtml(r.x.n)}</span><em>${r.s.kurz}</em></span>`:'';}).join('');
   kachel('k-orte',{icon:'ti-map-pin',titel:'Ärzte, Läden, Ämter',los:()=>{vzKat='';essenTeil('alle');switchTab('essen');},innen:z?`<span class="k-fahrten k-orte">${z}</span>`:'',wert:'Orte in deiner Nähe',sub:''});
 }
+// Von den Seiten unter /orte/ direkt in die passende Rubrik
+if(location.hash.indexOf('#orte=')===0)addEventListener('load',()=>{const k=location.hash.slice(6);try{history.replaceState(null,'',location.pathname);}catch(e){}if(k==='markt')essenTeil('markt');else vzOeffne(VZ[k]?k:'');switchTab('essen');});
 // ── BAUSTELLEN ──
 const strTag=(t,j)=>new Date(t).toLocaleDateString('de-DE',{timeZone:'Europe/Berlin',day:'numeric',month:'long',...(j&&new Date(t).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})});
 // Tunnelwartung läuft nur in einzelnen Nächten, alles andere durchgehend.
