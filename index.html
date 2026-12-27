@@ -2130,6 +2130,9 @@ function toggleTripDetail(i){
 // GPS-Koordinaten werden auf 5 Dezimalen gerundet und NIE an einen Server gesendet —
 // der Worker liefert immer den kompletten Kreis-Datensatz, gefiltert wird lokal.
 const GASTRO_WORKER='https://ostalb-gastro.emre18celik.workers.dev';
+// Von Nutzern gemeldet, in OpenStreetMap noch alt. Gilt nur, solange dort der alte Name steht.
+const GASTRO_NEU={'node/8978962065':{alt:/^Hinz? und Kunz/,neu:{name:'Bistro Kostbar',type:'restaurant',addr:'Rathausplatz',city:'Abtsgmünd',zip:'73453'}}};
+const gastroStimmt=l=>l.map(x=>{const k=GASTRO_NEU[x.id];return k&&k.alt.test(x.name)?{id:x.id,lat:x.lat,lon:x.lon,...k.neu}:x;});
 let gastroItems=null;        // kompletter Datensatz nach erstem Laden (Session-Cache)
 let gastroUpdated=null;      // Datenstand aus dem Worker-Payload
 let gastroFilter='alle';
@@ -2220,7 +2223,7 @@ async function loadGastro(force){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     if(!data||!Array.isArray(data.items))throw new Error('Unerwartetes Datenformat');
-    gastroItems=data.items;
+    gastroItems=gastroStimmt(data.items);
     gastroUpdated=data.updated||null;
     renderGastro();
     // Öffnungsstatus nachrüsten, sobald die Lib da ist (einmaliger Re-Render)
@@ -2982,7 +2985,7 @@ function holeDaten(n){return datenHolung[n]||(datenHolung[n]=fetch(`daten/${n}.j
 let gastroHolung=null;
 function holeGastro(){
   if(gastroItems)return Promise.resolve(gastroItems);
-  return gastroHolung||(gastroHolung=fetch(GASTRO_WORKER+'/gastro').then(r=>r.json()).then(d=>{if(!Array.isArray(d.items))throw 0;gastroItems=d.items;gastroUpdated=d.updated||null;return gastroItems;}).catch(()=>null).finally(()=>{gastroHolung=null;}));
+  return gastroHolung||(gastroHolung=fetch(GASTRO_WORKER+'/gastro').then(r=>r.json()).then(d=>{if(!Array.isArray(d.items))throw 0;gastroItems=gastroStimmt(d.items);gastroUpdated=d.updated||null;return gastroItems;}).catch(()=>null).finally(()=>{gastroHolung=null;}));
 }
 function renderKacheln(){renderStart();becherZeigen();kachelMuell();kachelBus();kachelTanken();kachelLaden();kachelEssen();kachelEvents();kachelStrassen();kachelOrte();}
 setInterval(()=>{if(activeTab==='home'&&!document.hidden){renderStart();kachelBus();}},30000);
