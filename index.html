@@ -2134,6 +2134,8 @@ const GASTRO_WORKER='https://ostalb-gastro.emre18celik.workers.dev';
 const GASTRO_NEU={'node/8978962065':{alt:/^Hinz? und Kunz/,neu:{name:'Bistro Kostbar',type:'restaurant',addr:'Rathausplatz',city:'Abtsgmünd',zip:'73453'}}};
 const gastroStimmt=l=>l.map(x=>{const k=GASTRO_NEU[x.id];return k&&k.alt.test(x.name)?{id:x.id,lat:x.lat,lon:x.lon,...k.neu}:x;});
 let gastroItems=null;        // kompletter Datensatz nach erstem Laden (Session-Cache)
+// Restaurants kommen aus dem wöchentlichen Lauf wie Ärzte und Märkte, der Worker ist nur noch Ersatz
+const gastroHole=o=>fetch('daten/gastro.json',{cache:'no-cache',...o}).then(r=>{if(!r.ok)throw 0;return r;}).catch(e=>{if(e&&e.name==='AbortError')throw e;return fetch(GASTRO_WORKER+'/gastro',o);});
 let gastroUpdated=null;      // Datenstand aus dem Worker-Payload
 let gastroFilter='alle';
 let gastroRadiusKm=5;        // 0 = ganzer Kreis
@@ -2218,7 +2220,7 @@ async function loadGastro(force){
     const ctrl=new AbortController();
     const tid=setTimeout(()=>ctrl.abort(),12000);
     let res;
-    try{ res=await fetch(GASTRO_WORKER+'/gastro',{signal:ctrl.signal}); }
+    try{ res=await gastroHole({signal:ctrl.signal}); }
     finally{ clearTimeout(tid); }
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
@@ -2985,7 +2987,7 @@ function holeDaten(n){return datenHolung[n]||(datenHolung[n]=fetch(`daten/${n}.j
 let gastroHolung=null;
 function holeGastro(){
   if(gastroItems)return Promise.resolve(gastroItems);
-  return gastroHolung||(gastroHolung=fetch(GASTRO_WORKER+'/gastro').then(r=>r.json()).then(d=>{if(!Array.isArray(d.items))throw 0;gastroItems=gastroStimmt(d.items);gastroUpdated=d.updated||null;return gastroItems;}).catch(()=>null).finally(()=>{gastroHolung=null;}));
+  return gastroHolung||(gastroHolung=gastroHole().then(r=>r.json()).then(d=>{if(!Array.isArray(d.items))throw 0;gastroItems=gastroStimmt(d.items);gastroUpdated=d.updated||null;return gastroItems;}).catch(()=>null).finally(()=>{gastroHolung=null;}));
 }
 function renderKacheln(){renderStart();becherZeigen();kachelMuell();kachelBus();kachelTanken();kachelLaden();kachelEssen();kachelEvents();kachelStrassen();kachelOrte();}
 setInterval(()=>{if(activeTab==='home'&&!document.hidden){renderStart();kachelBus();}},30000);
