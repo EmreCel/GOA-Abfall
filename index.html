@@ -721,12 +721,12 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
   <div class="fuss">
     <a href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp">Veranstaltung melden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><br>
-    <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
+    <a href="muellabfuhr/">Alle Gemeinden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
     <a href="https://ec-syncora.de">Gebaut in Mögglingen von EC-Syncora</a>
   </div>
 </div>
 
-<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
+<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="muellabfuhr/">Alle Gemeinden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
 <nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
   <button class="nav-item" id="nav-muell" onclick="switchTab('muell')"><i class="ti ti-trash"></i><span class="nav-label">Müll</span></button>
@@ -1205,6 +1205,21 @@ async function loadTermineFromAPI(){
     btn.disabled=false;
     btn.innerHTML=orig;
   }
+}
+// Von ostalbapp.de/muellabfuhr/...: gewählte Straße übernehmen (gleiche Herkunft, sessionStorage).
+async function adresseVonSeite(){
+  let a=null;try{a=JSON.parse(sessionStorage.getItem('neueAdresse'));sessionStorage.removeItem('neueAdresse');}catch(e){}
+  if(!a||!a.kommune||!a.strasse)return;
+  try{
+    const r=await fetch(`${GOA_WORKER}/termine?kommune=${encodeURIComponent(a.kommune)}&strasse=${encodeURIComponent(a.strasse)}`+(a.hnr?`&hnr=${encodeURIComponent(a.hnr)}`:''));
+    if(!r.ok)throw 0;
+    const alt=lsGet('goaDeleted',[]);storageSet('goaDeleted',[]);
+    if(ingestTermine(await r.text())<0){storageSet('goaDeleted',alt);throw 0;}
+  }catch(e){showToast('Termine konnten nicht geladen werden');return;}
+  goaAddress=a;storageSet('goaSync',{ts:Date.now(),v:GOA_DATA_VERSION});
+  const c=await geocodeKommune(a.kommuneLabel);if(c){goaAddress.lat=c.lat;goaAddress.lng=c.lng;}
+  storageSet('goaAddress',goaAddress);renderGoaSavedHint();updateLocationUI();placeGoaForm();renderHome();loadWeather();spritCache=null;loadSpritPreview();initGoaAddress();
+  showToast('Gespeichert. Jetzt noch die Erinnerung einschalten');
 }
 function ingestTermine(raw){
   const txt=(raw||'').trim();
@@ -2889,7 +2904,7 @@ function init(){
   renderWSH();
   startGreeting();
   checkOnboarding();
-  loadFromDB().catch(()=>{}).then(()=>autoSyncTermine(false));
+  loadFromDB().catch(()=>{}).then(adresseVonSeite).catch(()=>{}).then(()=>autoSyncTermine(false));
   initGoaAddress();
   // App war im Hintergrund (z.B. über Nacht): "Heute/Morgen" neu berechnen + ggf. abgleichen
   document.addEventListener('visibilitychange',()=>{
