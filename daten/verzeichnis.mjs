@@ -61,6 +61,7 @@ const ERGAENZT=[
   {k:'friseur',n:'Friseur Vanessa Melber',...AB,s:'Hauptstraße 43',lat:48.89439,lng:10.00685,p:'07366 9670175'},
   {k:'bad',n:'Hallenbad Abtsgmünd',...AB,s:'Gaildorfer Straße 4',lat:48.89604,lng:10.00056,h:'Su 08:00-12:00,14:00-18:00; PH off',p:'07366 7940',w:'https://www.abtsgmuend.de/erholung-kultur/seen-baeder/hallenbad',i:'Nur sonntags für alle geöffnet'},
   {k:'werkstatt',n:'Autohaus Vogt',...AB,s:'Hohenstadter Straße 1',lat:48.89493,lng:10.00049,p:'07366 969710',w:'https://www.citroen-haendler.de/vogt-abtsgmuend/'},
+  {k:'hofladen',n:'Hofladen Hermannsfeld, Lebensmittelautomat',...AB,s:'Kirchstraße 8',lat:48.89515,lng:10.00366,h:'24/7',p:'0175 3403935',f:['Automat']},
   {k:'arzt',n:'Hausarztpraxis Christos Bomporis',g:'Waldstetten',o:'Wißgoldingen',z:'73550',s:'Herrengasse 4/1',lat:48.73022,lng:9.81057,p:'07162 27172',f:['Hausarzt']},
   {k:'arzt',n:'Dr. Ulf Krause und Veronika Ebert',g:'Waldstetten',z:'73550',s:'Hardtstraße 27',lat:48.76664,lng:9.8143,p:'07171 42590',w:'https://www.drmedkrause.de/',f:['Hausarzt']},
   {k:'arzt',n:'Dr. Axel Menden, Jessica Rogoll und Dr. Vanessa Helmer',g:'Waldstetten',z:'73550',s:'Straßdorfer Straße 2',lat:48.7662,lng:9.81959,p:'07171 42338',f:['Hausarzt']},
