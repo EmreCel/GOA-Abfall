@@ -1,10 +1,11 @@
 // Holt einmal pro Woche die Veranstaltungen aus den öffentlichen Kalendern der
 // Städte und Gemeinden. Hält die Wartezeiten aus deren robots.txt ein.
+// Schwäbisch Gmünd lehnt automatische Abrufe ab und fehlt deshalb, bis die Stadt zustimmt.
 // Antwortet eine Seite nicht, bleiben deren bisherige Einträge stehen.
 import fs from 'node:fs';
 import{parseHTML}from'linkedom';
 import rrule from'rrule';
-import{liesHw,weiterHw,liesZm,weiterZm,liesGmuend,weiterGmuend,uhrzeit,aufraeumen}from'./termine-lesen.mjs';
+import{liesHw,weiterHw,liesZm,weiterZm,uhrzeit,aufraeumen}from'./termine-lesen.mjs';
 const HW=[
   ['Abtsgmünd','https://www.abtsgmuend.de/erholung-kultur/veranstaltungen-veranstaltungsorte/veranstaltungskalender/seite-1/suche-none'],
   ['Böbingen an der Rems','https://www.boebingen.de/gemeinde/freizeit-kultur/veranstaltungskalender/seite-1/suche-none'],
@@ -56,8 +57,7 @@ async function mitZeiten(liste){ // die neue Kalenderfassung nennt die Uhrzeit n
   }
   return liste;
 }
-const auftraege=[['Aalen',aalen],['Schwäbisch Gmünd',()=>blaettern('https://www.schwaebisch-gmuend.de/veranstaltungskalender.html',liesGmuend,weiterGmuend,3,20)],
-  ...HW.map(([g,u])=>[g,async()=>mitZeiten(await blaettern(u,liesHw,weiterHw,3,12))]),...ZM.map(([g,u])=>[g,()=>blaettern(u,liesZm,weiterZm,30,8)])];
+const auftraege=[['Aalen',aalen],...HW.map(([g,u])=>[g,async()=>mitZeiten(await blaettern(u,liesHw,weiterHw,3,12))]),...ZM.map(([g,u])=>[g,()=>blaettern(u,liesZm,weiterZm,30,8)])];
 const erg=await Promise.all(auftraege.map(async([g,f])=>{
   try{const a=await f();console.log(g,a.length);return a.map(x=>({...x,g}));}
   catch(e){console.error('Übernommen vom letzten Mal:',g,e.message);return alt.items.filter(x=>x.g===g).map(x=>({bis:x.von,z:'',o:'',...x}));}
