@@ -50,6 +50,26 @@ const OHNE={polizei:'Polizei',rathaus:'Rathaus',spielplatz:'Spielplatz',wc:'Öff
 // Diese Läden, Praxen und Ämter haben an Feiertagen zu, auch wenn das im Eintrag fehlt
 const FEIERTAG_ZU=/^(arzt|zahnarzt|therapie|tierarzt|apotheke|metzger|drogerie|getraenke|baumarkt|geld|friseur|werkstatt|fahrrad|rathaus|buecherei|optik)$/;
 const VERKAUF={milk:'Milch',eggs:'Eier',meat:'Fleisch',sausage:'Wurst',sausages:'Wurst',cheese:'Käse',honey:'Honig',potatoes:'Kartoffeln',potato:'Kartoffeln',noodles:'Nudeln',nudeln:'Nudeln',ice:'Eis',ice_cream:'Eis',icecream:'Eis',apple_juice:'Apfelsaft'};
+// Von Nutzern gemeldet und bei Betrieb oder Gemeinde nachgeschlagen: fehlt (noch) in OpenStreetMap
+const AB={g:'Abtsgmünd',z:'73453'};
+const ERGAENZT=[
+  {k:'arzt',n:'Praxis Matthias Eh, Dr. Stefanie Rozsnoki',...AB,s:'Hauptstraße 26',lat:48.89226,lng:10.00349,p:'07366 6361',w:'https://praxis-eh.de/',f:['Hausarzt']},
+  {k:'arzt',n:'Hausarztpraxis Özlem Akçay und Ahmet Gönen',...AB,s:'Rathausplatz 3',lat:48.89375,lng:10.00467,p:'07366 7041053',w:'https://praxisag.de/',f:['Hausarzt']},
+  {k:'zahnarzt',n:'Zahnarztpraxis Oana Cuiava',...AB,s:'Hauptstraße 22',lat:48.89252,lng:10.00261,p:'07366 9223202',w:'https://www.cuiava-za.de/'},
+  {k:'zahnarzt',n:'Zahnärztehaus Abtsgmünd, Dres. Günter, Krkoutli und Kollegen',...AB,s:'Kolpingstraße 8',lat:48.8896,lng:10.0056,h:'Mo-Th 08:00-12:00,13:00-19:00; Fr 08:00-12:00,13:00-18:00; PH off',p:'07366 9256090',w:'https://www.zahnaerztehaus-abtsgmuend.de/'},
+  {k:'friseur',n:'Salon Gold',...AB,s:'Osteren 10',lat:48.89615,lng:10.00986,p:'07366 5683'},
+  {k:'friseur',n:'Friseur Vanessa Melber',...AB,s:'Hauptstraße 43',lat:48.89439,lng:10.00685,p:'07366 9670175'},
+  {k:'bad',n:'Hallenbad Abtsgmünd',...AB,s:'Gaildorfer Straße 4',lat:48.89604,lng:10.00056,h:'Su 08:00-12:00,14:00-18:00; PH off',p:'07366 7940',w:'https://www.abtsgmuend.de/erholung-kultur/seen-baeder/hallenbad',i:'Nur sonntags für alle geöffnet'},
+  {k:'werkstatt',n:'Autohaus Vogt',...AB,s:'Hohenstadter Straße 1',lat:48.89493,lng:10.00049,p:'07366 969710',w:'https://www.citroen-haendler.de/vogt-abtsgmuend/'},
+];
+// Falsch geschrieben oder unvollständig in OpenStreetMap: Rubrik|Gemeinde|Name
+const BERICHTIGT={'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'Hauptstraße 49',z:'73453'}};
+export function nachtragen(liste){
+  const o=liste.map(x=>({...x,...BERICHTIGT[x.k+'|'+x.g+'|'+x.n]}));
+  // Steht der Betrieb inzwischen in OpenStreetMap, gilt der Eintrag von dort
+  for(const x of ERGAENZT)if(!o.some(y=>y.k===x.k&&(km(x.lat,x.lng,y.lat,y.lng)<.03||(y.p&&y.p.replace(/ /g,'')===x.p.replace(/ /g,''))||(y.g===x.g&&platt(y.n)===platt(x.n)))))o.push({...x});
+  return o.sort((a,b)=>a.k.localeCompare(b.k)||a.g.localeCompare(b.g,'de')||a.n.localeCompare(b.n,'de'));
+}
 export function verzeichnis(elemente,orte){
   let g='';const roh=[];
   for(const e of elemente){
@@ -95,5 +115,5 @@ export function verzeichnis(elemente,orte){
     for(const f of['s','z','h','p','w','i'])if(!y[f]&&x[f]&&!(x.k==='geld'&&f==='h'))y[f]=x[f];
     if(x.f)y.f=[...new Set([...(y.f||[]),...x.f])];
   }
-  return o.sort((a,b)=>a.k.localeCompare(b.k)||a.g.localeCompare(b.g,'de')||a.n.localeCompare(b.n,'de'));
+  return nachtragen(o);
 }
