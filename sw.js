@@ -1,5 +1,5 @@
-const CACHE_NAME = 'muelltonne-v12';
-const SW_VERSION = 'v12';
+const CACHE_NAME = 'muelltonne-v13';
+const SW_VERSION = 'v13';
 // Worker, der Push-Nachrichten verschickt und die "pending"-Texte vorhält.
 const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
 // App-Shell: wird beim Install vorgeladen → App startet offline
@@ -10,7 +10,15 @@ const PRECACHE = [
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './opening_hours.min.js'
+  './opening_hours.min.js',
+  './fonts.css',
+  './tabler-icons.min.css',
+  './fonts/tabler-icons.woff2?v3.19.0',
+  './fonts/fraunces-var.woff2',
+  './fonts/instrument-sans-v4-latin_latin-ext-regular.woff2',
+  './fonts/instrument-sans-v4-latin_latin-ext-500.woff2',
+  './fonts/instrument-sans-v4-latin_latin-ext-600.woff2',
+  './fonts/instrument-sans-v4-latin_latin-ext-700.woff2'
 ];
 // Live-Daten NIEMALS aus dem Cache servieren — veraltete
 // Abfahrtszeiten oder Spritpreise sind schlimmer als eine

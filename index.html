@@ -10,10 +10,8 @@
 <title>Ostalb App</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tabler-icons.min.css">
+<link rel="stylesheet" href="fonts.css">
 <style>
 :root {
   --bg:        #F6F4EE;
@@ -382,6 +380,7 @@ select.sm{width:auto;padding:5px 10px;font-size:12px;border-radius:10px}
 <div id="view-muell" class="view">
   <div class="chip-bar" id="filter-bar"></div>
   <div id="muell-stats"></div>
+  <div id="muell-share"></div>
   <div id="muell-upcoming"></div>
   <div class="section-label" id="past-label" style="display:none">Vergangene Termine</div>
   <div id="muell-past"></div>
@@ -1082,6 +1081,8 @@ function renderMuell(){
   const done=visible.filter(p=>daysUntil(p.date)<0).length;
   document.getElementById('muell-stats').innerHTML=pickups.length?
     `<div class="card" style="margin:0 16px 4px"><div class="stats-row"><div class="stat-box"><div class="stat-num">${soon}</div><div class="stat-lbl">Nächste 7 Tage</div></div><div class="stat-box"><div class="stat-num">${total}</div><div class="stat-lbl">Ausstehend</div></div><div class="stat-box"><div class="stat-num">${done}</div><div class="stat-lbl">Erledigt</div></div></div></div>`:'';
+  document.getElementById('muell-share').innerHTML=total?
+    `<div style="margin:8px 16px 0"><button class="btn-secondary" onclick="shareTermine()"><i class="ti ti-send"></i>Termine an Nachbarn schicken</button></div>`:'';
   const upEl=document.getElementById('muell-upcoming');
   if(!upcoming.length){
     upEl.innerHTML='<div class="empty-state"><i class="ti ti-calendar-off"></i><p>Keine Termine.<br>Unter „Mehr" hinzufügen.</p></div>';
@@ -1099,6 +1100,19 @@ function renderMuell(){
     pastLabel.style.display='block';
     pastEl.innerHTML=`<div class="card" style="margin:0 16px;overflow:hidden">${past.slice().reverse().slice(0,8).map(p=>renderPickupRow(p,true,0)).join('')}</div>`;
   } else{pastLabel.style.display='none';pastEl.innerHTML='';}
+}
+
+// Teilt die nächsten Termine als Text. Bewusst nur mit Ortsname, OHNE Straße.
+async function shareTermine(){
+  const next=pickups.filter(p=>!hiddenTypes.includes(p.type)&&daysUntil(p.date)>=0).slice(0,5);
+  if(!next.length){showToast('Keine Termine zum Teilen');return;}
+  const ort=(goaAddress&&goaAddress.kommuneLabel)?` in ${goaAddress.kommuneLabel}`:'';
+  const text=`Unsere nächsten Abfuhrtermine${ort}:\n${next.map(p=>`${fmtDateShort(p.date)} ${pickupLabel(p)}`).join('\n')}\n\nTermine für deine Straße mit Erinnerung aufs Handy, kostenlos: https://ostalbapp.de`;
+  if(navigator.share){
+    try{await navigator.share({text});return;}
+    catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
 }
 
 function renderPickupRow(p,isPast,idx){
