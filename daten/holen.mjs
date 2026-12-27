@@ -1,4 +1,4 @@
-// Holt einmal pro Woche Supermärkte (OpenStreetMap, ODbL) und Ladestationen
+// Holt einmal pro Woche Supermärkte und Teilorte (OpenStreetMap, ODbL) und Ladestationen
 // (Ladesäulenregister der Bundesnetzagentur, CC BY 4.0) für den Ostalbkreis.
 // Läuft als GitHub Action. Kommt zu wenig an, bleibt die alte Datei stehen.
 import fs from 'node:fs';
@@ -47,12 +47,27 @@ function schreiben(datei,items,min){
   if(alt&&items.length<alt.items.length*.7)throw new Error(`${datei}: auffällig weniger als vorher`);
   fs.writeFileSync(datei,JSON.stringify({updated:new Date().toISOString().slice(0,10),items}));console.log(datei,items.length);
 }
-async function maerkte(){
-const q='[out:json][timeout:120];area["name"="Ostalbkreis"]["admin_level"="6"]->.a;rel(area.a)["boundary"="administrative"]["admin_level"="8"];foreach->.g(.g out tags;.g map_to_area->.x;nwr["shop"="supermarket"](area.a)(area.x);out center tags;);';let letzter;
+// Teilorte und Weiler je Gemeinde: [Gemeinde, Name, Breite, Länge, 1 = größerer Ort]
+export function teilorte(elemente){
+  let g='';const o=[],da=new Set();
+  for(const e of elemente){
+    const t=e.tags||{};if(t.boundary){g=t.name.replace(/ \(.*| an der .*| am .*/,'');continue;}
+    const n=(t.name||'').replace(/ \(.*/,'').trim(),k=g+'|'+n;if(!g||!n||da.has(k))continue;da.add(k);
+    o.push([g,n,+e.lat.toFixed(3),+e.lon.toFixed(3),/^(town|suburb|quarter|village)$/.test(t.place)?1:0]);
+  }
+  return o.sort((a,b)=>a[0].localeCompare(b[0],'de')||b[4]-a[4]||a[1].localeCompare(b[1],'de'));
+}
+async function overpass(q,fertig){
+  let letzter;
   for(const h of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
-    try{const r=await fetch(h,{method:'POST',headers:{...KOPF,'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw new Error(h+' '+r.status);return schreiben('daten/maerkte.json',supermaerkte((await r.json()).elements),60);}catch(e){letzter=e;}
+    try{const r=await fetch(h,{method:'POST',headers:{...KOPF,'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});if(!r.ok)throw new Error(h+' '+r.status);return fertig((await r.json()).elements);}catch(e){letzter=e;}
   }
   throw letzter;
+}
+const KREIS='[out:json][timeout:120];area["name"="Ostalbkreis"]["admin_level"="6"]->.a;rel(area.a)["boundary"="administrative"]["admin_level"="8"];foreach->.g(.g out tags;.g map_to_area->.x;';
+const orte=()=>overpass(KREIS+'node["place"~"^(town|suburb|quarter|village|hamlet|neighbourhood)$"](area.x);out;);',e=>schreiben('daten/orte.json',teilorte(e),500));
+async function maerkte(){
+  return overpass(KREIS+'nwr["shop"="supermarket"](area.a)(area.x);out center tags;);',e=>schreiben('daten/maerkte.json',supermaerkte(e),60));
 }
 async function laden(){
   const s='https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.html';
@@ -61,5 +76,5 @@ async function laden(){
   schreiben('daten/laden.json',ladestationen(await r.text()),100);
 }
 if(typeof process!=='undefined'&&process.argv[1]&&process.argv[1].endsWith('holen.mjs')){
-  const e=(await Promise.allSettled([maerkte(),laden()])).filter(x=>x.status==='rejected');e.forEach(x=>console.error(x.reason));if(e.length)process.exitCode=1;
+  const e=(await Promise.allSettled([maerkte().finally(()=>orte()),laden()])).filter(x=>x.status==='rejected');e.forEach(x=>console.error(x.reason));if(e.length)process.exitCode=1;
 }
