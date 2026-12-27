@@ -59,16 +59,24 @@ strong{color:var(--text);font-weight:600}
   verarbeitet, darunter Ihre <strong>IP-Adresse</strong>, Datum/Uhrzeit, abgerufene Datei und
   Browsertyp. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer
   sicheren, funktionsfähigen Bereitstellung). Dabei kann eine Übermittlung in die USA erfolgen.
+  GitHub nimmt nach eigenen Angaben am EU-US Data Privacy Framework teil (Art. 45 DSGVO).
+  Auch Ladestationen, Supermärkte und Veranstaltungen lädt die App von dort.
 </p>
 
 <h2>4. Eigene Server-Schnittstellen (Cloudflare Workers)</h2>
 <p>
-  Abfuhrtermine, Kraftstoffpreise und Fahrplandaten werden nicht direkt vom Endgerät, sondern über
+  Abfuhrtermine, Kraftstoffpreise, Fahrplandaten und das Verzeichnis der Restaurants werden nicht direkt vom Endgerät, sondern über
   eigene Vermittlungs-Schnittstellen („Worker") bei Cloudflare (Cloudflare, Inc., USA) abgerufen.
   Dabei wird Ihre IP-Adresse kurzzeitig verarbeitet, ausschließlich zur Begrenzung der Anfragerate
   (Schutz vor Missbrauch). Ein dauerhaftes Speichern oder Zusammenführen findet nicht statt.
   Vorteil dieses Aufbaus: Ihre IP-Adresse wird <strong>nicht</strong> direkt an die nachgelagerten
   Datenquellen (GOA/abfall.io, Tankerkönig, EFA-BW) übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+  Cloudflare nimmt nach eigenen Angaben am EU-US Data Privacy Framework teil (Art. 45 DSGVO).
+</p>
+<p>
+  <strong>Bus &amp; Bahn:</strong> Für Haltestellen und Abfahrten werden die ungefähre Lage der gewählten
+  Gemeinde, Ihre Sucheingabe, die gewählte Haltestelle sowie Start, Ziel und Zeit einer Verbindung an
+  die Schnittstelle gesendet und ohne Ihre IP-Adresse an die EFA-BW weitergegeben.
 </p>
 <p>
   <strong>Reichweitenmessung:</strong> Zur Ermittlung der Nutzung kommt Cloudflare Web Analytics zum
@@ -99,12 +107,27 @@ strong{color:var(--text);font-weight:600}
   und Terminen an die von Ihnen gewählte App übergeben. Ihre Straße ist darin nicht enthalten.
 </p>
 
+<h3>Links zu anderen Anbietern</h3>
+<p>
+  Manche Schaltflächen öffnen Seiten anderer Anbieter, etwa Google Maps oder Apple Karten für die
+  Navigation, die Seiten der Gemeinden bei Veranstaltungen oder PayPal für ein freiwilliges Trinkgeld.
+  Daten werden dorthin erst übertragen, wenn Sie den Link antippen. Ab dann gelten die
+  Datenschutzhinweise des jeweiligen Anbieters.
+</p>
+<h3>Kontakt per E-Mail</h3>
+<p>
+  Schreiben Sie uns, verarbeiten wir Ihre Angaben, um die Nachricht zu beantworten, und löschen sie,
+  sobald sie dafür nicht mehr nötig sind. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+</p>
+
 <h2>6. Standortdaten (GPS)</h2>
 <p>
-  Im Bereich „Tanken" können Sie über einen Button optional Ihren aktuellen Standort verwenden, um
-  Kraftstoffpreise in Ihrer Umgebung anzuzeigen. Die Standortabfrage erfolgt <strong>nur nach Ihrer
-  ausdrücklichen Aktion</strong> und nach Freigabe durch Ihr Gerät. Die Koordinaten werden einmalig
-  zur Preisabfrage verwendet und <strong>nicht dauerhaft gespeichert</strong>. Rechtsgrundlage:
+  Bei Tankstellen, Ladestationen, Restaurants, Supermärkten und Wertstoffhöfen können Sie über einen
+  Button optional Ihren aktuellen Standort verwenden, um Ergebnisse in Ihrer Nähe zu sehen. Die Standortabfrage erfolgt <strong>nur nach Ihrer
+  ausdrücklichen Aktion</strong> und nach Freigabe durch Ihr Gerät. Die Entfernungen
+  berechnet Ihr Gerät selbst. Nur für die Kraftstoffpreise werden die Koordinaten an unsere
+  Schnittstelle gesendet, dort auf etwa einen Kilometer gerundet und so an Tankerkönig weitergegeben.
+  Sie werden <strong>nicht dauerhaft gespeichert</strong>. Rechtsgrundlage:
   Art. 6 Abs. 1 lit. a DSGVO (Einwilligung durch Betätigen des Buttons); Sie können dies durch
   erneutes Antippen jederzeit beenden.
 </p>
@@ -112,10 +135,10 @@ strong{color:var(--text);font-weight:600}
 <h2>7. Lokale Speicherung auf Ihrem Gerät</h2>
 <p>
   Ihre Einstellungen, der gewählte Ort/die Adresse sowie Ihre gespeicherten Abfuhrtermine werden
-  ausschließlich <strong>lokal auf Ihrem Gerät</strong> (localStorage / IndexedDB) gespeichert. Diese
-  Daten werden nicht an uns übertragen und verlassen Ihr Gerät nicht. Lediglich die für den Abruf des
-  Kalenders nötigen Auswahl-Kennungen (Gemeinde, Straße) werden an die unter Punkt 4 genannte
-  Schnittstelle gesendet. Das Speichern dient ausschließlich der von Ihnen aufgerufenen Funktion
+  ausschließlich <strong>lokal auf Ihrem Gerät</strong> (localStorage / IndexedDB) gespeichert, ebenso
+  Ihre gemerkte Haltestelle. Übertragen werden davon nur die für den Abruf des Kalenders nötigen
+  Auswahl-Kennungen (Gemeinde, Straße, Hausnummer) an die unter Punkt 4 genannte Schnittstelle und,
+  wenn Sie Erinnerungen einschalten, die unter Punkt 8 genannten Daten. Das Speichern dient ausschließlich der von Ihnen aufgerufenen Funktion
   (§ 25 Abs. 2 TDDDG – unbedingt erforderlich). Sie können diese Daten in der App jederzeit löschen
   oder durch Entfernen der Web-App/Leeren des Browser-Speichers entfernen.
 </p>
@@ -155,7 +178,7 @@ strong{color:var(--text);font-weight:600}
 <p>
   Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist:<br>
   <strong>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg</strong>,
-  Lautenschlagerstraße 20, 70173 Stuttgart,
+  Heilbronner Straße 35, 70191 Stuttgart,
   <a href="https://www.baden-wuerttemberg.datenschutz.de" target="_blank" rel="noopener">www.baden-wuerttemberg.datenschutz.de</a>.
 </p>
 
