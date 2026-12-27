@@ -287,7 +287,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=23">
+<link rel="stylesheet" href="app.css?v=24">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -708,16 +708,16 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <h3>Gefällt dir die App?</h3>
     <div id="kaffee-geld"><p>Sie ist kostenlos und hat keine Werbung. Wenn sie dir hilft, gib mir einen Kaffee aus.</p>
     <a class="btn-primary" id="kaffee-link" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a></div>
-    <p>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></p>
   </div>
   <div class="fuss">
     <a href="mailto:info@ec-syncora.de?subject=Veranstaltung%20f%C3%BCr%20die%20OstalbApp">Veranstaltung melden</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><br>
-    <a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><br>
-    <a href="https://ec-syncora.de">Gebaut in Mögglingen von EC-Syncora</a>
+    <a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
   </div>
 </div>
+<!-- Steht unter jedem Bereich, auch unter neuen. Am Rechner übernimmt das die breite Fußzeile. -->
+<footer class="app-fuss"><p>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></p><p><a href="https://ec-syncora.de" target="_blank" rel="noopener">Gebaut in Mögglingen von EC-Syncora</a></p></footer>
 
-<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
+<footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a><br>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a href="mailto:info@ec-syncora.de?subject=Fehler%20in%20der%20OstalbApp">Fehler melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
 <dialog id="kaffee-blatt" class="blatt" aria-labelledby="kaffee-titel"><div class="inst-innen"><button class="icon-btn inst-zu" aria-label="Schließen" onclick="kaffeeZu()"><i class="ti ti-x"></i></button><img class="b-tag" src="bilder/becher-tag.webp" width="336" height="240" alt="" loading="lazy"><img class="b-nacht" src="bilder/becher-nacht.webp" width="336" height="240" alt="" loading="lazy"><h2 id="kaffee-titel">Gib mir einen Kaffee aus</h2><p>Ich bin Emre aus Mögglingen und baue die OstalbApp in meiner Freizeit. Sie bleibt kostenlos und ohne Werbung. Wenn sie dir hilft, freue ich mich über ein Trinkgeld.</p><a class="btn-primary" id="kaffee-paypal" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a></div></dialog>
 <dialog id="inst-blatt" aria-labelledby="inst-titel"></dialog>
 <nav class="tab-island" aria-label="Bereiche">
@@ -3255,12 +3255,6 @@ document.getElementById('kaffee-blatt').addEventListener('click',e=>{if(e.target
 // PayPal.Me-Adresse für Trinkgeld. Leer = Knopf bleibt unsichtbar.
 const TRINKGELD='https://paypal.me/vntsz';
 if(TRINKGELD)document.getElementById('kaffee-link').href=document.getElementById('kaffee-paypal').href=TRINKGELD;
-else{
-  document.getElementById('kaffee-geld').style.display='none';
-  document.querySelector('#kaffee h3').textContent='Eigene Website oder App?';
-  document.querySelector('#kaffee>p').firstChild.textContent='Ich entwickle beides für Betriebe und Vereine in der Region. ';
-  document.querySelector('#kaffee>p a').textContent='Zu EC-Syncora';
-}
 // ── INIT — bleibt IMMER ganz am Ende. Erst hier sind alle const/let initialisiert. ──
 function init(){
   document.getElementById('add-date').value=busNowParts().date;
