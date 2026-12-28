@@ -83,7 +83,8 @@ const ERGAENZT=[
   {k:'zahnarzt',n:'Zahnarzt Gregor Waldenmaier',g:'Schechingen',z:'73579',s:'Raiffeisenstraße 2',lat:48.87362,lng:9.91861,p:'07175 5447'},
 ];
 // Falsch geschrieben oder unvollständig in OpenStreetMap: Rubrik|Gemeinde|Name
-const BERICHTIGT={'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'Hauptstraße 49',z:'73453'}};
+const BERICHTIGT={'metzger|Hüttlingen|Zanken':{n:'Metzgerei Mäurer im Landgasthaus Zanken',g:'Abtsgmünd',o:undefined,s:'Zanken 1',z:'73453',h:'Tu,Th 08:30-13:00; We 08:30-13:00,14:30-17:30; Fr 08:30-13:00,14:00-17:30; Sa 07:30-12:00; PH off',p:'07366 6329',w:'https://www.zanken.de/'},
+  'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'Hauptstraße 49',z:'73453'}};
 export function nachtragen(liste){
   const o=liste.map(x=>({...x,...BERICHTIGT[x.k+'|'+x.g+'|'+x.n]}));
   // Steht der Betrieb inzwischen in OpenStreetMap, gilt der Eintrag von dort
