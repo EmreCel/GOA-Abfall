@@ -399,3 +399,16 @@ details.card summary>span:not(.mini):not(.wann){min-width:0;flex:1}details.card 
 @media(max-width:350px){#kontakt .zwei{grid-template-columns:1fr}}
 @media(min-width:800px){.klapp-liste{margin:0 0 16px}.klapp summary:hover{background:var(--bg3)}#view-mehr .settings-section{margin-bottom:0!important}#view-mehr .quicklinks{max-width:none}}
 @media(prefers-reduced-motion:reduce){.klapp summary>i:last-child{transition:none}}
+
+/* Ersteinrichtung: gilt die Straße für alle Häuser, braucht es das Feld nicht */
+#home-setup #goa-hnr-row.egal{display:none!important}
+/* Vom gedruckten Flyer: Frage und Adresse sofort sichtbar, das Modell erscheint nach dem Einrichten */
+body.flyer #goa-form>h3,body.flyer #goa-form>h3+div,#st-typ{display:none}
+@media(max-width:799px){
+body.flyer #scene .alb{display:none}
+body.flyer #scene{position:relative;height:auto;min-height:0;padding-bottom:14px}
+body.flyer #scene .sc-text{padding-right:150px}
+body.flyer #st-typ{display:block;position:absolute;right:14px;bottom:0;width:136px;height:auto;z-index:4}
+}
+@media(min-width:800px){body.flyer #st-titel{font-size:64px}}
+.inst-innen .mail-adr{font-size:22px;font-weight:560;letter-spacing:-.02em;color:var(--text)!important;user-select:all;overflow-wrap:anywhere}#mail-blatt .btn-primary,#mail-blatt .btn-secondary{width:100%;text-decoration:none;color:var(--text)}#mail-blatt .btn-primary{color:var(--auf);margin-bottom:10px}

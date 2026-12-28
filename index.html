@@ -287,7 +287,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=25">
+<link rel="stylesheet" href="app.css?v=26">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -309,7 +309,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 
 <div id="view-home" class="view active">
   <section id="scene" class="start">
-    <div class="sc-text"><h1 id="st-titel">Deine Ostalb</h1><p id="st-sub">Müll, Bus, Tanken und Essen auf einen Blick</p></div>
+    <img id="st-typ" src="bilder/typ.webp" width="376" height="410" alt="" hidden><div class="sc-text"><h1 id="st-titel">Deine Ostalb</h1><p id="st-sub">Müll, Bus, Tanken und Essen auf einen Blick</p></div>
     <div class="alb"><img class="tag" src="bilder/szene-tag.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, fahrendem Zug, Bus und Booten auf dem See" loading="lazy"><img class="nacht" src="bilder/szene-nacht.webp" width="1440" height="983" alt="Modell der Ostalb mit Ipf, Albtrauf und Burgruine, Dorf mit Kirche, fahrendem Zug, Bus und Booten auf dem See, bei Nacht" loading="lazy"><canvas id="alb-film" aria-hidden="true"></canvas>
       <button id="becher" hidden aria-haspopup="dialog" onclick="kaffeeAuf()"><span class="b-bild" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M14 28c-5-5 5-9 0-14s3-8 1-12"/><path d="M25 28c-5-5 5-9 0-14s3-8 1-12"/></svg><img class="b-tag" src="bilder/becher-tag.webp" width="336" height="240" alt=""><img class="b-nacht" src="bilder/becher-nacht.webp" width="336" height="240" alt=""></span><span class="b-text">Kaffee ausgeben</span></button></div>
   </section>
@@ -615,7 +615,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
       <p id="hnr-hinweis" hidden>Passt so: In deiner Straße gelten die Termine für alle Häuser.</p>
     </div>
     <button class="btn-primary" id="goa-load-btn" onclick="loadTermineFromAPI()" style="display:none">
-      <i class="ti ti-calendar-down" style="margin-right:6px;vertical-align:-1px"></i>Termine laden
+      <i class="ti ti-calendar-down" style="margin-right:6px;vertical-align:-1px"></i>Termine zeigen
     </button>
     <div id="goa-saved-hint" style="display:none;font-size:14.5px;color:var(--text3);margin-top:10px"></div>
   </div></div>
@@ -746,6 +746,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 
 <footer class="desk-fuss"><span>Gebaut in Mögglingen von <a href="https://ec-syncora.de">EC-Syncora</a><br>Du brauchst selbst eine Website oder App? <a href="https://ec-syncora.de" target="_blank" rel="noopener">Ich baue sie dir.</a></span><span><a href="veranstaltungen/">Veranstaltungen nach Ort</a><a href="muellabfuhr/">Müllabfuhr nach Ort</a><a href="orte/">Ärzte und Läden nach Ort</a><a data-mail="problem">Problem melden</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span></footer>
 <dialog id="kaffee-blatt" class="blatt" aria-labelledby="kaffee-titel"><div class="inst-innen"><button class="icon-btn inst-zu" aria-label="Schließen" onclick="kaffeeZu()"><i class="ti ti-x"></i></button><img class="b-tag" src="bilder/becher-tag.webp" width="336" height="240" alt="" loading="lazy"><img class="b-nacht" src="bilder/becher-nacht.webp" width="336" height="240" alt="" loading="lazy"><h2 id="kaffee-titel">Gib mir einen Kaffee aus</h2><p>Ich bin Emre aus Mögglingen und baue die OstalbApp in meiner Freizeit. Sie bleibt kostenlos und ohne Werbebanner. Wenn sie dir hilft, freue ich mich über ein Trinkgeld.</p><a class="btn-primary" id="kaffee-paypal" target="_blank" rel="noopener"><i class="ti ti-coffee" aria-hidden="true"></i>Trinkgeld über PayPal</a></div></dialog>
+<dialog id="mail-blatt" class="blatt" aria-labelledby="mail-titel"><div class="inst-innen"><button class="icon-btn inst-zu" aria-label="Schließen" onclick="this.closest('dialog').close()"><i class="ti ti-x"></i></button><h2 id="mail-titel">Problem melden</h2><p id="mail-text"></p><p class="mail-adr">info@ec-syncora.de</p><button class="btn-primary" id="mail-kopie" onclick="mailKopieren(this)">Adresse kopieren</button><a class="btn-secondary" id="mail-los">E-Mail-Programm öffnen</a></div></dialog>
 <dialog id="inst-blatt" aria-labelledby="inst-titel"></dialog>
 <nav class="tab-island" aria-label="Bereiche">
   <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="ti ti-home-2"></i><span class="nav-label">Start</span></button>
@@ -821,6 +822,10 @@ function mitgabe(){
   }catch(e){}
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
 })();
+
+// Vom gedruckten Flyer (ostalbapp.de/flyer): gleich nach der Adresse fragen, mit der Frage vom Flyer.
+const vomFlyer=location.hash==='#flyer';
+if(vomFlyer)try{history.replaceState(null,'',location.pathname);}catch(e){}
 
 let pickups     = lsGet('pickups',[]);
 let settings    = lsGet('settings',{reminderDays:1,reminderTime:'18:00',notificationsEnabled:false});
@@ -1155,6 +1160,7 @@ async function loadGoaHnr(kommune,strasse,preselect){
   const hnr=data.hnr||[];
   if(hnr.length===1&&!preselect)preselect=hnr[0].value;
   document.getElementById('hnr-hinweis').hidden=!(hnr.length===1&&/^alle/i.test(hnr[0].label));
+  hnrRow.classList.toggle('egal',hnr.length===1);
   if(hnr.length){
     fillGoaSelect(hnrSel,hnr,'Hausnummer wählen…');
     hnrRow.style.display='block';
@@ -1192,6 +1198,11 @@ function teilStrassen(sel){
   if(!teilWahl)return;const n='('+teilWahl.n,a=[...sel.options].filter(o=>o.value&&o.textContent.includes(n));if(!a.length)return;
   const g=document.createElement('optgroup');g.label=teilWahl.n;a.forEach(o=>g.append(o));sel.options[0].after(g);
 }
+// Beim ersten Einrichten auf der Startseite rückt das nächste Feld in die Bildmitte, sonst liegt es hinter der Leiste.
+function goaWeiter(id){
+  const e=document.getElementById(id);if(goaAddress||!e.closest('#home-setup')||e.style.display==='none')return;
+  e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
 async function onGoaKommuneChange(){
   const kommune=document.getElementById('goa-kommune').value;
   const strasseRow=document.getElementById('goa-strasse-row');
@@ -1204,7 +1215,7 @@ async function onGoaKommuneChange(){
   strasseSel.disabled=true;
   try{ await loadGoaStrassen(kommune,null); }
   catch(e){ strasseSel.innerHTML='<option value="">Straßen konnten nicht geladen werden</option>'; }
-  strasseSel.disabled=false;
+  strasseSel.disabled=false;goaWeiter('goa-strasse-row');
 }
 async function onGoaStrasseChange(){
   const kommune=document.getElementById('goa-kommune').value;
@@ -1218,10 +1229,11 @@ async function onGoaStrasseChange(){
   hnrSel.innerHTML='<option value="">Prüfe Hausnummern…</option>';
   try{ await loadGoaHnr(kommune,strasse,null); }
   catch(e){ hnrRow.style.display='none'; loadBtn.style.display='block'; }
+  goaWeiter(loadBtn.style.display==='none'?'goa-hnr-row':'goa-load-btn');
 }
 function onGoaHnrChange(){
   const hnrSel=document.getElementById('goa-hnr');
-  document.getElementById('goa-load-btn').style.display=hnrSel.value?'block':'none';
+  document.getElementById('goa-load-btn').style.display=hnrSel.value?'block':'none';goaWeiter('goa-load-btn');
 }
 async function loadTermineFromAPI(){
   const kommuneSel=document.getElementById('goa-kommune');
@@ -1236,7 +1248,7 @@ async function loadTermineFromAPI(){
   const kommuneLabel=kommuneSel.selectedOptions[0]?.textContent||'';
   const strasseLabel=strasseSel.selectedOptions[0]?.textContent||'';
   const hnrLabel=hnr?(hnrSel.selectedOptions[0]?.textContent||''):'';
-  const btn=document.getElementById('goa-load-btn');
+  const btn=document.getElementById('goa-load-btn'),erst=!goaAddress;
   const orig=btn.innerHTML;
   btn.disabled=true;
   btn.innerHTML='<i class="ti ti-loader-2 spin" style="margin-right:6px;vertical-align:-1px"></i>Lädt Termine…';
@@ -1265,7 +1277,7 @@ async function loadTermineFromAPI(){
     updateLocationUI();
     loadWeather();
     spritCache=null;loadSpritPreview();
-    showToast(added===0?'Termine sind aktuell':`Termine aktualisiert (${added} neu)`);
+    if(!erst)showToast(added===0?'Termine sind aktuell':`Termine aktualisiert (${added} neu)`);
     switchTab('home');
   }catch(e){
     showToast('Fehler: '+(e.message||'Laden fehlgeschlagen'));
@@ -2635,8 +2647,14 @@ const MAIL='info@ec-syncora.de',MAILS={
   idee:['Idee für die OstalbApp',()=>'Das wünsche ich mir:\n\n'],
   termin:['Veranstaltung für die OstalbApp',()=>'Titel:\nDatum und Uhrzeit:\nOrt:\nLink:']};
 const geraet=()=>(/iPhone/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':isIOSDevice()?'iPad':'Computer')+(isStandalone()?', App installiert':', im Browser')+', Fenster '+innerWidth+' x '+innerHeight+', Bereich '+(TAB_TITLES[activeTab]||'Start');
-document.querySelectorAll('[data-mail]').forEach(a=>{const setz=()=>{const[t,b]=MAILS[a.dataset.mail];a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent(b());};a.href='mailto:'+MAIL;a.addEventListener('pointerdown',setz);a.addEventListener('focus',setz);a.addEventListener('click',setz);});
-async function mailKopieren(){try{await navigator.clipboard.writeText(MAIL);showToast('E-Mail-Adresse kopiert');}catch(e){location.href='mailto:'+MAIL;}}
+document.querySelectorAll('[data-mail]').forEach(a=>{const setz=()=>{const[t,b]=MAILS[a.dataset.mail];a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t)+'&body='+encodeURIComponent(b());};a.href='mailto:'+MAIL;a.addEventListener('pointerdown',setz);a.addEventListener('focus',setz);a.addEventListener('click',e=>{setz();if(matchMedia('(hover:hover) and (pointer:fine)').matches){e.preventDefault();mailBlatt(a);}});});
+// Am Computer ist oft kein E-Mail-Programm eingerichtet, dann passiert beim Klick nichts. Deshalb dort die Adresse zeigen.
+function mailBlatt(a){
+  const d=document.getElementById('mail-blatt'),k=a.dataset.mail,t={problem:['Problem melden','Schreib mir kurz, was nicht klappt und wo in der App. Am besten mit einem Screenshot.'],idee:['Idee schicken','Schreib mir, was du dir für die App wünschst.'],termin:['Veranstaltung melden','Schreib mir Titel, Datum, Uhrzeit, Ort und einen Link.']}[k];
+  document.getElementById('mail-titel').textContent=t[0];document.getElementById('mail-text').textContent=t[1];
+  document.getElementById('mail-los').href=a.href;document.getElementById('mail-kopie').textContent='Adresse kopieren';d.showModal();
+}
+async function mailKopieren(b){try{await navigator.clipboard.writeText(MAIL);if(b)b.textContent='Kopiert';else showToast('E-Mail-Adresse kopiert');}catch(e){location.href='mailto:'+MAIL;}}
 
 // Adressauswahl: wer noch keine Termine hat, bekommt sie direkt auf der Startseite.
 function placeGoaForm(){
@@ -2911,7 +2929,9 @@ function renderStart(){
     if(feiertagBW(d))s+=', Feiertag';
     if(t&&t.sunset&&t.sunset[0]){const unter=new Date(t.sunset[0]),auf=new Date(t.sunrise[0]);s+=d<auf?`, hell ab ${hm(t.sunrise[0])} Uhr`:d<unter?`, hell bis ${hm(t.sunset[0])} Uhr`:t.sunrise[1]?`, morgen hell ab ${hm(t.sunrise[1])} Uhr`:'';}
     p.textContent=s;
-  }else{h.textContent='Deine Ostalb';p.textContent='Müll, Bus, Tanken und Essen auf einen Blick';}
+  }else if(vomFlyer){h.textContent='Welche Tonne ist morgen?';p.textContent='Wähle Ort und Straße, dann siehst du es sofort.';}
+  else{h.textContent='Deine Ostalb';p.textContent='Müll, Bus, Tanken und Essen auf einen Blick';}
+  document.body.classList.toggle('flyer',vomFlyer&&!goaAddress);document.getElementById('st-typ').hidden=!vomFlyer||!!goaAddress;
   const w=document.getElementById('kopf-wetter');
   if(w&&weatherData&&weatherData.current){const c=wCode(weatherData.current.weathercode);w.innerHTML=`<i class="ti ${c.icon}" aria-hidden="true"></i><span>${Math.round(weatherData.current.temperature_2m)}°<span class="nur-ton"> ${c.desc}</span></span>`;}
 }
