@@ -3314,7 +3314,7 @@ const ALB={"m":[[3.1138,0.82883,0.0,-0.13911],[-0.58467,2.19651,3.81924,-0.69068
   }
   function lade(){
     thema=document.documentElement.dataset.theme==='dark'?'nacht':'tag';F=ALB[thema];I=bild[thema];
-    if(!I){I=bild[thema]=new Image();I.onload=()=>{I.fertig=true;los();};I.src=ALB.quelle?ALB.quelle[thema]:`bilder/teile-${thema}.webp`;}
+    if(!I){const b=I=bild[thema]=new Image(),n=thema;b.onload=()=>{b.fertig=true;los();};b.onerror=()=>{delete bild[n];};b.src=ALB.quelle?ALB.quelle[n]:`bilder/teile-${n}.webp`;} // b statt I: beim Laden kann das Design schon gewechselt haben
   }
   function groesse(){const b=cv.clientWidth;if(!b)return;s=Math.min(1.2,b*Math.min(devicePixelRatio||1,2)/W);cv.width=Math.round(W*s);cv.height=Math.round(H*s);if(I&&I.fertig&&!lauf)male(uhr());}
   const t0=performance.now(),uhr=()=>ruhig.matches?0:(performance.now()-t0)/1000;
