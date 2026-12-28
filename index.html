@@ -2146,7 +2146,9 @@ const GASTRO_WORKER='https://ostalb-gastro.emre18celik.workers.dev';
 const GASTRO_NEU={'node/8978962065':{alt:/^Hinz? und Kunz/,neu:{name:'Bistro Kostbar',type:'restaurant',hours:'Tu-Sa 16:00+; Su[-1] 14:00+',phone:'0177 5885518',addr:'Rathausplatz',city:'Abtsgmünd',zip:'73453'}}};
 // Fehlt in OpenStreetMap ganz. Sobald es dort steht, gilt der Eintrag von dort.
 const GASTRO_DAZU=[{id:'neu/b19-bar',name:'B19 Bar',type:'bar',lat:48.89505,lon:10.00888,hours:'Mo,We-Fr 15:00-21:00; Sa,Su 12:00-21:00',phone:'0176 23906849',addr:'Hauptstraße 55',city:'Abtsgmünd',zip:'73453',alt:/^B ?19\b/i}];
-const gastroStimmt=l=>l.map(x=>{const k=GASTRO_NEU[x.id];return k&&k.alt.test(x.name)?{id:x.id,lat:x.lat,lon:x.lon,...k.neu}:x;}).concat(GASTRO_DAZU.filter(n=>!l.some(x=>n.alt.test(x.name)&&haversineKm(n.lat,n.lon,x.lat,x.lon)<1)));
+// Laut eigener Website oder Nutzern zurzeit geschlossen
+const GASTRO_ZU=['node/540872250']; // Landgasthaus Zanken, zanken.de am 28.12.2026
+const gastroStimmt=l=>l.filter(x=>!GASTRO_ZU.includes(x.id)).map(x=>{const k=GASTRO_NEU[x.id];return k&&k.alt.test(x.name)?{id:x.id,lat:x.lat,lon:x.lon,...k.neu}:x;}).concat(GASTRO_DAZU.filter(n=>!l.some(x=>n.alt.test(x.name)&&haversineKm(n.lat,n.lon,x.lat,x.lon)<1)));
 let gastroItems=null;        // kompletter Datensatz nach erstem Laden (Session-Cache)
 // Restaurants kommen aus dem wöchentlichen Lauf wie Ärzte und Märkte, der Worker ist nur noch Ersatz
 const gastroHole=o=>fetch('daten/gastro.json',{cache:'no-cache',...o}).then(r=>{if(!r.ok)throw 0;return r;}).catch(e=>{if(e&&e.name==='AbortError')throw e;return fetch(GASTRO_WORKER+'/gastro',o);});
