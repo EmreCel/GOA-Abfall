@@ -64,6 +64,7 @@ const ERGAENZT=[
   {k:'baumarkt',n:'Kfz- und Heimwerkerbedarf Kunzmann',...AB,s:'Hauptstraße 42',lat:48.89379,lng:10.00605,h:'Mo-Fr 09:00-13:00,14:00-18:00; Sa 09:00-13:00; PH off',p:'07366 9670693',i:'Autoteile, Kfz-Zubehör und Werkzeug'},
   {k:'optik',n:'Optic Haag',...AB,s:'Hauptstraße 43',lat:48.89433,lng:10.00687,h:'Mo,Tu,Th,Fr 09:00-12:00,14:00-18:00; Sa 09:00-12:00; PH off',p:'07366 3356',w:'https://www.optichaag.com/',f:['Optiker']},
   {k:'therapie',n:'Physikalische Praxis Dobsch',...AB,s:'Hohenstadter Straße 5',lat:48.89428,lng:10.00053,h:'Mo,Tu,Th,Fr 07:30-19:30; We 07:30-14:00; PH off',p:'07366 2178',f:['Physiotherapie']},
+  {k:'therapie',n:'AF Therapie & Training, Achim Faul',...AB,s:'Osteren 7',lat:48.896,lng:10.01044,h:'Mo-Th 07:00-20:00; Fr 07:00-16:00; PH off',p:'07366 9259836',w:'https://www.af-therapie-training.de/',f:['Physiotherapie']},
   {k:'metzger',n:'Metzgerei Stütz',...AB,s:'Rathausplatz 3',lat:48.89375,lng:10.00479,h:'Mo,Tu 08:00-13:00; We-Fr 08:00-18:00; Sa 07:30-12:30; PH off',p:'07366 921680'},
   {k:'werkstatt',n:'Reifen Brenner',...AB,s:'Bachgasse 5',lat:48.89226,lng:10.00577,h:'Mo-Fr 08:00-12:00,13:00-17:00; PH off',p:'07366 6326',i:'Reifen'},
   {k:'friseur',n:'Kochertal-Haartreff',...AB,s:'Vorderer Rötenbach 2/2',lat:48.91742,lng:9.91499,p:'07975 910644'},
@@ -84,7 +85,13 @@ const ERGAENZT=[
 ];
 // Falsch geschrieben oder unvollständig in OpenStreetMap: Rubrik|Gemeinde|Name
 const BERICHTIGT={'metzger|Hüttlingen|Zanken':{n:'Metzgerei Mäurer im Landgasthaus Zanken',g:'Abtsgmünd',o:undefined,s:'Zanken 1',z:'73453',h:'Tu,Th 08:30-13:00; We 08:30-13:00,14:30-17:30; Fr 08:30-13:00,14:00-17:30; Sa 07:30-12:00; PH off',p:'07366 6329',w:'https://www.zanken.de/'},
-  'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'Hauptstraße 49',z:'73453'}};
+  'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'Hauptstraße 49',z:'73453'},
+  // Zusammenschluss von Abtsgmünder Bank und Raiffeisenbank Rosenstein, geprüft auf vr.de am 29.12.2026
+  'geld|Abtsgmünd|Abtsgmünder Bank':{n:'VR-Bank Rosenstein Abtsgmünd',s:'Hauptstraße 13',z:'73453',h:'Mo 09:00-12:00; Tu,Th 09:00-12:00,14:00-17:00; We,Fr 09:00-13:00; PH off',p:'07173 1809 0'},
+  'geld|Abtsgmünd|Abtsgmünder Bank - Raiffeisen - eG, Zweigstelle Untergröningen':{n:'VR-Bank Rosenstein Abtsgmünd, SB-Geschäftsstelle',p:'07173 1809 0'},
+  'geld|Aalen|Abtsgmünder Bank':{n:'VR-Bank Rosenstein Abtsgmünd',s:'Wasseralfinger Straße 1',z:'73434',p:'07173 1809 0'},
+  'geld|Heubach|Raiffeisenbank Rosenstein eG':{n:'VR-Bank Rosenstein Abtsgmünd',h:'Mo,Tu 09:00-12:30,14:00-17:00; We,Fr 09:00-12:30; Th 09:00-12:30,14:00-17:30; PH off'},
+  'geld|Bartholomä|Raiffeisenbank Rosenstein eG':{n:'VR-Bank Rosenstein Abtsgmünd, SB-Geschäftsstelle',p:'07173 1809 0'}};
 export function nachtragen(liste){
   const o=liste.map(x=>({...x,...BERICHTIGT[x.k+'|'+x.g+'|'+x.n]}));
   // Steht der Betrieb inzwischen in OpenStreetMap, gilt der Eintrag von dort
