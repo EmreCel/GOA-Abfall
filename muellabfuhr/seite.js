@@ -7,7 +7,7 @@ document.querySelectorAll('table').forEach(t=>{if(t.querySelector('tr[data-bis]'
 const baum=$('christbaum');if(baum&&baum.dataset.ende<heute())baum.hidden=true;
 if(!wahl)return;
 const K=wahl.dataset.k,ORT=wahl.dataset.ort,st=$('strasse'),hn=$('hnr'),erg=$('ergebnis'),li=$('termine'),me=$('meldung');
-const ART={'Restmüll':['Hausmüll','rest'],'Bioabfall':['Bio','bio'],'Blaue Tonne':['Blaue Tonne','papier'],'Gelber Sack':['Gelber Sack','gelb'],'Gartentonne':['Gartentonne','garten'],'Christbaumabfuhr':['Christbaum','baum'],'Grünabfuhr':['Grüngut','gruen'],'Schadstoffmobil':['Schadstoffmobil','schad']};
+const ART={'Restmüll':['Restmüll','rest'],'Bioabfall':['Bio','bio'],'Blaue Tonne':['Blaue Tonne','papier'],'Gelber Sack':['Gelber Sack','gelb'],'Gartentonne':['Gartentonne','garten'],'Christbaumabfuhr':['Christbaum','baum'],'Grünabfuhr':['Grüngut','gruen'],'Schadstoffmobil':['Schadstoffmobil','schad']};
 let T=[],ics='',alle=false;
 const hol=async p=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(W+p,{signal:c.signal});if(!r.ok)throw 0;return r}finally{clearTimeout(t)}};
 const opt=(s,l,t)=>{s.innerHTML='';s.add(new Option(t,''));l.forEach(x=>s.add(new Option(x.label,x.value)))};
