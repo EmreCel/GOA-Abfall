@@ -671,7 +671,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <div class="form-row"><label class="form-label" for="add-type">Abfallart</label>
       <div class="select-wrap">
         <select id="add-type">
-          <option value="restmuell">Hausmüll</option>
+          <option value="restmuell">Restmüll</option>
           <option value="bio">Bioabfälle</option>
           <option value="papier">Blaue Tonne</option>
           <option value="gelb">Gelber Sack</option>
@@ -765,7 +765,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 
 <script>
 const TYPES = {
-  restmuell:       {label:'Hausmüll',          kuerzel:'HM',  icon:'ti-circle-dashed',  color:'#6B675E'},
+  restmuell:       {label:'Restmüll',          kuerzel:'RM',  icon:'ti-circle-dashed',  color:'#6B675E'},
   bio:             {label:'Bioabfälle',         kuerzel:'Bio', icon:'ti-plant',          color:'#4A6B4F'},
   papier:          {label:'Blaue Tonne',        kuerzel:'BT',  icon:'ti-book',           color:'#3E5A77'},
   gelb:            {label:'Gelber Sack',        kuerzel:'GS',  icon:'ti-arrows-exchange',color:'#9A7B2F'},
@@ -2538,7 +2538,7 @@ function showToast(msg){const t=document.getElementById('toast');t.textContent=m
 // Startbild: die Tonnen, die als Nächstes rausmüssen, als 3D-Modelle.
 const MODELL={"rest":{"b":[0.279,0.214,0.753,0.797],"s":1},"bio":{"b":[0.279,0.214,0.753,0.797],"s":1},"papier":{"b":[0.279,0.214,0.753,0.797],"s":1},"garten":{"b":[0.279,0.214,0.753,0.797],"s":1},"gelb":{"b":[0.285,0.297,0.707,0.744],"s":0.98},"baum":{"b":[0.283,0.226,0.732,0.809],"s":1.0},"gruen":{"b":[0.094,0.322,0.828,0.654],"s":0.88},"verein":{"b":[0.19,0.256,0.814,0.723],"s":0.92},"schad":{"b":[0.146,0.277,0.796,0.672],"s":1.0}};
 const TONNE={
-  restmuell:{m:'rest',f:'--t-restmuell',kurz:'Hausmüll'},
+  restmuell:{m:'rest',f:'--t-restmuell',kurz:'Restmüll'},
   bio:{m:'bio',f:'--t-bio',kurz:'Bio'},
   papier:{m:'papier',f:'--t-papier',kurz:'Blaue Tonne'},
   gelb:{m:'gelb',f:'--t-gelb',kurz:'Gelber Sack'},
