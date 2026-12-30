@@ -90,12 +90,18 @@ export function gastro(elemente){
   return o;
 }
 const essen=()=>overpass('[out:json][timeout:120];area["name"="Ostalbkreis"]["admin_level"="6"]->.a;nwr["amenity"~"^(restaurant|cafe|fast_food|biergarten|pub|bar|ice_cream)$"](area.a);out center;',e=>schreiben('daten/gastro.json',gastro(e),400));
-async function laden(){
+async function ladenEinmal(){
   const s='https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.html';
   const h=await(await fetch(s,{headers:KOPF})).text(),m=h.match(/href="([^"]*Ladesaeulenregister[^"]*\.csv[^"]*)"/);if(!m)throw new Error('CSV-Link nicht gefunden');
   const r=await fetch(new URL(m[1].replace(/&amp;/g,'&'),s),{headers:KOPF});if(!r.ok)throw new Error('CSV '+r.status);
   schreiben('daten/laden.json',ladestationen(await r.text()),100);
 }
+// Die Seite der Bundesnetzagentur kommt manchmal ohne Download-Link an (29.12.2026): bis zu drei Versuche
+export async function dreimal(tun,pausen=[0,30,90]){
+  let letzter;for(const p of pausen){if(p)await new Promise(r=>setTimeout(r,p*1e3));try{return await tun();}catch(e){letzter=e;}}
+  throw letzter;
+}
+const laden=()=>dreimal(ladenEinmal);
 if(typeof process!=='undefined'&&process.argv[1]&&process.argv[1].endsWith('holen.mjs')){
   const e=(await Promise.allSettled([maerkte().finally(()=>orte()).finally(()=>orteVerzeichnis()).finally(()=>essen()),laden()])).filter(x=>x.status==='rejected');e.forEach(x=>console.error(x.reason));if(e.length)process.exitCode=1;
 }
