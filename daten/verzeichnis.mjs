@@ -71,6 +71,14 @@ const ERGAENZT=[
   {k:'hofladen',n:'Hofladen Hermannsfeld, Lebensmittelautomat',...AB,s:'Kirchstraße 8',lat:48.89515,lng:10.00366,h:'24/7',p:'0175 3403935',f:['Automat']},
   {k:'optik',n:'DIfAA Hörgeräte',g:'Aalen',o:'Wasseralfingen',z:'73433',s:'Wilhelmstraße 10',lat:48.86614,lng:10.10485,h:'Mo,Tu,Th,Fr 09:00-13:00,14:00-18:00; We 09:00-13:00; PH off',p:'07361 6339570',w:'https://www.difaahoergeraete.de',f:['Hörgeräte']},
   {k:'optik',n:'audeplus Hörgeräte',g:'Ellwangen',z:'73479',s:'Marienstraße 39',lat:48.95918,lng:10.12982,h:'Mo,Tu,Th,Fr 09:00-13:00,14:00-18:00; We 09:00-13:00; PH off',p:'07961 55100',w:'https://audeplus.de/standorte/ellwangen/',f:['Hörgeräte'],i:'Mittwochnachmittag nach Vereinbarung'},
+  {k:'baecker',n:'Handwerksbäckerei Mack im Netto',g:'Aalen',o:'Ebnat',z:'73432',s:'Thurn-und-Taxis-Straße 44',lat:48.8041,lng:10.19114,h:'Mo-Sa 06:00-19:00; Su 07:30-10:30',p:'07367 9230891',w:'https://www.handwerksbaeckerei-mack.de/filialen/'},
+  {k:'baecker',n:'Handwerksbäckerei Mack im Netto',g:'Bopfingen',z:'73441',s:'Neue Nördlinger Straße 18',lat:48.85695,lng:10.35794,h:'Mo-Fr 05:30-19:00; Sa 06:00-18:30',p:'07362 920646',w:'https://www.handwerksbaeckerei-mack.de/filialen/'},
+  {k:'baecker',n:'Handwerksbäckerei Mack im Netto',g:'Ellwangen',z:'73479',s:'Obere Brühlstraße 10',lat:48.96393,lng:10.13213,h:'Mo-Fr 06:00-18:00; Sa 06:30-13:00',p:'07961 564391',w:'https://www.handwerksbaeckerei-mack.de/filialen/'},
+  {k:'baecker',n:'Handwerksbäckerei Mack im Netto',g:'Neresheim',z:'73450',s:'Heidenheimer Straße 33',lat:48.75481,lng:10.32611,h:'Mo-Fr 06:00-19:00; Sa 06:00-18:30; Su 07:30-17:00',p:'07326 5805',w:'https://www.handwerksbaeckerei-mack.de/filialen/'},
+  {k:'baecker',n:'Handwerksbäckerei Mack im REWE',g:'Spraitbach',z:'73565',s:'Gschwender Straße 32',lat:48.88246,lng:9.76331,h:'Mo-Sa 06:00-20:00; Su 07:30-10:30',p:'07176 4549840',w:'https://www.handwerksbaeckerei-mack.de/filialen/'},
+  {k:'baecker',n:'Handwerksbäckerei Mack',g:'Hüttlingen',z:'73460',s:'Bachstraße 7',lat:48.89122,lng:10.10002,h:'Mo-Fr 06:00-18:00; Sa 06:00-17:00; Su 06:30-18:00',p:'07361 760879',w:'https://www.handwerksbaeckerei-mack.de/filialen/'},
+  {k:'baecker',n:'Bäckerei Stollenmeier',g:'Hüttlingen',z:'73460',s:'An der Pfitze 10',lat:48.89227,lng:10.09932,h:'Mo-Fr 05:30-18:00; Sa 05:30-12:30; Su 05:30-13:00',p:'07361 76430',w:'https://stollenmeier.de/'},
+  {k:'baecker',n:'Bäckerei Stollenmeier im EDEKA',g:'Hüttlingen',z:'73460',s:'Kocherstraße 5',lat:48.88897,lng:10.09889,h:'Mo-Sa 07:00-21:00',p:'07361 970126',w:'https://stollenmeier.de/'},
   {k:'arzt',n:'Hausarztpraxis Christos Bomporis',g:'Waldstetten',o:'Wißgoldingen',z:'73550',s:'Herrengasse 4/1',lat:48.73022,lng:9.81057,p:'07162 27172',f:['Hausarzt']},
   {k:'arzt',n:'Dr. Ulf Krause und Veronika Ebert',g:'Waldstetten',z:'73550',s:'Hardtstraße 27',lat:48.76664,lng:9.8143,p:'07171 42590',w:'https://www.drmedkrause.de/',f:['Hausarzt']},
   {k:'arzt',n:'Dr. Axel Menden, Jessica Rogoll und Dr. Vanessa Helmer',g:'Waldstetten',z:'73550',s:'Straßdorfer Straße 2',lat:48.7662,lng:9.81959,p:'07171 42338',f:['Hausarzt']},
@@ -95,8 +103,31 @@ const BERICHTIGT={'metzger|Hüttlingen|Zanken':{n:'Metzgerei Mäurer im Landgast
   'geld|Aalen|Abtsgmünder Bank':{n:'VR-Bank Rosenstein Abtsgmünd',s:'Wasseralfinger Straße 1',z:'73434',p:'07173 1809 0'},
   'geld|Heubach|Raiffeisenbank Rosenstein eG':{n:'VR-Bank Rosenstein Abtsgmünd',h:'Mo,Tu 09:00-12:30,14:00-17:00; We,Fr 09:00-12:30; Th 09:00-12:30,14:00-17:30; PH off'},
   'geld|Bartholomä|Raiffeisenbank Rosenstein eG':{n:'VR-Bank Rosenstein Abtsgmünd, SB-Geschäftsstelle',p:'07173 1809 0'}};
+// Einträge ohne eindeutigen Namen: Rubrik, Position und Namensmuster. null = gibt es dort nicht mehr.
+// Abgeglichen mit den Filiallisten auf handwerksbaeckerei-mack.de und stollenmeier.de am 31.12.2026
+const MACK='https://www.handwerksbaeckerei-mack.de/filialen/',HM='Handwerksbäckerei Mack',STOLL='https://stollenmeier.de/';
+const VOR_ORT=[
+  ['baecker',48.86502,10.10497,/braunger|stollenm/i,{n:'Bäckerei Stollenmeier',s:'Karlstraße 43',z:'73433',h:'Mo-Fr 05:30-18:00; Sa 05:30-12:30; Su 07:30-10:30',p:'07361 71139',w:STOLL}],
+  ['baecker',48.89318,10.00516,/stollenm/i,{n:'Bäckerei Stollenmeier',s:'Hauptstraße 34',z:'73453',h:'Mo-Fr 05:30-18:00; Sa 05:30-12:30; Su 07:15-11:00',p:'07366 920080',w:STOLL}],
+  ['baecker',48.86548,10.10468,/mack/i,{n:HM,s:'Wilhelmstraße 11',z:'73433',h:'Mo-Fr 05:30-18:00; Sa 06:00-14:00; Su 06:30-17:00',p:'07361 971223',w:MACK}],
+  ['baecker',48.8239,10.20257,/mack/i,{n:HM,h:'Mo-Fr 05:30-13:00; Sa 06:00-12:30; Su 07:30-10:30',p:'07367 5425',w:MACK}],
+  ['baecker',48.84095,10.09598,/mack/i,{n:'Das Macks',h:'Mo-Fr 05:00-18:00; Sa 06:00-17:00; Su 07:00-17:00',p:'07361 69838',w:MACK}],
+  ['baecker',48.84329,10.11124,/mack/i,{n:HM,s:'Am Tannenwäldle 2',z:'73431',h:'Mo-Sa 07:00-18:00; Su 07:00-12:00',p:'07361 3764822',w:MACK}],
+  ['baecker',48.89253,10.00267,/mack/i,{n:HM,s:'Hauptstraße 22',z:'73453',h:'Mo-Fr 06:00-18:00; Sa 06:00-17:00; Su 07:00-17:00',p:'07366 9209903',w:MACK}],
+  ['baecker',48.85765,10.35341,/mack/i,{n:'Das Macks',s:'Hauptstraße 10',z:'73441',h:'Mo-Fr 05:30-18:00; Sa,Su 06:00-17:00',p:'07362 969801',w:MACK}],
+  ['baecker',48.96037,10.13016,/mack/i,{n:HM,h:'Mo-Sa 07:00-17:00',p:'07961 52969',w:MACK}],
+  ['baecker',48.96604,10.12989,/mack/i,{n:HM,h:'Mo-Sa 06:00-19:00; Su 07:00-17:00',p:'07961 9246524',w:MACK}],
+  ['baecker',48.78206,10.10645,/mack/i,{n:HM,s:'Am Bahnhof 3',z:'73447',h:'Mo-Th 05:30-19:00; Fr 05:30-18:30; Sa 06:30-14:00',p:'07364 955083',w:MACK}],
+  ['baecker',48.88354,10.17808,/mack/i,{n:HM,s:'Baiershofener Straße 2-4',z:'73463',h:'Mo-Fr 05:30-19:00; Sa 06:00-18:30; Su 06:30-17:00',p:'07363 3729',w:MACK}],
+  ['baecker',48.88412,10.18682,/mack/i,{n:HM,s:'Dalkinger Straße 4',z:'73463',h:'Mo-Sa 06:00-13:00',p:'07363 919172',w:MACK}],
+  // Mack ging dort im Juni 2025 mit Kaufland, seit März 2026 eigene Bäckerei von Edeka Miller
+  ['baecker',48.82408,10.05778,/mack/i,{n:'Marktbäckerei im E-Center Miller',h:undefined,p:undefined,w:undefined}],
+  // Im Hasennest 8 und Ellwanger Straße 22: nicht mehr in der Filialliste von Mack
+  ['baecker',48.84903,10.09601,/mack/i,null],
+  ['baecker',48.86865,10.10803,/mack/i,null]];
+const vorOrt=x=>VOR_ORT.find(([k,la,ln,m])=>x.k===k&&km(x.lat,x.lng,la,ln)<.08&&m.test(x.n));
 export function nachtragen(liste){
-  const o=liste.map(x=>({...x,...BERICHTIGT[x.k+'|'+x.g+'|'+x.n]}));
+  const o=liste.map(x=>({...x,...BERICHTIGT[x.k+'|'+x.g+'|'+x.n]})).map(x=>{const v=vorOrt(x);return v?v[4]&&{...x,...v[4]}:x;}).filter(Boolean);
   // Steht der Betrieb inzwischen in OpenStreetMap, gilt der Eintrag von dort
   for(const x of ERGAENZT)if(!o.some(y=>y.k===x.k&&(km(x.lat,x.lng,y.lat,y.lng)<.03||(x.p&&y.p&&y.p.replace(/ /g,'')===x.p.replace(/ /g,''))||(y.g===x.g&&platt(y.n)===platt(x.n)))))o.push({...x});
   return o.sort((a,b)=>a.k.localeCompare(b.k)||a.g.localeCompare(b.g,'de')||a.n.localeCompare(b.n,'de'));
