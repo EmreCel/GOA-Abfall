@@ -20,6 +20,8 @@
 // iPhone und iPad: Manifest ohne start_url. Dann merkt sich das Symbol genau die Adresse, die gerade offen ist, samt #app=...
 if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('mf').href='manifest-ios.json';
 if(location.hash.indexOf('#app=')===0){var c=document.querySelector('link[rel=canonical]');if(c)c.remove();}
+// Android-App aus dem Play Store: gleiche Seite, aber ohne Trinkgeld-Link (Zahlungsregeln von Google)
+try{if(/[?&]app=android/.test(location.search)||document.referrer.indexOf('android-app://de.ostalbapp.app')===0)sessionStorage.setItem('store','1');if(sessionStorage.getItem('store'))document.documentElement.classList.add('store');}catch(e){}
 </script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="tabler-icons.min.css">
@@ -287,7 +289,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=26">
+<link rel="stylesheet" href="app.css?v=27">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -3229,6 +3231,8 @@ async function kachelOrte(){
 }
 // Von den Seiten unter /orte/ direkt in die passende Rubrik
 if(location.hash.indexOf('#orte=')===0)addEventListener('load',()=>{const k=location.hash.slice(6);try{history.replaceState(null,'',location.pathname);}catch(e){}if(k==='markt')essenTeil('markt');else vzOeffne(VZ[k]?k:'');switchTab('essen');});
+// Schnellzugriffe der Android-App (lange auf das App-Symbol drücken): #tab=muell
+if(location.hash.indexOf('#tab=')===0)addEventListener('load',()=>{const t=location.hash.slice(5);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}if(['muell','sprit','bus','events'].includes(t))switchTab(t);});
 // ── BAUSTELLEN ──
 const strTag=(t,j)=>new Date(t).toLocaleDateString('de-DE',{timeZone:'Europe/Berlin',day:'numeric',month:'long',...(j&&new Date(t).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})});
 // Tunnelwartung läuft nur in einzelnen Nächten, alles andere durchgehend.

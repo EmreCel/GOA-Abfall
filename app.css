@@ -412,3 +412,5 @@ body.flyer #st-typ{display:block;position:absolute;right:14px;bottom:0;width:136
 }
 @media(min-width:800px){body.flyer #st-titel{font-size:64px}}
 .inst-innen .mail-adr{font-size:22px;font-weight:560;letter-spacing:-.02em;color:var(--text)!important;user-select:all;overflow-wrap:anywhere}#mail-blatt .btn-primary,#mail-blatt .btn-secondary{width:100%;text-decoration:none;color:var(--text)}#mail-blatt .btn-primary{color:var(--auf);margin-bottom:10px}
+/* Android-App aus dem Play Store: kein Trinkgeld-Link */
+.store #becher,.store #kaffee,.store #kaffee-blatt{display:none!important}
