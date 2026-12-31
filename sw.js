@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muelltonne-v44';
+const CACHE_NAME = 'muelltonne-v45';
 const SW_VERSION = 'v39';
 // Worker, der Push-Nachrichten verschickt und die "pending"-Texte vorhält.
 const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
@@ -11,6 +11,7 @@ const PRECACHE = [
   './manifest.json',
   './manifest-ios.json',
   './icon-192.png',
+  './badge-96.png',
   './favicon.svg',
   './opening_hours.min.js',
   './fonts.css',
@@ -143,7 +144,7 @@ self.addEventListener('push', e => {
     await self.registration.showNotification(title, {
       body,
       icon: './icon-192.png',
-      badge: './icon-192.png',
+      badge: './badge-96.png',
       tag: 'goa-reminder',
       renotify: true,
       requireInteraction: true,
