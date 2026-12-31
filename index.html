@@ -289,7 +289,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .gastro-action:active{background:var(--bg3)} .gastro-status-neutral{font-size:14.5px;font-weight:500;color:var(--text3)} /* Öffnungszeiten (volle Woche, DE) + Umkreis-Slider */ .gastro-hours{font-size:13px;color:var(--text3);margin-top:3px;line-height:1.5} .radius-slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r);background:var(--bg4);outline:none;margin:2px 0 0;padding:0;cursor:pointer} .radius-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer;transition:transform 0.12s} .radius-slider::-webkit-slider-thumb:active{transform:scale(1.18)} .radius-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2);box-shadow:0 1px 4px rgba(30,28,23,0.25);cursor:pointer} .radius-slider::-moz-range-track{height:6px;border-radius:var(--r);background:var(--bg4)} [data-theme="dark"] .radius-slider::-webkit-slider-thumb{border-color:var(--bg)} [data-theme="dark"] .radius-slider::-moz-range-thumb{border-color:var(--bg)}
 
 </style>
-<link rel="stylesheet" href="app.css?v=27">
+<link rel="stylesheet" href="app.css?v=28">
 </head>
 <body data-tab="home">
 <a class="skip" href="#view-home">Zum Inhalt</a>
@@ -467,7 +467,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <button id="bus-mode-con" onclick="setBusMode('con')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s">Verbindung</button>
   </div>
   <div id="bus-dep-panel">
-    <div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="halt-q" aria-label="Haltestelle oder Ort suchen" placeholder="Haltestelle oder Ort" autocomplete="off" enterkeyhint="search" oninput="haltSuche()"><button id="halt-x" hidden aria-label="Suche leeren" onclick="haltLeeren(true)"><i class="ti ti-x"></i></button></div>
+    <div class="suchfeld"><i class="ti ti-search" aria-hidden="true"></i><input type="search" id="halt-q" aria-label="Haltestelle oder Ort suchen" placeholder="Haltestelle oder Ort" autocomplete="off" enterkeyhint="search" oninput="haltSuche()"><button id="halt-gps" aria-label="Haltestellen in meiner Nähe" title="Haltestellen in meiner Nähe" onclick="haltNah()"><i class="ti ti-current-location"></i></button><button id="halt-x" hidden aria-label="Suche leeren" onclick="haltLeeren(true)"><i class="ti ti-x"></i></button></div>
     <div id="halt-treffer" aria-live="polite" hidden></div>
     <h2 id="bus-station-name" class="nur-vorlesen">Haltestelle</h2>
     <div id="halt-kopf">
@@ -1883,12 +1883,32 @@ function haltSetzen(h){busHalt=h;activeDirection='all';busKachelTs=0;busKachelDa
 function selectStation(id){const h=busListe.find(x=>x.id===id);if(h)haltSetzen(h);}
 let haltT=null,haltNr=0,haltFunde=[];
 function haltSuche(){
-  const q=document.getElementById('halt-q').value.trim(),box=document.getElementById('halt-treffer');document.getElementById('halt-x').hidden=!q;clearTimeout(haltT);const nr=++haltNr;
+  const q=document.getElementById('halt-q').value.trim(),box=document.getElementById('halt-treffer');document.getElementById('halt-x').hidden=!q;document.getElementById('halt-gps').hidden=!!q;clearTimeout(haltT);const nr=++haltNr;
   if(q.length<3){box.hidden=true;box.innerHTML='';return;}
   haltT=setTimeout(async()=>{
     let t;try{const r=await fetch(`${WORKER_URL}/search?q=${encodeURIComponent(q)}`);if(!r.ok)throw 0;haltFunde=(await r.json()).stops||[];t=haltFunde.length?haltFunde.slice(0,8).map((h,i)=>`<button onclick="haltNehmen(${i})"><i class="ti ${h.zug?'ti-train':'ti-bus'}" aria-hidden="true"></i><span>${escHtml(haltTitel(h))}</span></button>`).join(''):'<p>Keine Haltestelle im Ostalbkreis gefunden</p>';}catch(e){t='<p>Suche gerade nicht erreichbar</p>';}
     if(nr!==haltNr)return;box.innerHTML=t;box.hidden=false;
   },300);
+}
+// Haltestellen am eigenen Standort. Gesendet wird nur eine auf rund 100 m gerundete Lage, die Entfernung rechnet das Gerät.
+function haltNah(){
+  const box=document.getElementById('halt-treffer'),ic=document.querySelector('#halt-gps i');
+  if(!box.hidden){haltLeeren();return;}
+  if(!('geolocation' in navigator)){showToast('GPS auf diesem Gerät nicht verfügbar');return;}
+  if(ic.classList.contains('spin'))return;
+  const nr=++haltNr,fertig=()=>{ic.className='ti ti-current-location';};
+  ic.className='ti ti-loader-2 spin';
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const a=p.coords.latitude,g=p.coords.longitude,ctrl=new AbortController(),tid=setTimeout(()=>ctrl.abort(),10000);let t;
+    try{
+      const r=await fetch(`${WORKER_URL}/nearby?lat=${a.toFixed(3)}&lng=${g.toFixed(3)}`,{signal:ctrl.signal});if(!r.ok)throw 0;
+      const l=((await r.json()).stops||[]).filter(h=>h.lat&&h.lng).map(({id,name,ort,zug,lat,lng})=>({id,name,ort,zug,dist:Math.round(haversineKm(a,g,lat,lng)*1000)})).sort((x,y)=>x.dist-y.dist);
+      if(nr!==haltNr)return;haltFunde=l.slice(0,6);
+      t=haltFunde.length?haltFunde.map((h,i)=>`<button onclick="haltNehmen(${i})"><i class="ti ${h.zug?'ti-train':'ti-bus'}" aria-hidden="true"></i><span>${escHtml(haltTitel(h))}</span><small>${h.dist<1000?Math.max(10,Math.round(h.dist/10)*10)+' m':(h.dist/1000).toFixed(1).replace('.',',')+' km'}</small></button>`).join(''):'<p>In deiner Nähe gibt es keine Haltestelle im Ostalbkreis</p>';
+    }catch(e){t='<p>Suche gerade nicht erreichbar</p>';}
+    finally{clearTimeout(tid);fertig();}
+    if(nr!==haltNr)return;box.innerHTML=t;box.hidden=false;
+  },e=>{fertig();showToast(e.code===1?'Standort-Freigabe abgelehnt':e.code===3?'Standort-Abfrage zu langsam':'Standort nicht verfügbar');},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
 }
 function haltNehmen(i){const h=haltFunde[i];haltLeeren();document.getElementById('halt-q').blur();haltSetzen(h);}
 function haltLeeren(f){const q=document.getElementById('halt-q');q.value='';haltSuche();if(f)q.focus();}
