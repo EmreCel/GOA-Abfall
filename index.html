@@ -22,6 +22,24 @@ if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel
 if(location.hash.indexOf('#app=')===0){var c=document.querySelector('link[rel=canonical]');if(c)c.remove();}
 // Android-App aus dem Play Store: gleiche Seite, aber ohne Trinkgeld-Link (Zahlungsregeln von Google)
 try{if(/[?&]app=android/.test(location.search)||document.referrer.indexOf('android-app://de.ostalbapp.app')===0)sessionStorage.setItem('store','1');if(sessionStorage.getItem('store'))document.documentElement.classList.add('store');}catch(e){}
+// Android-App: Ab Android 14 kann Chrome die Standort-Frage der App nicht selbst öffnen und meldet sofort „abgelehnt“.
+// Deshalb fragt vor der ersten Abfrage die App selbst (ostalbapp://standort), danach läuft alles wie im Browser.
+if(document.documentElement.classList.contains('store')&&'geolocation' in navigator)(function(){
+  var geo=navigator.geolocation,echt=geo.getCurrentPosition.bind(geo),frei=false;
+  function fragen(){return new Promise(function(fertig){
+    var weg=false,ende=function(){removeEventListener('blur',los);removeEventListener('focus',da);document.removeEventListener('visibilitychange',sicht);clearTimeout(t1);clearTimeout(t2);setTimeout(fertig,300);};
+    var los=function(){weg=true;},da=function(){if(weg)ende();},sicht=function(){if(document.hidden)weg=true;else da();};
+    addEventListener('blur',los);addEventListener('focus',da);document.addEventListener('visibilitychange',sicht);
+    var t1=setTimeout(function(){if(!weg)ende();},1500),t2=setTimeout(ende,60000);
+    location.href='intent://standort#Intent;scheme=ostalbapp;end';
+  });}
+  geo.getCurrentPosition=function(ok,fehler,o){
+    var hol=function(){echt(function(p){frei=true;ok(p);},fehler,o);};
+    if(frei)return hol();
+    var q=navigator.permissions&&navigator.permissions.query?navigator.permissions.query({name:'geolocation'}).then(function(r){return r.state==='granted';},function(){return false;}):Promise.resolve(false);
+    q.then(function(g){if(g)hol();else fragen().then(hol);});
+  };
+})();
 </script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="tabler-icons.min.css">
