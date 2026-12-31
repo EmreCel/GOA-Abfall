@@ -70,6 +70,7 @@ const ERGAENZT=[
   {k:'friseur',n:'Kochertal-Haartreff',...AB,s:'Vorderer Rötenbach 2/2',lat:48.91742,lng:9.91499,p:'07975 910644'},
   {k:'hofladen',n:'Hofladen Hermannsfeld, Lebensmittelautomat',...AB,s:'Kirchstraße 8',lat:48.89515,lng:10.00366,h:'24/7',p:'0175 3403935',f:['Automat']},
   {k:'optik',n:'DIfAA Hörgeräte',g:'Aalen',o:'Wasseralfingen',z:'73433',s:'Wilhelmstraße 10',lat:48.86614,lng:10.10485,h:'Mo,Tu,Th,Fr 09:00-13:00,14:00-18:00; We 09:00-13:00; PH off',p:'07361 6339570',w:'https://www.difaahoergeraete.de',f:['Hörgeräte']},
+  {k:'optik',n:'audeplus Hörgeräte',g:'Ellwangen',z:'73479',s:'Marienstraße 39',lat:48.95918,lng:10.12982,h:'Mo,Tu,Th,Fr 09:00-13:00,14:00-18:00; We 09:00-13:00; PH off',p:'07961 55100',w:'https://audeplus.de/standorte/ellwangen/',f:['Hörgeräte'],i:'Mittwochnachmittag nach Vereinbarung'},
   {k:'arzt',n:'Hausarztpraxis Christos Bomporis',g:'Waldstetten',o:'Wißgoldingen',z:'73550',s:'Herrengasse 4/1',lat:48.73022,lng:9.81057,p:'07162 27172',f:['Hausarzt']},
   {k:'arzt',n:'Dr. Ulf Krause und Veronika Ebert',g:'Waldstetten',z:'73550',s:'Hardtstraße 27',lat:48.76664,lng:9.8143,p:'07171 42590',w:'https://www.drmedkrause.de/',f:['Hausarzt']},
   {k:'arzt',n:'Dr. Axel Menden, Jessica Rogoll und Dr. Vanessa Helmer',g:'Waldstetten',z:'73550',s:'Straßdorfer Straße 2',lat:48.7662,lng:9.81959,p:'07171 42338',f:['Hausarzt']},
@@ -86,6 +87,8 @@ const ERGAENZT=[
 // Falsch geschrieben oder unvollständig in OpenStreetMap: Rubrik|Gemeinde|Name
 const BERICHTIGT={'metzger|Hüttlingen|Zanken':{n:'Metzgerei Mäurer im Landgasthaus Zanken',g:'Abtsgmünd',o:undefined,s:'Zanken 1',z:'73453',h:'Tu,Th 08:30-13:00; We 08:30-13:00,14:30-17:30; Fr 08:30-13:00,14:00-17:30; Sa 07:30-12:00; PH off',p:'07366 6329',w:'https://www.zanken.de/'},
   'werkstatt|Abtsgmünd|Karl Funke':{n:'Autohaus Karl Funk',s:'Hauptstraße 49',z:'73453'},
+  // Seit August 2025 Bäckerei Mack, Angaben von handwerksbaeckerei-mack.de am 31.12.2026
+  'baecker|Aalen|Bäckerei und Cafe Stollenmeier':{n:'Handwerksbäckerei Mack',s:'Poststraße 1',z:'73434',h:'Mo-Fr 06:00-18:00; Sa 06:00-13:00; Su 07:30-10:30',p:'07366 9239560',w:'https://www.handwerksbaeckerei-mack.de/filialen/'},
   // Zusammenschluss von Abtsgmünder Bank und Raiffeisenbank Rosenstein, geprüft auf vr.de am 29.12.2026
   'geld|Abtsgmünd|Abtsgmünder Bank':{n:'VR-Bank Rosenstein Abtsgmünd',s:'Hauptstraße 13',z:'73453',h:'Mo 09:00-12:00; Tu,Th 09:00-12:00,14:00-17:00; We,Fr 09:00-13:00; PH off',p:'07173 1809 0'},
   'geld|Abtsgmünd|Abtsgmünder Bank - Raiffeisen - eG, Zweigstelle Untergröningen':{n:'VR-Bank Rosenstein Abtsgmünd, SB-Geschäftsstelle',p:'07173 1809 0'},

@@ -29,7 +29,9 @@ export function ladestationen(text){
 }
 const NAMEN={'aldi süd':'ALDI Süd','aldi':'ALDI Süd','edeka':'EDEKA','lidl':'Lidl','norma':'NORMA','penny':'PENNY','rewe':'REWE','netto marken-discount':'Netto','nah und gut':'nah & gut'};
 // Von Nutzern gemeldet: gibt es nicht mehr, steht aber noch in OpenStreetMap (Gemeinde|Name)
-const GESCHLOSSEN=new Set(['Abtsgmünd|nah & gut']);
+const GESCHLOSSEN=new Set(['Abtsgmünd|nah & gut','Wört|nah & gut']);
+// Von Nutzern gemeldet und auf der Seite des Markts geprüft: fehlt (noch) in OpenStreetMap
+const MARKT_DAZU=[{name:'Netto',type:'supermarket',city:'Ellwangen (Jagst)',street:'Breiter Weg 8',lat:48.96416,lon:10.26406,hours:'Mo-Sa 07:00-21:00; PH off',phone:''}];
 // Overpass liefert je Gemeinde erst die Gemeinde, danach ihre Märkte.
 export function supermaerkte(elemente){
   let ort='';const da=new Set(),o=[];
@@ -42,6 +44,8 @@ export function supermaerkte(elemente){
     let h=t.opening_hours||'';if(h&&!/PH|24\/7/.test(h))h=h.replace(/;\s*$/,'')+'; PH off';
     o.push({name:NAMEN[n.toLowerCase()]||n,type:'supermarket',city:ort,street:((t['addr:street']||'')+' '+(t['addr:housenumber']||'')).trim(),lat:+c.lat.toFixed(5),lon:+c.lon.toFixed(5),hours:h,phone:t.phone||t['contact:phone']||''});
   }
+  // Steht der Markt inzwischen in OpenStreetMap (gleicher Name, näher als etwa 300 m), gilt der Eintrag von dort
+  for(const x of MARKT_DAZU)if(!o.some(y=>y.name===x.name&&Math.hypot((y.lat-x.lat)*111.2,(y.lon-x.lon)*73.2)<.3))o.push({...x});
   return o.sort((a,b)=>a.city.localeCompare(b.city,'de')||a.name.localeCompare(b.name,'de'));
 }
 const KOPF={'User-Agent':'OstalbApp (https://ostalbapp.de, info@ec-syncora.de)'};

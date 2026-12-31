@@ -26,6 +26,8 @@ const ZM=[
   ['Bopfingen','https://www.bopfingen.de/site/Bopfingen-2021/node/18819435'],
   ['Heubach','https://www.heubach.de/start/freizeit_tourismus/veranstaltungen.html'],
   ['Lorch','https://www.stadt-lorch.de/site/Lorch-Stadt-2022/node/19601341']];
+export const GEMELDET=[
+  {t:'Rock Night mit Button Rouge und Neozoon, Eintritt frei',von:'2027-01-16',bis:'2027-01-16',z:'20:30',o:'180er, Braitestraße 1',g:'Aalen',k:'Musik',u:'https://www.instagram.com/das_180er/'}];
 const KOPF={'User-Agent':'OstalbApp (https://ostalbapp.de, info@ec-syncora.de)','Accept-Language':'de'};
 const warte=s=>new Promise(r=>setTimeout(r,s*1000)),tag=n=>new Date(Date.now()+n*864e5).toLocaleDateString('sv',{timeZone:'Europe/Berlin'});
 const heute=tag(0),ende=tag(100),bald=tag(16);
@@ -71,7 +73,8 @@ const erg=await Promise.all(auftraege.map(async([g,f])=>{
   try{const a=await f();console.log(g,a.length);return a.map(x=>({...x,g}));}
   catch(e){console.error('Übernommen vom letzten Mal:',g,e.message);return alt.items.filter(x=>x.g===g).map(x=>({bis:x.von,z:'',o:'',...x}));}
 }));
-const items=aufraeumen(erg.flat(),heute,ende);
+// Von Veranstaltern per E-Mail gemeldet. Vergangene Termine fallen von selbst heraus.
+const items=aufraeumen([...erg.flat(),...GEMELDET],heute,ende);
 if(items.length<40||items.length<alt.items.length*.4)throw new Error('auffällig wenige Veranstaltungen: '+items.length);
 fs.writeFileSync(DATEI,JSON.stringify({updated:heute,orte:[...new Set(items.map(x=>x.g))].sort((a,b)=>a.localeCompare(b,'de')),items}));
 console.log('gesamt',items.length);
