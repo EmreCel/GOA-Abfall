@@ -2119,7 +2119,10 @@ async function searchConnection(){
     if(data.error)throw new Error(data.error);
     // Die Auskunft schickt gern eine Fahrt von davor mit
     const ab=`${dateVal||conNow.date} ${timeVal||conNow.time}`;
-    renderConnections((data.trips||[]).filter(t=>new Date(t.departure).toLocaleString('sv-SE',{timeZone:'Europe/Berlin'}).slice(0,16)>=ab),from,to);
+    // Aus Einzelteilen: Android kennt nicht jede Sprache (sv-SE fehlt dort)
+    const fmt=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    const wann=t=>{const o={};fmt.formatToParts(new Date(t)).forEach(x=>{o[x.type]=x.value;});return`${o.year}-${o.month}-${o.day} ${o.hour}:${o.minute}`;};
+    renderConnections((data.trips||[]).filter(t=>!t.departure||wann(t.departure)>=ab),from,to);
   }catch(e){
     container.innerHTML=`<div style="margin-top:12px;padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad)">
       <i class="ti ti-alert-circle" style="margin-right:6px"></i>${fehlerText(e)}
