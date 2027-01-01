@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muelltonne-v48';
+const CACHE_NAME = 'muelltonne-v49';
 const SW_VERSION = 'v39';
 // Worker, der Push-Nachrichten verschickt und die "pending"-Texte vorhält.
 const GOA_WORKER = 'https://goa-abfall.emre18celik.workers.dev';
@@ -156,8 +156,8 @@ self.addEventListener('push', e => {
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({ type: 'window' }).then(list => {
-    for (const c of list) { if (c.url && 'focus' in c) return c.focus(); }
-    if (clients.openWindow) return clients.openWindow('./');
+    for (const c of list) { if (c.url && 'focus' in c) { c.postMessage({ tab: 'muell' }); return c.focus(); } }
+    if (clients.openWindow) return clients.openWindow('./#tab=muell');
   }));
 });
 

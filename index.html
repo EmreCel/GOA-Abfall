@@ -129,6 +129,7 @@ a{color:inherit;text-decoration:none}
 .header-actions{display:flex;gap:8px}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:17px;transition:background 0.15s}
 .icon-btn:active{background:var(--bg3)}
+#con-from,#con-to{background:var(--bg2)!important;border-color:transparent!important;min-height:52px;border-radius:16px!important;font-size:17px!important}#con-from:focus,#con-to:focus{border-color:var(--text)!important}#con-from::-webkit-search-cancel-button,#con-to::-webkit-search-cancel-button{display:none}#sprit-kopf{gap:4px!important}#sprit-kopf .icon-btn{flex-shrink:0}@media(max-width:400px){#sprit-kopf .fuel-chip{padding:0 9px;font-size:15px}}
 .icon-btn.active{background:var(--accent);border-color:var(--accent);color:var(--hero-text)}
 .tab-island{position:fixed;bottom:calc(14px + var(--safe-b));left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:6px;border-radius:var(--r);background:rgba(253,252,249,0.82);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--border);box-shadow:var(--shadow-float);z-index:100}
 [data-theme="dark"] .tab-island{background:rgba(30,27,22,0.85)}
@@ -448,7 +449,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   </div>
   <div class="umschalter">
     <button id="sprit-sort-dist" onclick="setSpritSort('dist')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:var(--bg2);color:var(--text);border:none;cursor:pointer;transition:all 0.2s"><i class="ti ti-map-pin" style="font-size:14.5px;margin-right:4px;vertical-align:-2px"></i>Nächste</button>
-    <button id="sprit-sort-price" onclick="setSpritSort('price')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s"><i class="ti ti-coin" style="font-size:14.5px;margin-right:4px;vertical-align:-2px"></i>Günstigste</button>
+    <button id="sprit-sort-price" onclick="setSpritSort('price')" style="flex:1;padding:7px;border-radius:var(--r);font-size:14.5px;font-weight:500;font-family:inherit;background:transparent;color:var(--text3);border:none;cursor:pointer;transition:all 0.2s"><i class="ti ti-coin-euro" style="font-size:14.5px;margin-right:4px;vertical-align:-2px"></i>Günstigste</button>
   </div>
   <div id="sprit-list-wrap"></div>
   <div id="sprit-updated" style="font-size:13px;color:var(--text3);text-align:center;padding:8px 16px 0"></div>
@@ -500,7 +501,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <div style="padding:0 16px 8px;display:flex;gap:8px;align-items:center">
       <input type="date" aria-label="Datum" id="bus-date" onchange="updateBusTime()" style="flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 12px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
       <input type="time" aria-label="Uhrzeit" id="bus-time" onchange="updateBusTime()" style="width:90px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);padding:8px 10px;font-size:14.5px;font-family:inherit;outline:none;-webkit-appearance:none">
-      <button onclick="resetToNow()" style="width:34px;height:34px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:16px;flex-shrink:0" title="Jetzt"><i class="ti ti-clock-hour-3"></i></button>
+      <button onclick="resetToNow()" style="width:34px;height:34px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:16px;flex-shrink:0" title="Jetzt" aria-label="Auf jetzt stellen"><i class="ti ti-clock-hour-3"></i></button>
     </div>
     <div class="chip-bar" id="bus-richtung" role="group" aria-label="Richtung"></div>
     <div id="bus-container">
@@ -511,17 +512,17 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
       <div style="position:relative">
         <i class="ti ti-map-pin" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3)"></i>
-        <input type="text" aria-label="Von" id="con-from" oninput="this.dataset.selbst=1" placeholder="Von (z. B. Ellwangen Bahnhof)"
+        <input type="search" autocomplete="off" enterkeyhint="next" aria-label="Von" id="con-from" oninput="this.dataset.selbst=1" placeholder="Von (z. B. Ellwangen Bahnhof)"
           style="width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none">
       </div>
       <div style="display:flex;align-items:center;gap:8px">
         <div style="flex:1;height:1px;background:var(--border)"></div>
-        <button onclick="swapConStops()" style="width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2)" title="Tauschen"><i class="ti ti-arrows-up-down"></i></button>
+        <button onclick="swapConStops()" style="width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2)" title="Tauschen" aria-label="Start und Ziel tauschen"><i class="ti ti-arrows-up-down"></i></button>
         <div style="flex:1;height:1px;background:var(--border)"></div>
       </div>
       <div style="position:relative">
         <i class="ti ti-flag" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text3)"></i>
-        <input type="text" aria-label="Nach" id="con-to" placeholder="Nach (z. B. Aalen)"
+        <input type="search" autocomplete="off" enterkeyhint="search" aria-label="Nach" id="con-to" placeholder="Nach (z. B. Aalen)"
           style="width:100%;padding:10px 12px 10px 36px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none">
       </div>
       <div style="display:flex;gap:8px">
@@ -1300,7 +1301,7 @@ async function loadTermineFromAPI(){
     if(!erst)showToast(added===0?'Termine sind aktuell':`Termine aktualisiert (${added} neu)`);
     switchTab('home');
   }catch(e){
-    showToast('Fehler: '+(e.message||'Laden fehlgeschlagen'));
+    showToast(fehlerText(e));
   }finally{
     btn.disabled=false;
     btn.innerHTML=orig;
@@ -1562,7 +1563,7 @@ function applySpritSortUI(){
   }
   const homeIcon=document.getElementById('home-sprit-sort-icon');
   const homeBtn=document.getElementById('home-sprit-sort-btn');
-  if(homeIcon){homeIcon.className=spritSortMode==='dist'?'ti ti-map-pin':'ti ti-coin';}
+  if(homeIcon){homeIcon.className=spritSortMode==='dist'?'ti ti-map-pin':'ti ti-coin-euro';}
   if(homeBtn)homeBtn.title=spritSortMode==='dist'?'Sortiert nach Entfernung — tippen für Preis':'Sortiert nach Preis — tippen für Entfernung';
 }
 // Öffnet Navigation zur Tankstelle: Apple Maps auf iOS, Google Maps sonst.
@@ -1645,7 +1646,7 @@ async function loadSprit(){
   }catch(e){
     wrap.innerHTML=`<div style="margin:16px">
       <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad);margin-bottom:8px">
-        <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
+        <i class="ti ti-alert-circle" style="margin-right:6px"></i>${fehlerText(e)}
       </div>
       <button class="btn-secondary" onclick="spritCache=null;loadSprit()"><i class="ti ti-refresh"></i>Nochmal versuchen</button>
     </div>`;
@@ -2036,13 +2037,13 @@ function updateNextBanner(){
   const banner=document.getElementById('bus-next-banner');
   if(!banner||!allDepartures.length){if(banner)banner.style.display='none';return;}
   const now=new Date();
-  const upcoming=allDepartures.filter(d=>d.diffMin>=-1).slice(0,1);
+  const upcoming=allDepartures.filter(d=>!d.aus&&d.diffMin>=-1).slice(0,1);
   if(!upcoming.length){banner.style.display='none';return;}
   const d=upcoming[0];
   const planned=new Date(d.planned);
   const hhmm=planned.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   const diffMin=d.diffMin!==undefined?d.diffMin:Math.round((new Date(d.realtime||d.planned)-now)/60000);
-  const inText=inZeit(diffMin);
+  const inText=inZeit(diffMin)+(d.delayMin>1?`, +${d.delayMin}`:'');
   banner.style.display='block';
   document.getElementById('bus-next-line').textContent=d.line;
   document.getElementById('bus-next-line').style.background='rgba(255,255,255,0.12)';
@@ -2066,17 +2067,17 @@ function renderDepartureList(deps,now){
     <div style="font-size:13px;color:var(--text3);padding:0 20px 8px">Stand ${ts} Uhr, Fahrplan von EFA-BW, aktualisiert sich jede Minute</div>
     <div class="card" style="margin:0 16px;overflow:hidden">
       ${lines.map((d,i)=>{
-        const dc=d.delayMin>1?'var(--bad)':'var(--ok)';
-        const dt=d.delayMin>1?`+${d.delayMin} min`:d.live?'pünktlich':''; // ohne Live-Meldung nichts behaupten
+        const dc=d.aus||d.delayMin>1?'var(--bad)':'var(--ok)';
+        const dt=d.aus?'fällt aus':d.delayMin>1?`+${d.delayMin} min`:d.live?'pünktlich':''; // ohne Live-Meldung nichts behaupten
         const difc=d.diffMin<=0?'var(--ok)':d.diffMin<=5?'var(--warn)':'var(--text2)';
-        const dift=inZeit(d.diffMin);
+        const dift=d.aus?'':inZeit(d.diffMin);
         const lc=getBusLineColor(d.line);
         const plat=d.platform?`<div style="font-size:14px;color:var(--text3)">${escHtml(gleis(d).slice(2))}</div>`:'';
         return `<div class="pickup-row" style="animation:cardIn 0.3s ease ${i*30}ms both;padding-left:16px">
           <div class="linie" style="background:${lc.bg}">${escHtml(d.line)}</div>
           <div class="pickup-info"><div class="pickup-type">${escHtml(d.dest)}</div>${plat}${rufHinweis(d.ruf)}</div>
           <div style="text-align:right;flex-shrink:0;min-width:58px">
-            <div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">${d.hhmm}</div>
+            <div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums${d.aus?';text-decoration:line-through;color:var(--text3)':''}">${d.hhmm}</div>
             ${dt?`<div style="font-size:13px;color:${dc}">${dt}</div>`:''}
             <div style="font-size:13px;color:${difc};font-weight:500">${dift}</div>
           </div>
@@ -2097,6 +2098,8 @@ function swapConStops(){
   const to=document.getElementById('con-to');
   const tmp=from.value;from.value=to.value;to.value=tmp;
 }
+// Technische Meldungen des Browsers sind englisch und helfen niemandem
+const fehlerText=e=>{const m=(e&&e.message)||'';return !navigator.onLine||/fetch|network|load failed/i.test(m)?'Keine Verbindung. Prüf bitte dein Internet.':!m||/abort|HTTP|API|JSON|token/i.test(m)?'Gerade nicht erreichbar. Versuch es gleich noch mal.':escHtml(m);};
 async function searchConnection(){
   const from=document.getElementById('con-from').value.trim();
   const to=document.getElementById('con-to').value.trim();
@@ -2114,10 +2117,12 @@ async function searchConnection(){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     if(data.error)throw new Error(data.error);
-    renderConnections(data.trips||[],from,to);
+    // Die Auskunft schickt gern eine Fahrt von davor mit
+    const ab=`${dateVal||conNow.date} ${timeVal||conNow.time}`;
+    renderConnections((data.trips||[]).filter(t=>new Date(t.departure).toLocaleString('sv-SE',{timeZone:'Europe/Berlin'}).slice(0,16)>=ab),from,to);
   }catch(e){
     container.innerHTML=`<div style="margin-top:12px;padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad)">
-      <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
+      <i class="ti ti-alert-circle" style="margin-right:6px"></i>${fehlerText(e)}
     </div>`;
   }
 }
@@ -2291,7 +2296,7 @@ async function loadGastro(force){
   }catch(e){
     list.innerHTML=`<div style="margin:16px">
       <div style="padding:14px 16px;border:1px solid rgba(140,59,46,0.3);border-radius:var(--r);font-size:14.5px;color:var(--bad);margin-bottom:8px">
-        <i class="ti ti-alert-circle" style="margin-right:6px"></i>${e.message}
+        <i class="ti ti-alert-circle" style="margin-right:6px"></i>${fehlerText(e)}
       </div>
       <button class="btn-secondary" onclick="loadGastro(true)"><i class="ti ti-refresh"></i>Nochmal versuchen</button>
     </div>`;
@@ -2991,7 +2996,7 @@ async function kachelBus(){
   try{await busHalteLaden();}catch(e){return kachel('k-bus',{...o,wert:'Verbindung suchen',sub:'ab '+escHtml(ortName())});}
   const st=busFav&&busFav.fuer===busFuerOrt?busFav:haltStandard(busListe);
   const zeig=()=>{
-    const jetzt=Date.now(),a=(busKachelDaten||[]).map(d=>({...d,min:Math.round((new Date(d.planned).getTime()+(d.delayMin||0)*6e4-jetzt)/6e4)})).filter(d=>d.min>=0).slice(0,2);
+    const jetzt=Date.now(),a=(busKachelDaten||[]).filter(d=>!d.aus).map(d=>({...d,min:Math.round((new Date(d.planned).getTime()+(d.delayMin||0)*6e4-jetzt)/6e4)})).filter(d=>d.min>=0).slice(0,2);
     const innen=a.length?`<span class="k-fahrten">${a.map(d=>`<span><b>${escHtml(d.line)}</b><span>${escHtml(d.dest)}</span><em>${d.min===0?'jetzt':d.min<60?d.min+' Min':new Date(jetzt+d.min*6e4).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</em></span>`).join('')}</span>`:'';
     kachel('k-bus',{...o,titel:escHtml(haltTitel(st)),innen,wert:busKachelDaten?'Gerade nichts':'Abfahrten ansehen',sub:busKachelDaten?'In den nächsten Stunden fährt nichts':''});
   };
@@ -3419,10 +3424,33 @@ function init(){
   if('serviceWorker' in navigator){
     // Neue Version kommt kurz nach dem Öffnen an: sofort zeigen. Später erst beim nächsten Öffnen, damit niemand beim Lesen gestört wird.
     let alt=!!navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!alt){alt=true;return;}neueVersion=true;if(!document.hidden&&Date.now()-daSeit<1e4&&darfNeu())location.reload();});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!alt){alt=true;return;}neueVersion=true;if(!document.hidden&&Date.now()-daSeit<1e4&&darfNeu()){if(['muell','sprit','bus','events'].includes(activeTab))try{history.replaceState(null,'',location.pathname+location.search+'#tab='+activeTab);}catch(e){}location.reload();}});
     navigator.serviceWorker.register('sw.js').then(g=>{swReg=g;}).catch(()=>{});
   }
 }
+// Zurück-Taste in der Android-App: erst aus der Rubrik, dann zur Startseite, erst dort raus
+(function(){
+  if(!/Android/i.test(navigator.userAgent)||!(document.documentElement.classList.contains('store')||matchMedia('(display-mode: standalone)').matches))return;
+  let tief=0,still=false;
+  const soll=()=>activeTab==='home'?0:activeTab==='essen'&&gastroModus==='alle'&&vzKat?2:1;
+  const abgleich=()=>{const n=soll();if(n>tief)while(tief<n)history.pushState({tief:++tief},'');else if(n<tief){still=true;history.go(n-tief);tief=n;}};
+  document.addEventListener('click',()=>setTimeout(abgleich,0));
+  addEventListener('popstate',e=>{
+    if(still){still=false;return;}
+    tief=(e.state&&e.state.tief)||0;
+    if(soll()>1&&tief<2){vzOeffne('');}
+    if(soll()>tief)switchTab('home');
+  });
+})();
+// Suchen-Taste der Tastatur: Tastatur zu, Verbindung gleich suchen
+document.addEventListener('keydown',e=>{
+  const t=e.target;if(e.key!=='Enter'||e.isComposing||t.type!=='search')return;
+  const nach=document.getElementById('con-to');
+  if(t.id==='con-from'&&!nach.value.trim()){nach.focus();return;}
+  t.blur();if(t.id==='con-from'||t.id==='con-to')searchConnection();
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tab==='muell')switchTab('muell');});
+if(document.documentElement.classList.contains('store'))document.getElementById('kl-app-s').textContent='Hell oder dunkel, Termine löschen';
 init();
 </script>
   <script src="zaehler.js" defer></script>
