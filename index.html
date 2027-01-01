@@ -2067,7 +2067,7 @@ function renderDepartureList(deps,now){
     <div class="card" style="margin:0 16px;overflow:hidden">
       ${lines.map((d,i)=>{
         const dc=d.delayMin>1?'var(--bad)':'var(--ok)';
-        const dt=d.delayMin>1?`+${d.delayMin} min`:'pünktlich';
+        const dt=d.delayMin>1?`+${d.delayMin} min`:d.live?'pünktlich':''; // ohne Live-Meldung nichts behaupten
         const difc=d.diffMin<=0?'var(--ok)':d.diffMin<=5?'var(--warn)':'var(--text2)';
         const dift=inZeit(d.diffMin);
         const lc=getBusLineColor(d.line);
@@ -2077,7 +2077,7 @@ function renderDepartureList(deps,now){
           <div class="pickup-info"><div class="pickup-type">${escHtml(d.dest)}</div>${plat}${rufHinweis(d.ruf)}</div>
           <div style="text-align:right;flex-shrink:0;min-width:58px">
             <div style="font-size:18px;font-weight:600;font-variant-numeric:tabular-nums">${d.hhmm}</div>
-            <div style="font-size:13px;color:${dc}">${dt}</div>
+            ${dt?`<div style="font-size:13px;color:${dc}">${dt}</div>`:''}
             <div style="font-size:13px;color:${difc};font-weight:500">${dift}</div>
           </div>
         </div>`;
