@@ -129,7 +129,7 @@ a{color:inherit;text-decoration:none}
 .header-actions{display:flex;gap:8px}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:17px;transition:background 0.15s}
 .icon-btn:active{background:var(--bg3)}
-#con-from,#con-to{background:var(--bg2)!important;border-color:transparent!important;min-height:52px;border-radius:16px!important;font-size:17px!important}#con-from:focus,#con-to:focus{border-color:var(--text)!important}#con-from::-webkit-search-cancel-button,#con-to::-webkit-search-cancel-button{display:none}#sprit-kopf{gap:4px!important}#sprit-kopf .icon-btn{flex-shrink:0}@media(max-width:400px){#sprit-kopf .fuel-chip{padding:0 9px;font-size:15px}}
+#con-from,#con-to{background:var(--bg2)!important;border-color:transparent!important;min-height:52px;border-radius:16px!important;font-size:17px!important}#con-from:focus,#con-to:focus{border-color:var(--text)!important}#con-from::-webkit-search-cancel-button,#con-to::-webkit-search-cancel-button{display:none}#sprit-kopf{gap:4px!important}#sprit-kopf .icon-btn{flex-shrink:0}@media(max-width:400px){#sprit-kopf{flex-wrap:wrap}#sprit-kopf .fuel-chip{padding:0 9px;font-size:15px}}
 .icon-btn.active{background:var(--accent);border-color:var(--accent);color:var(--hero-text)}
 .tab-island{position:fixed;bottom:calc(14px + var(--safe-b));left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:402px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:6px;border-radius:var(--r);background:rgba(253,252,249,0.82);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--border);box-shadow:var(--shadow-float);z-index:100}
 [data-theme="dark"] .tab-island{background:rgba(30,27,22,0.85)}
@@ -274,7 +274,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
 .modal-sub{font-size:14.5px;color:var(--text3);margin-bottom:16px}
 .toast{position:fixed;bottom:calc(var(--nav-h) + var(--safe-b) + 16px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:var(--r);font-size:14.5px;font-weight:500;z-index:200;opacity:0;transition:opacity 0.2s;white-space:nowrap;pointer-events:none;box-shadow:var(--shadow-float)}
 .toast.show{opacity:1}
-.empty-state{text-align:center;padding:40px 24px;color:var(--text3)}
+.empty-state{column-span:all;text-align:center;padding:40px 24px;color:var(--text3)}
 .empty-state i{font-size:32px;margin-bottom:10px;display:block}
 .empty-state p{font-size:16px;line-height:1.6}
 .install-hint{margin:0 16px 14px;padding:14px 16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);font-size:14.5px;color:var(--text2);line-height:1.6;display:none}
@@ -379,7 +379,7 @@ select.sm{width:auto;padding:5px 10px;font-size:14.5px;border-radius:var(--r)}
   <i class="ti ti-calendar-plus" style="font-size:22px;color:var(--hero-muted);flex-shrink:0;margin-top:1px"></i>
   <div>
     <div class="onboarding-title">Abfuhrtermine laden</div>
-    <div class="onboarding-sub">Wähle einmalig deinen Ort und deine Straße — die Termine kommen direkt vom GOA-Kalender.</div>
+    <div class="onboarding-sub">Wähle einmalig deinen Ort und deine Straße. Die Termine kommen direkt aus dem Kalender der GOA.</div>
     <button class="onboarding-btn" onclick="ortAendern()">Jetzt einrichten</button>
   </div>
 </div>
@@ -970,7 +970,7 @@ async function loadWeather(){
   }catch(e){
     wrap.innerHTML=`<div style="margin:14px 16px;padding:16px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);cursor:pointer" onclick="loadWeather()">
       <div style="font-size:14.5px;color:var(--text3);text-align:center;margin-bottom:6px">Wetter nicht verfügbar · Antippen zum Laden</div>
-      <div style="font-size:13px;color:var(--text3);text-align:center;opacity:0.6">${e.message}</div>
+      <div style="font-size:13px;color:var(--text3);text-align:center;opacity:0.6">Das klappt gerade nicht. Versuch es später nochmal.</div>
     </div>`;
   }
 }
@@ -1131,11 +1131,13 @@ function renderPickupRow(p,isPast,idx,gleicherTag){
     else if(days===1)badge='<span class="badge jetzt">Morgen</span>';
     else if(days<=6)badge=`<span class="badge">in ${days} Tagen</span>`;
   }
+  // Wenig Platz (Löschen-Knopf oder schmales Handy): Heute/Morgen unter den Namen
+  const unten=p.source!=='goa'||window.innerWidth<370;
   const name=p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz;
   return `<div class="pickup-row ${isPast?'past':''} ${isChecked&&!isPast?'done-row':''}">
     ${tagHtml(p.date,gleicherTag)}${miniSvg(p.type)}
-    <div class="pickup-info"><div class="pickup-type">${escHtml(name)}</div>${p.note?`<div class="pickup-date">${escHtml(p.note)}</div>`:''}${isPast?`<div class="pickup-date">${getMonthKey(p.date)}</div>`:''}</div>
-    ${badge}
+    <div class="pickup-info"><div class="pickup-type">${escHtml(name)}</div>${p.note?`<div class="pickup-date">${escHtml(p.note)}</div>`:''}${isPast?`<div class="pickup-date">${getMonthKey(p.date)}</div>`:''}${unten&&badge?`<div style="margin-top:4px">${badge}</div>`:''}</div>
+    ${unten?'':badge}
     ${!isPast&&days<=6&&!(TYPES[p.type]||{}).noReminder?`<button class="check-btn ${isChecked?'checked':''}" onclick="toggleCheck(${p.id})" aria-pressed="${isChecked}" aria-label="${escHtml(name)} rausgestellt"><i class="ti ti-check"></i></button>`:''}
     ${p.source!=='goa'?`<button class="delete-btn" onclick="deletePickup(${p.id})" aria-label="${escHtml(name)} löschen"><i class="ti ti-x"></i></button>`:''}
   </div>`;
@@ -2254,6 +2256,7 @@ function germanizeHours(raw){
   s=s.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g,m=>OH_DAY_DE[m]||m);
   s=s.replace(/\b(Mo|Di|Mi|Do|Fr|Sa|So)\[-1\]/g,'letzter $1 im Monat').replace(/\b(\d{1,2}:\d{2})\+/g,'ab $1');
   s=s.replace(/\boff\b/gi,'geschlossen').replace(/\bclosed\b/gi,'geschlossen');
+  s=s.replace(/\bonly in summer\b/gi,'nur im Sommer').replace(/\bnot on public holidays\b/gi,'nicht an Feiertagen');
   s=s.replace(/\b24\/7\b/g,'täglich durchgehend');
   s=s.replace(/;\s*/g,' · ').replace(/,\s*/g,', ');
   s=s.replace(/-/g,'–');
@@ -2624,14 +2627,14 @@ function renderScene(){
     const it=t.items.filter(p=>(TONNE[p.type]||{}).m),namen=[...new Set(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz))];
     const alle=t.items.every(p=>checkedIds.includes(p.id));
     titel=tagWort(t.date,t.days);
-    sub=alle&&t.days<2?'Alles steht draußen':escHtml(undListe(namen))+(t.days===0?', bis 7 Uhr rausstellen':t.days===1?', heute Abend rausstellen':`, in ${t.days} Tagen`);
+    sub=alle&&t.days<2?'Alles steht draußen':escHtml(undListe(namen))+(t.days===0?(new Date().getHours()<7?', bis 7 Uhr rausstellen':', wird heute abgeholt'):t.days===1?', heute Abend rausstellen':`, in ${t.days} Tagen`);
     const n=Math.min(it.length,4);
     bild=it.slice(0,4).map((p,i)=>{const x=TONNE[p.type],on=checkedIds.includes(p.id);
       return platzHtml(x.m,PLATZ[n][i],i,n,'<span class="hk" aria-hidden="true"><i class="ti ti-check"></i></span>','button',`data-id="${p.id}" aria-pressed="${on}" aria-label="${x.kurz} steht draußen" onclick="tonneTippen(this)"`);}).join('');
     if(!lsGet('tippGesehen',false))hinweis='<p class="sc-hinweis">Antippen, sobald es draußen steht</p>';
   }else{
     titel=goaAddress?'Nichts offen':'Müllabfuhr';
-    sub=goaAddress?'Neue Termine kommen automatisch dazu':'Wähle deine Straße, dann siehst du hier deine Termine';
+    sub=goaAddress?(lsGet('goaSync',{}).paused?'Du hast alle Termine gelöscht. Über „Straße wählen“ kommen sie zurück.':'Neue Termine kommen automatisch dazu'):'Wähle deine Straße, dann siehst du hier deine Termine';
     bild=['bio','rest','papier'].map((m,i)=>platzHtml(m,PLATZ[3][i],i,3,'','span','aria-hidden="true"')).join('');
   }
   el.classList.toggle('neu',!szeneGezeigt);
@@ -2987,7 +2990,7 @@ function renderStart(){
 }
 function kachelMuell(){
   const t=nextPickupDays()[0],o={icon:'ti-trash',titel:'Müll',los:()=>switchTab('muell')};
-  if(!t)return kachel('k-muell',{...o,weg:!goaAddress,wert:'Nichts offen',sub:'Neue Termine kommen automatisch dazu'});
+  if(!t)return kachel('k-muell',{...o,weg:!goaAddress,wert:'Nichts offen',sub:lsGet('goaSync',{}).paused?'Alle Termine gelöscht':'Neue Termine kommen automatisch dazu'});
   const alle=t.items.every(p=>checkedIds.includes(p.id)),namen=[...new Set(t.items.map(p=>p.type==='sonstiges'?pickupLabel(p):TONNE[p.type].kurz))];
   kachel('k-muell',{...o,wert:tagWort(t.date,t.days),sub:alle&&t.days<2?'Alles steht draußen':escHtml(undListe(namen)),
     bild:`<span class="k-bilder" aria-hidden="true">${t.items.filter(p=>(TONNE[p.type]||{}).m).slice(0,2).map(p=>`<img src="tonnen/${TONNE[p.type].m}-k.webp" alt="">`).join('')}</span>`});
@@ -2999,8 +3002,8 @@ async function kachelBus(){
   try{await busHalteLaden();}catch(e){return kachel('k-bus',{...o,wert:'Verbindung suchen',sub:'ab '+escHtml(ortName())});}
   const st=busFav&&busFav.fuer===busFuerOrt?busFav:haltStandard(busListe);
   const zeig=()=>{
-    const jetzt=Date.now(),a=(busKachelDaten||[]).filter(d=>!d.aus).map(d=>({...d,min:Math.round((new Date(d.planned).getTime()+(d.delayMin||0)*6e4-jetzt)/6e4)})).filter(d=>d.min>=0).slice(0,2);
-    const innen=a.length?`<span class="k-fahrten">${a.map(d=>`<span><b>${escHtml(d.line)}</b><span>${escHtml(d.dest)}</span><em>${d.min===0?'jetzt':d.min<60?d.min+' Min':new Date(jetzt+d.min*6e4).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</em></span>`).join('')}</span>`:'';
+    const jetzt=Date.now(),a=(busKachelDaten||[]).filter(d=>!d.aus).map(d=>({...d,ab:new Date(d.planned).getTime()+(d.delayMin||0)*6e4})).map(d=>({...d,min:Math.round((d.ab-jetzt)/6e4)})).filter(d=>d.min>=0).slice(0,2);
+    const innen=a.length?`<span class="k-fahrten">${a.map(d=>`<span><b>${escHtml(d.line)}</b><span>${escHtml(d.dest)}</span><em>${d.min===0?'jetzt':d.min<60?d.min+' Min':new Date(d.ab).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</em></span>`).join('')}</span>`:'';
     kachel('k-bus',{...o,titel:escHtml(haltTitel(st)),innen,wert:busKachelDaten?'Gerade nichts':'Abfahrten ansehen',sub:busKachelDaten?'In den nächsten Stunden fährt nichts':''});
   };
   zeig();
